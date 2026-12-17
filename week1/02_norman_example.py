@@ -1,6 +1,6 @@
 """Week 1, step 2: SHERLOCK combinatorial example (Norman et al. 2019), following docs/tutorials/combinatorial_perturbations.ipynb on CPU.
 usage: python 02_norman_example.py [num_epochs] [validate_every]   (tutorial setting: 500 epochs)
-Data is cached on the data disk (SHERLOCK_DATA_DIR), not the boot disk. Small results go to results/norman_example."""
+Data is cached in work/sherlock_data (SHERLOCK_DATA_DIR). Small results go to results/norman_example."""
 import os, sys, math, random, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent

@@ -1,4 +1,4 @@
-"""Week 1, step 4 + baselines: SHERLOCK (combinatorial, version-1 pair labels) on SNU21 myeloid cells, one spatial-block holdout (rep 0, same folds as 4480 niche_transfer).
+"""Week 1, step 4 + baselines: SHERLOCK (combinatorial, version-1 pair labels) on SNU21 myeloid cells, one spatial-block holdout (rep 0, same folds as the 4480 project).
 usage: python 04_sherlock_snu21.py [control_definition: lowfrac|avgcomp] [num_epochs] [holdout_rep]
 Controls = 'NTC' cells under the chosen definition. Response = all 348 genes (spillover masks are stored in the input but NOT applied)."""
 import os, sys, json, time

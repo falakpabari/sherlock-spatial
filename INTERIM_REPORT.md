@@ -105,7 +105,7 @@ On the same fold (fold 0) and controls (lowfrac), linear on fractions reaches 0.
 
 ## 6. Reproducing
 
-All scripts are in `sherlock_spatial/week1/` (`01_eda.py`, `03_build_input.py`, `04_sherlock_snu21.py`, `06_baselines_folds.py`, `07_sherlock_variants.py`, `08_aggregate.py`, `09_control_agreement_centered.py`); tables are in `results/` and figures in `figures/` (the main one is `interim_effect_r_fraction_of_ceiling.png`). The input file `work/spatial_input_myeloid.h5ad` (164 MB) is not tracked. `STATUS.md` lists the run commands and the VM notes. The Norman combinatorial example was run at a reduced 60 of 500 epochs to check the pipeline (`SHERLOCK_INPUT_FORMAT.md`).
+All scripts are in `week1/` (`01_eda.py`, `03_build_input.py`, `04_sherlock_snu21.py`, `06_baselines_folds.py`, `07_sherlock_variants.py`, `08_aggregate.py`, `09_control_agreement_centered.py`); tables are in `results/` and figures in `figures/` (the main one is `interim_effect_r_fraction_of_ceiling.png`). The input file `work/spatial_input_myeloid.h5ad` (164 MB) is not tracked. `STATUS.md` lists the run commands. The Norman combinatorial example was run at a reduced 60 of 500 epochs to check the pipeline (`SHERLOCK_INPUT_FORMAT.md`).
 
 The shared utility code (`spatialkit`) comes from my other course project; both instructors have to be told, as the repo README says.
 

@@ -4,22 +4,21 @@ import sys, json
 from pathlib import Path
 import numpy as np, pandas as pd, scipy.sparse as sp, anndata as ad
 HERE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE / "week1"))
+from paths import H5, MYELOID_63
 from spatialkit.graphs import build_graph
 from spatialkit.composition import neighbor_composition
 from spatialkit.holdout import holdout_block
 
-NT = Path("/mnt/disks/gse311112/niche_transfer"); H5 = NT / "intermediate/h5ad"; HASH = "3baad046"
 SECTIONS = ["S1", "S2", "S5", "S6", "SNU21", "S34", "SNU33"]; MYELOID = {"myeloid", "microglia"}
 THR = 0.10; Q = 0.10; MIN_STRATUM = 20
 OUT = HERE / "results/spatial_input"; OUT.mkdir(parents=True, exist_ok=True)
 
-adatas = {s: ad.read_h5ad(H5 / f"{s}_{HASH}.h5ad") for s in SECTIONS}
+adatas = {s: ad.read_h5ad(H5 / f"{s}.h5ad") for s in SECTIONS}
 types = sorted(set(pd.concat([a.obs["major"].astype(str) for a in adatas.values()])) - {"unlabeled", "nan"}); tix = {t: i for i, t in enumerate(types)}; nt = len(types)
 non_my = [t for t in types if t not in MYELOID]; nm_idx = [tix[t] for t in non_my]
 panel = list(adatas[SECTIONS[0]].var_names)
-pn = pd.read_csv(NT / "TSKGA/Fig5/scRef_xeniumPanel.csv", index_col=0)
-my63 = sorted(pn[pn["celltype"].str.contains("Mg|Mac|Monocyte|DC|Granulocyte", regex=True)].index); assert len(my63) == 63 and set(my63) <= set(panel)
+my63 = sorted(pd.read_csv(MYELOID_63)["gene"]); assert len(my63) == 63 and set(my63) <= set(panel)
 mask285 = [g for g in panel if g not in set(my63)]; assert len(mask285) == 285
 
 # ---------- per-section: graph, composition, cells
@@ -29,14 +28,13 @@ for s in SECTIONS:
     lab = np.array([tix.get(str(m), -1) for m in o["major"]]); A, D = build_graph(xy, "delaunay_50")
     my = np.where(o["is_myeloid"].values)[0]; F, deg = neighbor_composition(A, lab, nt, cells=my, mode="exclude")
     keep = deg > 0; my = my[keep]; F = F[keep]
-    d = o.iloc[my][["celltype", "major", "patient", "section"]].copy(); d.index = [f"{s}:{c}" for c in o.index[my]]; d["cell"] = o.index[my].values
+    d = o.iloc[my][["celltype", "major", "patient", "section", "af"]].copy(); d.index = [f"{s}:{c}" for c in o.index[my]]; d["cell"] = o.index[my].values
     d["deg"] = deg[keep]; d["x"] = xy[my, 0]; d["y"] = xy[my, 1]
     parts.append(d); Fs.append(F); Xs.append(a.layers["counts"][my].tocsr() if sp.issparse(a.layers["counts"]) else sp.csr_matrix(a.layers["counts"][my]))
     print(s, len(my), "myeloid cells with >=1 annotated neighbor", flush=True)
 M = pd.concat(parts); F = np.vstack(Fs); X = sp.vstack(Xs).tocsr()
 M["nonmy_frac"] = F[:, nm_idx].sum(1)
-cn = pd.read_parquet(NT / "intermediate/niches/consensus_niches_afea06ee.parquet", columns=["section", "cell", "af"]).drop_duplicates(["section", "cell"])
-M = M.reset_index().merge(cn, on=["section", "cell"], how="left").set_index("index"); M["af"] = M["af"].fillna("NA").astype(str); M.index.name = None
+M["af"] = M["af"].fillna("NA").astype(str); M.index.name = None
 M["celltype"] = M["celltype"].astype(str); M["major"] = M["major"].astype(str)
 
 # ---------- perturbation descriptor: non-myeloid neighbor-type fractions; version-1 label = two most abundant types present (>= THR)

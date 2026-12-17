@@ -1,17 +1,15 @@
 """Week 1, step 1: interim-report EDA for the SHERLOCK spatial project.
-Reads only the per-section h5ad files from niche_transfer (read-only) and writes small tables and figures into sherlock_spatial/results/eda and figures."""
+Reads only the per-section h5ad files in DATA/h5ad (made by scripts/prepare_sections.py) and writes small tables and figures into results/eda and figures."""
 import sys, json, itertools
 from pathlib import Path
 import numpy as np, pandas as pd, scipy.sparse as sp, anndata as ad
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-HERE = Path(__file__).resolve().parent.parent            # sherlock_spatial/
-sys.path.insert(0, str(HERE))
+HERE = Path(__file__).resolve().parent.parent            # repo root
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE / "week1"))
+from paths import H5, CELLCHATDB, MYELOID_63
 from spatialkit.graphs import build_graph, graph_stats
 from spatialkit.composition import neighbor_composition
 
-NT = Path("/mnt/disks/gse311112/niche_transfer")
-H5 = NT / "intermediate/h5ad"
-HASH = "3baad046"
 SECTIONS = ["S1", "S2", "S5", "S6", "SNU21", "S34", "SNU33"]
 OUT = HERE / "results/eda"; OUT.mkdir(parents=True, exist_ok=True); FIG = HERE / "figures"; FIG.mkdir(exist_ok=True)
 MYELOID = {"myeloid", "microglia"}
@@ -22,7 +20,7 @@ Q = 0.10                                                   # control quantile
 obs_all, comp_all = [], []
 adatas = {}
 for s in SECTIONS:
-    a = ad.read_h5ad(H5 / f"{s}_{HASH}.h5ad"); adatas[s] = a
+    a = ad.read_h5ad(H5 / f"{s}.h5ad"); adatas[s] = a
     print(s, a.shape, flush=True)
 types = sorted(set(pd.concat([a.obs["major"].astype(str) for a in adatas.values()])) - {"unlabeled", "nan"})
 tix = {t: i for i, t in enumerate(types)}; nt = len(types)
@@ -37,7 +35,7 @@ for s in SECTIONS:
     A, D = build_graph(xy, "delaunay_50"); st = graph_stats(A, D)
     my = np.where(o["is_myeloid"].values)[0]
     F, deg = neighbor_composition(A, lab, nt, cells=my, mode="exclude")
-    d = o.iloc[my][["celltype", "major", "patient", "section"]].copy(); d["cell"] = o.index[my]
+    d = o.iloc[my][["celltype", "major", "patient", "section", "af"]].copy(); d["cell"] = o.index[my]
     d["deg"] = deg; d["x"] = xy[my, 0]; d["y"] = xy[my, 1]
     for t in types: d["f_" + t] = F[:, tix[t]]
     d["nonmy_frac"] = F[:, nm_idx].sum(1)
@@ -47,9 +45,8 @@ for s in SECTIONS:
 M = pd.concat(obs_all, ignore_index=True)
 pd.DataFrame(rows_stats).to_csv(OUT / "section_summary.csv", index=False)
 
-# anatomical region (af) from the 4480 consensus-niche table, joined by (section, cell)
-cn = pd.read_parquet(NT / "intermediate/niches/consensus_niches_afea06ee.parquet", columns=["section", "cell", "af"]).drop_duplicates(["section", "cell"])
-M = M.merge(cn, on=["section", "cell"], how="left"); M["af"] = M["af"].fillna("NA").astype(str)
+# anatomical region (af) comes from the authors' anatomical-feature bins, assigned in scripts/prepare_sections.py
+M["af"] = M["af"].fillna("NA").astype(str)
 print("af coverage among myeloid cells: %.3f" % (M["af"] != "NA").mean(), M["af"].value_counts().to_dict(), flush=True)
 
 # ---------- (a) cells per type per patient
@@ -123,7 +120,7 @@ Mv.groupby("af").agg(n=("cell", "size"), mean_nonmy=("nonmy_frac", "mean"), ctrl
 
 # ---------- (e) ligand-receptor coverage of the panel (CellChatDB human)
 import rdata
-db = rdata.read_rda(str(HERE / "work/CellChatDB.human.rda"))["CellChatDB.human"]
+db = rdata.read_rda(str(CELLCHATDB))["CellChatDB.human"]
 inter, cplx = db["interaction"], db["complex"]
 subs = {str(k): [str(x) for x in r if str(x) != ""] for k, r in cplx.iterrows()}
 def units(name): name = str(name); return subs.get(name, [name])
@@ -152,9 +149,12 @@ for thr in (0.05, 0.10):
 res["panel_size"] = len(panel); json.dump(res, open(OUT / "lr_coverage_summary.json", "w"), indent=1, default=str); print(json.dumps(res, indent=1, default=str), flush=True)
 cov[cov.receptor_myeloid_frac >= 0.10].sort_values("receptor_myeloid_frac", ascending=False).head(40).to_csv(OUT / "cellchatdb_myeloid_receptor_pairs_top40.csv", index=False)
 
-# ---------- (f) myeloid-state gene coverage (TSKGA scRef_xeniumPanel.csv)
-pn = pd.read_csv(NT / "TSKGA/Fig5/scRef_xeniumPanel.csv", index_col=0)
-state = pn[pn["celltype"].str.contains("Mg|Mac|Monocyte|DC|Granulocyte", regex=True)][["celltype", "major_celltype"]].copy()
+# ---------- (f) myeloid-state gene coverage (authors' panel table, via the committed list)
+# the 63 gene names come from the committed list; their state labels (celltype, major_celltype) from the committed table of the previous run
+# (derived from the authors' panel table, which is not redistributed here)
+my63 = pd.read_csv(MYELOID_63)["gene"].tolist(); assert len(my63) == 63
+lab63 = pd.read_csv(OUT / "myeloid_state_genes_63.csv", index_col=0)[["celltype", "major_celltype"]]
+state = lab63.loc[my63].copy()
 state["in_h5ad_panel"] = [g in panel for g in state.index]; state["frac_myeloid_cells_detected"] = [expr.get(g, np.nan) for g in state.index]
 state.index.name = "gene"; state.sort_values(["celltype", "gene"]).to_csv(OUT / "myeloid_state_genes_63.csv")
 print("myeloid-state genes:", len(state), "in panel:", int(state.in_h5ad_panel.sum()), state.celltype.value_counts().to_dict(), flush=True)

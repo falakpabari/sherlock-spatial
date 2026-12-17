@@ -22,7 +22,7 @@ Everything else (`z`, `x_pred`, results) is written by SHERLOCK, not supplied. A
 - Raw counts must be in `.X`. The tutorial's Norman loader also keeps a `counts` layer, which is not required.
 
 ## Norman combinatorial example, as run here (reduced budget)
-CPU VM, torch threads 32 (SHERLOCK resets the thread count), data cached on the data disk (1.6 GB). **60 epochs instead of the tutorial's 500** (about 40 s per epoch, 41 minutes of training; 500 epochs would be about 9 hours on this CPU VM), validation every 10 epochs, L0 warmup 30 epochs. 22 of 88 labelled pairs held out as in the tutorial (seed 42).
+CPU only, torch threads 32 (SHERLOCK resets the thread count), data cached locally (1.6 GB). **60 epochs instead of the tutorial's 500** (about 40 s per epoch, 41 minutes of training; 500 epochs would be about 9 hours on this CPU machine), validation every 10 epochs, L0 warmup 30 epochs. 22 of 88 labelled pairs held out as in the tutorial (seed 42).
 
 | result | value |
 |---|---|

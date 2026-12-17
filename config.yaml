@@ -1,0 +1,24 @@
+# Used by scripts/prepare_sections.py. Paths are relative to the data folder (SPATIAL_DATA, default ./data).
+paths:
+  xenium_extracted: extracted                                          # S1 S2 S5 S6 SNU21 (Zenodo 17622242), S34 SNU33 (Zenodo 18029149)
+  labels_csv: source_data/source_data_files/xenium_4samples_meta.data.csv   # authors' per-cell annotations (Zenodo 21929980)
+  af_dir: source_data/source_data_files                                # authors' anatomical-feature bins
+  out_h5ad: h5ad
+
+data:
+  # section name -> (folder under xenium_extracted, 'sample' value in the labels table, patient)
+  sections:
+    S1:    {dir: S1/outs_10x,    sample: S1,     patient: SNU25}
+    S2:    {dir: S2/outs_10x,    sample: S2,     patient: SNU25}
+    S5:    {dir: S5/outs_10x,    sample: S5,     patient: SNU25}
+    S6:    {dir: S6/outs_10x,    sample: S6,     patient: SNU18}
+    SNU21: {dir: SNU21/SNU21,    sample: EGFR-4, patient: SNU21}
+    S34:   {dir: S34/outs_10x,   sample: S34,    patient: SNU25}
+    SNU33: {dir: SNU33/outs_10x, sample: s1-3,   patient: SNU33}
+  keep_only_annotated: true      # keep only cells present in the authors' table
+  fill_missing_label: unlabeled  # annotated cells with an empty cell type keep their place in the graph
+  myeloid_major: [myeloid, microglia]
+  min_total_counts: 10           # applied only if qc_filter is true
+  qc_filter: false
+
+af_files: {SNU21: SNU21_AF.csv, SNU33: SNU33_AF.csv, SNU18: "SNU18+SNU25_AF.csv", SNU25: "SNU18+SNU25_AF.csv"}

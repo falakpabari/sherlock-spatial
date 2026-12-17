@@ -1,6 +1,6 @@
 # sherlock_spatial status (COMS 4762)
 
-Last updated 2026-11-06 (after the interim-report runs). The write-up is `INTERIM_REPORT.md`. Branch `sherlock-week1` (local commits; see "Git" below).
+Last updated 2026-11-06 (after the interim-report runs). The write-up is `INTERIM_REPORT.md`. Branch `main`.
 
 ## Dates
 - **Interim report: 2026-11-13** (Falak's figure, not checked on Courseworks; confirm there).
@@ -11,7 +11,7 @@ Steps 1 to 3, the cell-type-only and linear baselines, and one SHERLOCK run on S
 ## Done
 | step | what | where |
 |---|---|---|
-| 1 | Interim-report EDA from the per-section h5ad files (read-only from `niche_transfer`) | `week1/01_eda.py`, `results/eda/`, `figures/eda_*.png` |
+| 1 | Interim-report EDA from the per-section h5ad files (from `data/h5ad/`, made by `scripts/prepare_sections.py`) | `week1/01_eda.py`, `results/eda/`, `figures/eda_*.png` |
 | 2 | Cloned SHERLOCK and SHERLOCK_Reproducibility (in `work/`, untracked), installed `azizilab-sherlock` 0.1.0 in an isolated venv, ran the Norman combinatorial example end to end at a **reduced 60 epochs** (tutorial: 500), documented the input format | `week1/02_norman_example.py`, `results/norman_example/`, `SHERLOCK_INPUT_FORMAT.md`, `figures/sherlock_norman_training_curve.png` |
 | 3 | Spatial input: 163,469 myeloid cells from the 7 sections, neighbor-type fractions (Delaunay-50) as the descriptor, version-1 pair labels, controls under both definitions, spillover gene masks stored (not applied), 5 block holdouts for SNU21 | `week1/03_build_input.py`, `work/spatial_input_myeloid.h5ad` (untracked, 164 MB), `results/spatial_input/` |
 | 4 | SHERLOCK (combinatorial, version-1 pair labels) on SNU21, holdout rep 0, both control definitions; training curve, held-out R², average-neighborhood-vs-control Pearson r | `week1/04_sherlock_snu21.py`, `week1/05_plot_training_curve.py`, `results/sherlock_snu21/`, `figures/sherlock_snu21_*_training_curve.png` |
@@ -25,7 +25,7 @@ Steps 1 to 3, the cell-type-only and linear baselines, and one SHERLOCK run on S
 - Pair labels (top two non-myeloid neighbor types present at >= 10% of annotated neighbors): 14 of 36 two-type pairs have >= 200 cells in >= 3 patients. This drops to 6 at a 20% cutoff and 1 at 30%, so the presence threshold matters.
 - Controls (lowest 10% within patient x region x subtype strata): the two definitions pick largely different cells (only 12 to 28% of low-fraction controls are also average-composition controls). Low-fraction controls concentrate in a few regions (27% of NE cells, 19% of IFN, 17% of BS). 110 of 266 strata with >= 20 cells have >= 20 low-fraction controls; 99 have >= 20 average-composition controls.
 - Ligand-receptor coverage (CellChatDB human, panel of 348 genes): 34 cognate pairs have both genes on the panel (23 ligands, 25 receptors). 19 involve a receptor detected in >= 10% of myeloid cells (28 at >= 5%). This sits at the "about 20 pairs" decision threshold in the proposal, so the encoder-versus-ligand-receptor priority is still open.
-- Myeloid-state genes: 63 panel genes assigned to myeloid states in the TSKGA panel file (`results/eda/myeloid_state_genes_63.csv`, with the list printed in the EDA log). The full spillover mask is the other 285 panel genes.
+- Myeloid-state genes: 63 panel genes assigned to myeloid states in the authors' panel table (list in `results/spatial_input/myeloid_state_63_genes.csv`; `results/eda/myeloid_state_genes_63.csv`, with the list printed in the EDA log). The full spillover mask is the other 285 panel genes.
 
 ### Norman example (reduced budget: 60 epochs, CPU, about 41 min of training)
 ATE Pearson r: all 0.724, singles 0.696, seen pairs 0.753, held-out pairs 0.736. Interaction classification on the 22 held-out pairs: weighted F1 0.626, ARI 0.329. The manuscript reports ATE r about 0.85 for combinations at the full setting, so these are lower as expected. The point was to check the pipeline.
@@ -53,7 +53,7 @@ Reconstruction R² of counts at the observed library size, held-out: SHERLOCK 0.
 
 ## Not done (next steps)
 1. NCEM baseline.
-2. SIMVI baseline (the SNU21 model is already trained in `niche_transfer`).
+2. SIMVI baseline (the SNU21 model was trained in the 4480 project).
 3. SHERLOCK on folds 1 to 4 and more seeds (the five-fold baselines and the SHERLOCK placebo/retune on fold 0 are done); random-cell regime.
 4. Apply the two spillover masks to the response, then recompute everything.
 5. Hypotheses to test for the SHERLOCK gap, none tested yet: condition on myeloid subtype (use `treatment_key`), merge or drop rare labels, more regularization or fewer epochs, a lower-rank covariance.
@@ -64,16 +64,16 @@ Reconstruction R² of counts at the observed library size, held-out: SHERLOCK 0.
 ## Disclosure
 `sherlock_spatial/spatialkit` is lifted from the 4480 pipeline. The repo README says both instructors have to be told. The README says a revised 4762 proposal copy (`proposal_v2_shared_code.tex`) states it; confirm the 4762 instructor has actually been told.
 
-## How to rerun (VM `falak-pabari-cll-cpu`, us-central1-b)
-Repo clone: `/mnt/disks/gse311112/niche-project`; always use the data disk (the boot disk is 96% full). Environment: `sherlock_spatial/work/venv` (inherits the shared `niche_transfer/env`, which is not modified). Check `top` first; the VM is shared and has `@reboot` cron jobs (Cell Ranger batch, scVI) that start whenever it boots.
+## How to rerun
+Data layout and download: see `README.md`. Per-section files go to `data/h5ad/<section>.h5ad` (or `$SPATIAL_DATA/h5ad`), made by `scripts/prepare_sections.py`. SHERLOCK scripts need an environment with `azizilab-sherlock` and torch.
 ```
-cd /mnt/disks/gse311112/niche-project/sherlock_spatial
-work/venv/bin/python week1/01_eda.py                      # about 1 min
-work/venv/bin/python week1/03_build_input.py              # about 1.5 min
-NT=24 work/venv/bin/python week1/02_norman_example.py 60 10   # about 50 min
-NT=24 work/venv/bin/python week1/04_sherlock_snu21.py lowfrac 300 0   # about 6 min (or avgcomp)
+python scripts/prepare_sections.py                        # Xenium sections + authors' labels -> data/h5ad/
+python week1/01_eda.py                                    # about 1 min
+python week1/03_build_input.py                            # about 1.5 min
+NT=24 python week1/02_norman_example.py 60 10             # about 50 min
+NT=24 python week1/04_sherlock_snu21.py lowfrac 300 0     # about 6 min (or avgcomp)
 ```
 SHERLOCK resets torch to 32 threads regardless of `NT`, so only run one heavy job at a time.
 
 ## Git
-Commits are local on `sherlock-week1`. The deploy key on the VM is read-only, so `git push` is rejected ("key has been marked as read only"). To push, add a deploy key with write access (or push from a machine with GitHub credentials).
+Commits are on `main`. Generated files go to `work/` (not tracked).
