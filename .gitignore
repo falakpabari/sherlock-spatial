@@ -1,3 +1,8 @@
 work/
+data/
 __pycache__/
 *.pyc
+*.pt
+*.h5ad
+.venv/
+.DS_Store

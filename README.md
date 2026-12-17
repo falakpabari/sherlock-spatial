@@ -1,6 +1,33 @@
-# sherlock_spatial (COMS 4762 project scaffold)
+# sherlock-spatial
 
-Starting point for the COMS 4762 project (extending SHERLOCK to estimate niche effects *within* spatial data). The code in `spatialkit/` is lifted from the BMCS 4480 pipeline (`../src/`) so that both projects use the same, already-validated definitions of spatial graphs, neighborhood composition, holdouts and noise ceilings. It depends only on numpy and scipy and does not import anything from the 4480 code or config, so this folder can be moved out of the repo as is.
+COMS 4762 project (Falak Pabari, solo): estimating niche effects on glioblastoma myeloid cells with a SHERLOCK-style perturbation model. Cells in a Xenium spatial section are treated as "perturbed" by the cell types around them (neighbor-type fractions, Delaunay graph, 50 um cap), and SHERLOCK ([azizilab/SHERLOCK](https://github.com/azizilab/SHERLOCK)) is compared with cell-type-only and linear baselines against a noise ceiling. It is the sequel to the BMCS 4480 project `niche-project` (https://github.com/falakpabari/niche-project); `spatialkit/` comes from that project and the Xenium data are the same.
+
+## Status
+Interim report done (`INTERIM_REPORT.md`; run log in `STATUS.md`). Final-report items open: the F1-F6 follow-ups are not run yet.
+
+## Layout
+- `spatialkit/` graphs, neighbor composition, spatial holdouts, split-half noise ceiling (numpy and scipy only)
+- `week1/` numbered scripts (01 EDA, 02 Norman example, 03 build input, 04 to 07 SHERLOCK and baselines, 08 aggregate, 09 to 14 follow-ups), `paths.py` (data locations), `queue_*.sh` (batch runs)
+- `scripts/prepare_sections.py` builds the per-section h5ad files (config in `config.yaml`)
+- `tests/test_smoke.py` synthetic-data test of `spatialkit`
+- `results/`, `figures/` committed tables and plots; `work/` (not tracked) generated inputs, checkpoints, logs
+- `STATUS.md`, `INTERIM_REPORT.md`, `SHERLOCK_INPUT_FORMAT.md` documentation
+
+## Quick start
+```
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python tests/test_smoke.py          # spatialkit, synthetic data
+python week1/08_aggregate.py        # rebuilds the interim tables and figure from the committed results/
+```
+Full pipeline (needs the data below; heavy steps need the optional SHERLOCK and torch lines of `requirements.txt`):
+`scripts/prepare_sections.py` -> `week1/01_eda.py` (also needs `CellChatDB.human.rda` in the data folder) -> `week1/03_build_input.py` (writes `work/spatial_input_myeloid.h5ad`) -> `week1/04_sherlock_snu21.py`, `06_baselines_folds.py`, `07_sherlock_variants.py` (or `queue_*.sh`, `PYTHON=... bash week1/queue_item1.sh`), `10_linear_suite.py` -> `08_aggregate.py`, `09_control_agreement_centered.py`, `14_aggregate_items.py`. `02_norman_example.py` needs a clone of SHERLOCK in `work/SHERLOCK`. Details and run times are in `STATUS.md`.
+
+## Data (not committed)
+Everything is read from one folder, `data/` or `$SPATIAL_DATA`: the extracted Xenium sections, the authors' per-cell label table and anatomical-feature tables (paths in `config.yaml`), and then `h5ad/<section>.h5ad`. Sources are the Zenodo records listed in `docs/DATA.md` of https://github.com/falakpabari/niche-project. The authors' gene-panel table is not redistributed; the 63 myeloid-state genes derived from it are in `results/spatial_input/myeloid_state_63_genes.csv`.
+
+## spatialkit
+The code in `spatialkit/` is lifted from the BMCS 4480 pipeline (`src/` of the 4480 repo) so that both projects use the same, already-validated definitions of spatial graphs, neighborhood composition, holdouts and noise ceilings. It depends only on numpy and scipy and does not import anything from the 4480 code or config.
 
 | module | what it provides | origin in the 4480 code |
 |---|---|---|
@@ -9,7 +36,7 @@ Starting point for the COMS 4762 project (extending SHERLOCK to estimate niche e
 | `holdout.py` | `holdout_block` (whole tiles of a 5 x 5 grid until 20% of cells are held out), `holdout_random` (same size), deterministic in (seed, repeat) | `mlplib.py` (`tile_ids`, `holdout_block`, `holdout_random`) |
 | `ceiling.py` | `split_half_ceiling` (two disjoint random halves of each cell's neighbors, R2, r, Spearman-Brown 2r/(1+r)), `r2` | `09_noise_ceiling.py` |
 
-Check: `python3 tests/test_smoke.py` (synthetic data; graphs, composition, holdouts, ceiling).
+Check: `python tests/test_smoke.py` (synthetic data; graphs, composition, holdouts, ceiling).
 
 ## What to carry over as protocol (from the 4480 results)
 - Report every accuracy as a fraction of a noise ceiling; a model that "beats a baseline" without a ceiling says little (4480: composition ceiling 0.41 block / 0.43 random, SIMVI shift 0.80 / 0.82).
@@ -20,7 +47,13 @@ Check: `python3 tests/test_smoke.py` (synthetic data; graphs, composition, holdo
 ## What is not shared with the 4480 project
 Models, targets and questions differ: 4480 is about transferring niche signal to dissociated scRNA (encoder, optimal transport baseline, outlier flags, conformal coverage); this project is about SHERLOCK within spatial data. Shared: the Xenium data download, TERRA as a baseline, and this utility code. This is disclosed in the 4480 proposal (v2) and has to be disclosed to the 4762 instructor too.
 
+## What is not shared with the 4480 project
+Models, targets and questions differ: 4480 is about transferring niche signal to dissociated scRNA (encoder, optimal transport baseline, outlier flags, conformal coverage); this project is about SHERLOCK within spatial data. Shared: the Xenium data download, TERRA as a baseline, and this utility code. This is disclosed in the 4480 proposal (v2) and has to be disclosed to the 4762 instructor too.
+
 ## Next steps (proposals, not done)
-1. Port the two SNU21 evaluation harnesses (`../src/07_ot_mapping.py` holdout loop, `../src/21_mlp_encoder.py`) as thin examples that call `spatialkit` instead of the 4480 config.
+1. Port the two SNU21 evaluation harnesses (`src/07_ot_mapping.py` holdout loop, `src/21_mlp_encoder.py` of the 4480 repo) as thin examples that call `spatialkit` instead of the 4480 config.
 2. Decide the SHERLOCK target: perturbation shift of a latent baseline vs the niche composition; define its split-half ceiling with `split_half_ceiling` before fitting anything.
 3. Reproduce the 4480 numbers (graph degree, ceiling 0.41 / 0.43) from `spatialkit` on SNU21 as a regression test before using it on new data.
+
+## License
+MIT, see `LICENSE`.
