@@ -14,16 +14,19 @@ bs["method_label"] = bs["method"] + np.where(bs["placebo"], " [shuffled neighbor
 bs["effect_r"] = bs.apply(lambda r: f"{r.effect_r_mean:.2f} +- {r.effect_r_sd:.2f}", axis=1); bs["fraction_of_ceiling"] = bs.apply(lambda r: f"{r.frac_ceiling_mean:.2f} +- {r.frac_ceiling_sd:.2f}", axis=1)
 t1 = bs.pivot(index="method_label", columns="control", values=["effect_r", "fraction_of_ceiling"]); t1.to_csv(OUT / "table_baselines_5fold.csv"); print(t1.to_string())
 
+VARIANTS = ["v1", "v1_placebo", "retune", "retune_placebo", "retune_dose", "retune_dose_placebo"]
 # ---------- SHERLOCK runs on fold 0: week-1 (v1) and the variants
 rows = []
 for c in ("lowfrac", "avgcomp"):
     f = HERE / f"results/sherlock_snu21/{c}_rep0/summary.json"
     if f.exists():
         s = json.load(open(f)); rows.append(dict(variant="v1", control=c, placebo=False, best_val_epoch=np.nan, train_r=s["sherlock_effect_r_train"], val_r=np.nan, test_r=s["sherlock_effect_r_heldout"], ceiling=s["noise_ceiling_spearman_brown"]))
-for f in sorted(glob.glob(str(HERE / "results/sherlock_variants/*/summary.json"))):
-    s = json.load(open(f)); rows.append(dict(variant=s["variant"], control=s["control"], placebo=s["placebo"], best_val_epoch=s["best_val_epoch"], train_r=s["train_r"], val_r=s["val_r_best"], test_r=s["test_r"], ceiling=s["ceiling_sb"]))
+for f in sorted(glob.glob(str(HERE / "results/sherlock_variants/*_rep0/summary.json"))):   # fold 0, seed 0 only (later folds and seeds are aggregated in 14_aggregate_items.py)
+    s = json.load(open(f))
+    if s["variant"] not in VARIANTS: continue
+    rows.append(dict(variant=s["variant"], control=s["control"], placebo=s["placebo"], best_val_epoch=s["best_val_epoch"], train_r=s["train_r"], val_r=s["val_r_best"], test_r=s["test_r"], ceiling=s["ceiling_sb"]))
 sh = pd.DataFrame(rows); sh["test_fraction_of_ceiling"] = sh["test_r"] / sh["ceiling"]; sh["train_minus_test"] = sh["train_r"] - sh["test_r"]
-sh["variant"] = pd.Categorical(sh["variant"], ["v1", "v1_placebo", "retune", "retune_placebo", "retune_dose", "retune_dose_placebo"], ordered=True); sh = sh.sort_values(["control", "variant"]); sh.to_csv(OUT / "table_sherlock_fold0.csv", index=False); print(sh.round(3).to_string(index=False))
+sh["variant"] = pd.Categorical(sh["variant"], VARIANTS, ordered=True); sh = sh.sort_values(["control", "variant"]); sh.to_csv(OUT / "table_sherlock_fold0.csv", index=False); print(sh.round(3).to_string(index=False))
 
 # ---------- agreement of predicted effects across the two control definitions (SHERLOCK variants, fold 0)
 agr = []
