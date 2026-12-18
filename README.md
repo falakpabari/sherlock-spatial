@@ -1,6 +1,6 @@
 # sherlock-spatial
 
-COMS 4762 project (Falak Pabari, solo): estimating niche effects on glioblastoma myeloid cells with a SHERLOCK-style perturbation model. Cells in a Xenium spatial section are treated as "perturbed" by the cell types around them (neighbor-type fractions, Delaunay graph, 50 um cap), and SHERLOCK ([azizilab/SHERLOCK](https://github.com/azizilab/SHERLOCK)) is compared with cell-type-only and linear baselines against a noise ceiling. It is the sequel to the BMCS 4480 project `niche-project` (https://github.com/falakpabari/niche-project); `spatialkit/` comes from that project and the Xenium data are the same.
+COMS 4762 project (Falak Pabari): estimating niche effects on glioblastoma myeloid cells with a SHERLOCK-style perturbation model. Cells in a Xenium spatial section are treated as "perturbed" by the cell types around them (neighbor-type fractions, Delaunay graph, 50 um cap), and SHERLOCK ([azizilab/SHERLOCK](https://github.com/azizilab/SHERLOCK)) is compared with cell-type-only and linear baselines against a noise ceiling. It is the sequel to the BMCS 4480 project `niche-project` (https://github.com/falakpabari/niche-project); `spatialkit/` comes from that project and the Xenium data are the same.
 
 ## Status
 Interim report done (`INTERIM_REPORT.md`; run log in `STATUS.md`). F1 to F6 follow-ups done (see below).
