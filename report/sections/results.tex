@@ -1,0 +1,50 @@
+On SNU21, SHERLOCK itself reached a held-out $r$ of 0.53 to 0.61 on fold 0, against 0.80 for ridge on neighbor fractions averaged over five folds, so the ridge suite is the instrument for every test below. The additive model, with one term per neighbor type, reaches 0.906, 0.947, 0.977 and 0.895 of the noise ceiling on all 348 genes within SNU21, SNU18, SNU25 and SNU33. Across patients it reaches 0.703 (Figure~\ref{fig:additive}).
+
+\begin{figure}[tbp]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}\centering\includegraphics[width=\textwidth]{figures/additive_fraction_ceiling.png}\caption{additive fraction of ceiling}\label{fig:additive}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}\centering\includegraphics[width=\textwidth]{figures/interaction_genes.png}\caption{top 15 interaction genes}\label{fig:genes}\end{subfigure}
+\caption{(a) Additive model, fraction of the noise ceiling, by gene set. Within-patient bars are SNU21 only. (b) Genes ranked by delta, the pairwise gain in variance explained, on SNU21, mean $\pm$ standard deviation over five folds.}
+\label{fig:two}
+\end{figure}
+
+The 348 genes split into 63 myeloid-state genes and 285 other genes, which mostly mark other cell types. On the 63 genes the additive model scores 0.839 within SNU21 and 0.534 across patients. On the 285 it scores 0.917 and 0.737 (Figure~\ref{fig:additive}). The other-type markers are more predictable, which is what spillover predicts.
+
+On nucleus-only counts, which exclude the cell boundary where spillover lands, the additive model still reaches 0.862 and 0.955 of the ceiling on the 63 and 285 gene sets (Table~\ref{tab:nuc}). The pairwise gain halves on the 63 state genes ($+0.0066 \pm 0.0034$ against $+0.0131 \pm 0.0036$ for whole-cell counts at the same depth) and vanishes on the 285 other-type markers ($-0.0004 \pm 0.0034$, 3 of 5 folds).
+
+\begin{table}[!b]
+\centering\small
+\begin{tabular}{llcccc}\toprule
+genes & counts & additive & squares gain & pairwise gain & folds positive\\\midrule
+63 & nuclear & $0.862 \pm 0.014$ & $+0.028 \pm 0.013$ & $+0.0066 \pm 0.0034$ & 5 of 5\\
+63 & whole cell, same depth & $0.890 \pm 0.018$ & $+0.019 \pm 0.010$ & $+0.0131 \pm 0.0036$ & 5 of 5\\
+63 & whole cell, full & $0.839 \pm 0.014$ & $+0.026 \pm 0.014$ & $+0.0049 \pm 0.0019$ & 5 of 5\\
+285 & nuclear & $0.955 \pm 0.032$ & $+0.024 \pm 0.003$ & $-0.0004 \pm 0.0034$ & 3 of 5\\
+285 & whole cell, same depth & $0.948 \pm 0.021$ & $+0.022 \pm 0.002$ & $+0.0053 \pm 0.0032$ & 5 of 5\\
+285 & whole cell, full & $0.917 \pm 0.015$ & $+0.021 \pm 0.005$ & $+0.0056 \pm 0.0015$ & 5 of 5\\\bottomrule
+\end{tabular}
+\caption{Nucleus-only refit on SNU21, mean $\pm$ standard deviation over five folds.}
+\label{tab:nuc}
+\end{table}
+
+Squares help in every setting (Table~\ref{tab:nuc}), positive in all five folds in each patient and in four of four held-out patients.
+
+
+Once squares are in the model, the pairwise products add a gain of 0.005 to 0.021 within a patient, positive in all five folds in every patient. For SNU21 the paired $t$ over folds is 5.85 ($p = 0.004$). The gain depends on the score and the ridge strength. With the pooled $r$ it is $-0.003$ and positive in two of five folds. With $\alpha = 0.1$ it is 0.001 and positive in two of five. Across patients the gain is negative in all four held-out patients, with a mean of $-0.016$ (Figure~\ref{fig:gain}).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}\centering\includegraphics[width=\textwidth]{figures/f_gain_within.png}\caption{within patient}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}\centering\includegraphics[width=\textwidth]{figures/f_gain_lopo.png}\caption{leave-one-patient-out}\end{subfigure}
+\caption{Gain from the pairwise products after squares, by gene set.}
+\label{fig:gain}
+\end{figure}
+
+Ranking genes by delta, the held-out variance explained by the pairwise model minus that of the additive plus squares model, the top 15 contain 1 of the 63 myeloid-state genes. The rest are astrocyte, oligodendrocyte, endothelial and stromal markers (Figure~\ref{fig:genes}). The gain is spread thinly, since 197 of 348 genes have a positive mean delta and the largest is 0.021.
+
+
+The criterion within SNU21 is met and the criterion across patients is not, since none of the four held-out patients is positive. The interaction term does not survive. I had run the set-composition model in November, before I fixed the rule. It scored $+0.004 \pm 0.016$ over the pair-label model, higher in two of five folds.
+
+To test the conclusion outside tumors, I ran the same suite on SEA-AD cortex, 27 donors, with neurons as focal cells (see Methods). SEA-AD has no panel annotation, so I defined markers from the data as genes whose mean expression leads (neuron) or trails (other type) by at least 0.3 log2 units, giving 56 neuron markers, 70 other-type markers and 14 genes in neither. The additive model reaches 1.185 of the ceiling within donor and 0.873 across donors on all 140 genes. Within donor the held-out ceiling is conservative and the fraction of ceiling exceeds 1, so those fractions are unreliable. After squares, pairwise products add $-0.0099 \pm 0.0171$ within donor (standard deviation over donors, positive in 6 of 27 donors) and $+0.0139 \pm 0.0142$ across donors (positive in 23 of 27). Both marker sets and avgcomp controls give the same signs. Across donors the pairwise term helps, the opposite of glioblastoma, where it lowers the score across patients (mean $-0.016$, negative in 4 of 4). A small interaction may exist for cortex neurons, where none transfers for glioblastoma myeloid cells. It is a lead, not a result, until the marker rule is validated on that panel. Microglia as focal cells carry little signal, with only 2 focal-marker genes.
+
+Interim controls show the models use real neighborhood information. Shuffling the training neighborhoods drops the linear model on neighbor fractions from $r$ of 0.80 to $-0.07$ with lowfrac controls and $-0.01$ with avgcomp controls. SHERLOCK placebo runs reach a held-out $r$ of $-0.17$ to 0.08, against 0.53 to 0.61 for the real runs.
