@@ -93,7 +93,7 @@ Every value read by script from the committed files. Filters unless stated: cont
 - as stored in results/final/f_items_summary.csv (setting=november_sherlock_run_before_decision): +0.0037 +/- 0.0157, higher in 2 of 5 folds
 
 ## Interim-report headline numbers copied into Introduction / Methods
-Source: /Users/falakpabari/Desktop/COMS4762/interim_report_source/interim_report.tex (outside repo; source of truth). Each string below was checked to be present in report/sections/*.tex.
+Source: interim_report_source/interim_report.tex of the COMS 4762 interim report (outside repo; source of truth). Each string below was checked to be present in report/sections/*.tex.
 
 - 729,307 annotated cells (Intro)
 - 348-gene panel
