@@ -1,4 +1,4 @@
-# Used by scripts/prepare_sections.py. Paths are relative to the data folder (SPATIAL_DATA, default ./data).
+# Used by scripts/01_prepare_sections.py. Paths are relative to the data folder (SPATIAL_DATA, default ./data).
 paths:
   xenium_extracted: extracted                                          # S1 S2 S5 S6 SNU21 (Zenodo 17622242), S34 SNU33 (Zenodo 18029149)
   labels_csv: source_data/source_data_files/xenium_4samples_meta.data.csv   # authors' per-cell annotations (Zenodo 21929980)

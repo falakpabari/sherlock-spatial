@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+% ---------------------------------------------------------------------------
+% STYLE SWITCH. The official NeurIPS style file (neurips_2025.sty) was not
+% found locally and was not downloaded. Fallback preamble below: article 11pt
+% with 1 inch margins. Once neurips_2025.sty is placed in report/, delete the
+% three fallback lines (geometry, setstretch-free) and use instead:
+%   \usepackage[preprint]{neurips_2025}
+% (the NeurIPS style fixes the body at 10pt; it does not honor the 11pt option,
+% so the body font would need a manual override if 11pt must be kept.)
+% ---------------------------------------------------------------------------
+\usepackage[margin=1in]{geometry}            % FALLBACK, remove with the .sty
+% \usepackage[preprint]{neurips_2025}          % SWITCH: uncomment, remove geometry line
+
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[font=small,skip=3pt]{caption}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}\setlength{\intextsep}{6pt}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+
+\title{Treating spatial neighborhoods as perturbations: extending SHERLOCK to estimate niche effects on glioblastoma myeloid cells}
+\author{Falak Pabari\\ MS Computer Science, Azizi Lab, COMS 4762}
+\date{}
+
+\linespread{1.0}\begin{document}
+\vspace{-2em}\maketitle\vspace{-1em}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\section{Introduction}
+\input{sections/introduction}
+
+\section{Methods}
+\input{sections/methods}
+
+\section{Results}
+\input{sections/results}
+
+\section{Discussion}
+\input{sections/discussion}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

@@ -6,3 +6,12 @@ __pycache__/
 *.h5ad
 .venv/
 .DS_Store
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz

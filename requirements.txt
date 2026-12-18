@@ -7,9 +7,9 @@ anndata>=0.10
 pyyaml>=6.0
 rdata>=0.9
 
-# Optional: prepare_sections.py (reads the Xenium h5 files)
+# Optional: scripts/01_prepare_sections.py (reads the Xenium h5 files)
 # scanpy>=1.10
 
-# Optional: SHERLOCK scripts (02, 04, 07)
+# Optional: SHERLOCK run (scripts/03_sherlock.py)
 # azizilab-sherlock==0.1.0
 # torch>=2.0
