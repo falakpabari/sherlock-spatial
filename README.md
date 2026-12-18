@@ -58,6 +58,13 @@ Models, targets and questions differ: 4480 is about transferring niche signal to
 ## License
 MIT, see `LICENSE`.
 
+## Processed data
+The processed input `spatial_input_myeloid.h5ad` (about 164 MB), the `results/final/` tables and the two gain figures are in a Google Drive folder: https://drive.google.com/drive/folders/1XFnpMBX4DxBtcOkvrn2cuBPlassibjos?usp=sharing . Download the h5ad and point the scripts at it:
+```
+export SPATIAL_INPUT=/path/to/spatial_input_myeloid.h5ad      # or place it at data/spatial_input_myeloid.h5ad
+```
+The folder has a README.txt that lists each file and the script that reads it.
+
 ## F1 to F6 follow-ups
 `scripts/15_f_items.py` runs the final-report items with ridge models (about 2 minutes on a laptop): F1 spillover split (348 genes = 63 myeloid-state + 285 other), F2 contrast r score, F3 saturation control, F4 gain vs spread, F5 leave-one-patient-out, F6 decision rule. It needs `spatial_input_myeloid.h5ad` (built by `week1/03_build_input.py`, about 164 MB, not committed): set `SPATIAL_INPUT=/path/to/spatial_input_myeloid.h5ad` or place it at `$SPATIAL_DATA/spatial_input_myeloid.h5ad` (default `data/`). The script exits with a message if it is missing.
 ```
