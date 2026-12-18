@@ -65,3 +65,5 @@ SPATIAL_INPUT=path/to/spatial_input_myeloid.h5ad python3 scripts/15_f_items.py  
 python3 scripts/15_f_items.py --quick                                                    # smoke test, writes work/quick/
 ```
 Outputs: `results/final/` (f_items.csv, f_items_summary.csv, f_decision.txt, f_items_notes.md), `figures/f_gain_within.png`, `figures/f_gain_lopo.png`; results in `STATUS.md`.
+
+New files (scripts/16_extra_runs.py; needs the 4480 SNU21 nuclear count file for item 1 and a CellChatDB.human export for item 3, neither committed): `results/final/f_nuclear.csv` and `f_nuclear_notes.md` (nucleus-only vs depth-matched whole-cell refit), `results/final/interaction_genes.csv` and `figures/interaction_genes.png` (per-gene held-out R2 gain of pairs beyond squares), `results/final/lr_pairs.txt` and `lr_pairs.csv` (CellChatDB human pairs fully on the 348-gene panel).
