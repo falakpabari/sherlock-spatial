@@ -3,7 +3,7 @@
 COMS 4762 project (Falak Pabari, solo): estimating niche effects on glioblastoma myeloid cells with a SHERLOCK-style perturbation model. Cells in a Xenium spatial section are treated as "perturbed" by the cell types around them (neighbor-type fractions, Delaunay graph, 50 um cap), and SHERLOCK ([azizilab/SHERLOCK](https://github.com/azizilab/SHERLOCK)) is compared with cell-type-only and linear baselines against a noise ceiling. It is the sequel to the BMCS 4480 project `niche-project` (https://github.com/falakpabari/niche-project); `spatialkit/` comes from that project and the Xenium data are the same.
 
 ## Status
-Interim report done (`INTERIM_REPORT.md`; run log in `STATUS.md`). Final-report items open: the F1-F6 follow-ups are not run yet.
+Interim report done (`INTERIM_REPORT.md`; run log in `STATUS.md`). F1 to F6 follow-ups done (see below).
 
 ## Layout
 - `spatialkit/` graphs, neighbor composition, spatial holdouts, split-half noise ceiling (numpy and scipy only)
@@ -57,3 +57,11 @@ Models, targets and questions differ: 4480 is about transferring niche signal to
 
 ## License
 MIT, see `LICENSE`.
+
+## F1 to F6 follow-ups
+`scripts/15_f_items.py` runs the final-report items with ridge models (about 2 minutes on a laptop): F1 spillover split (348 genes = 63 myeloid-state + 285 other), F2 contrast r score, F3 saturation control, F4 gain vs spread, F5 leave-one-patient-out, F6 decision rule. It needs `spatial_input_myeloid.h5ad` (built by `week1/03_build_input.py`, about 164 MB, not committed): set `SPATIAL_INPUT=/path/to/spatial_input_myeloid.h5ad` or place it at `$SPATIAL_DATA/spatial_input_myeloid.h5ad` (default `data/`). The script exits with a message if it is missing.
+```
+SPATIAL_INPUT=path/to/spatial_input_myeloid.h5ad python3 scripts/15_f_items.py            # writes results/final/ and figures/f_gain_*.png
+python3 scripts/15_f_items.py --quick                                                    # smoke test, writes work/quick/
+```
+Outputs: `results/final/` (f_items.csv, f_items_summary.csv, f_decision.txt, f_items_notes.md), `figures/f_gain_within.png`, `figures/f_gain_lopo.png`; results in `STATUS.md`.

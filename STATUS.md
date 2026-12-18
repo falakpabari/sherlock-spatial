@@ -75,5 +75,11 @@ NT=24 python week1/04_sherlock_snu21.py lowfrac 300 0     # about 6 min (or avgc
 ```
 SHERLOCK resets torch to 32 threads regardless of `NT`, so only run one heavy job at a time.
 
+## F1 to F6 results
+Script `scripts/15_f_items.py`, outputs in `results/final/` (f_items.csv, f_items_summary.csv, f_decision.txt, f_items_notes.md) and `figures/f_gain_within.png`, `figures/f_gain_lopo.png`. Ridge (alpha 1.0, 0.1 as sensitivity), contrast score = contrast r / contrast ceiling, gene sets 348 / 63 / 285, 5 folds x 3 seeds within patient, leave-one-patient-out. Sanity check: SNU21 fold 0 lowfrac additive pooled r 0.78964 (November 0.78964), ceiling 0.91558 (0.91558).
+- Gain after squares (c minus b), 63 genes, lowfrac: SNU21 +0.0049 +- 0.0019 (5 of 5 folds, t 5.85, p 0.0043); SNU18 +0.0164, SNU25 +0.0212, SNU33 +0.0211 (all 5 of 5).
+- Leave-one-patient-out, 63 genes: SNU18 -0.0318, SNU21 -0.0087, SNU25 -0.0230, SNU33 -0.0005 (0 of 4 positive).
+- Decision: the interaction term does not survive (within-patient criterion met, leave-one-patient-out criterion not met). November set-composition SHERLOCK: +0.004 +- 0.016 over pair labels, run before the decision.
+
 ## Git
 Commits are on `main`. Generated files go to `work/` (not tracked).
