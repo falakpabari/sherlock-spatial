@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{cA}{HTML}{0072B2}
+\definecolor{cB}{HTML}{E69F00}
+\definecolor{cC}{HTML}{009E73}
+\definecolor{cD}{HTML}{CC79A7}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small, >=Stealth]
+  % input bars: neighbor-type fractions
+  \node[anchor=east,align=right] at (-0.2,2.6) {Neighbor-type\\fractions (input)};
+  \foreach \i/\w/\c/\l in {0/2.0/cA/type 1, 1/1.3/cB/type 2, 2/0.8/cC/type 3, 3/0.4/cD/type 4}{
+    \fill[\c] (0,{1.8-0.7*\i}) rectangle (\w,{1.8-0.7*\i+0.45});
+    \node[anchor=east] at (-0.1,{1.8-0.7*\i+0.225}) {\l};
+    \coordinate (in\i) at (\w,{1.8-0.7*\i+0.225});
+  }
+  % cell box
+  \node[draw,rounded corners,thick,fill=gray!12,minimum width=2.6cm,minimum height=2.2cm,align=center] (cell) at (6.2,1.0) {myeloid\\cell};
+  % output
+  \node[draw,rounded corners,thick,minimum width=2.6cm,minimum height=1.0cm,align=center] (expr) at (11.6,1.0) {expression\\(output)};
+  % additive arrows, one per type
+  \foreach \i/\c in {0/cA,1/cB,2/cC,3/cD}{
+    \draw[->,thick,\c] (in\i) -- (cell.west |- in\i);
+  }
+  \node[above=2pt,font=\sffamily\scriptsize\itshape] at (3.9,1.95) {additive: one arrow per type};
+  \draw[->,very thick] (cell.east) -- (expr.west);
+  % interaction: one separate arrow from the combination of types
+  \node[draw,dashed,rounded corners,red!70!black,minimum width=3.2cm,align=center] (int) at (6.2,3.9) {interaction\\(combinations of types)};
+  \draw[->,very thick,dashed,red!70!black] (0.9,2.35) .. controls (1.5,3.9) .. (int.west);
+  \draw[->,very thick,dashed,red!70!black] (int.east) .. controls (10,3.9) .. (expr.north);
+\end{tikzpicture}
+\end{document}

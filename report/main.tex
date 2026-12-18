@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+% ---------------------------------------------------------------------------
+% STYLE SWITCH. The official NeurIPS style file (neurips_2025.sty) was not
+% found locally and was not downloaded. Fallback preamble below: article 11pt
+% with 1.5in margins. Once neurips_2025.sty is placed in report/, delete the
+% three fallback lines (geometry, setstretch-free) and use instead:
+%   \usepackage[preprint]{neurips_2025}
+% (the NeurIPS style fixes the body at 10pt; it does not honor the 11pt option,
+% so the body font would need a manual override if 11pt must be kept.)
+% ---------------------------------------------------------------------------
+\usepackage[margin=1.5in]{geometry}            % FALLBACK, remove with the .sty
+% \usepackage[preprint]{neurips_2025}          % SWITCH: uncomment, remove geometry line
+
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+
+\title{Treating spatial neighborhoods as interventions: extending SHERLOCK to estimate niche effects on glioblastoma myeloid cells}
+\author{Falak Pabari\\ MS Computer Science, Azizi Lab\\ COMS 4762}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Abstract}
+% Abstract text to be added (user will send the text plan).
+\todo{abstract}
+
+\section{Introduction}
+\input{sections/introduction}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/idea_cartoon.pdf}
+\caption{The idea. A myeloid cell's expression is modeled from the fractions of neighbor types around it. Additive model: one arrow per neighbor type. Interaction: one separate term for combinations of types.}
+\label{fig:idea}
+\end{figure}
+
+\section{Methods}
+\input{sections/methods}
+
+\section{Results}
+% Results text to be added (user will send the text plan).
+% Figures available in figures/: f_gain_within.png, f_gain_lopo.png, additive_fraction_ceiling.png
+% All numbers to cite are listed in numbers.md.
+\todo{F1: spillover split, 348 = 63 + 285 gene sets}
+\todo{F2: contrast r versus pooled r}
+\todo{F3: saturation control (squares before pairwise products)}
+\todo{F4: gain versus spread}
+\todo{F5: leave-one-patient-out}
+\todo{F6: decision rule and outcome}
+
+\section{Discussion}
+% Discussion text to be added (user will send the text plan).
+\todo{discussion}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

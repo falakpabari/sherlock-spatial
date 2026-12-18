@@ -1,0 +1,31 @@
+\subsection{Data}
+I used seven Xenium sections from four patients: SNU18, SNU21, SNU25 (four sections: S1, S2, S5 and S34) and SNU33. The authors' panel table assigns 63 of the 348 genes to myeloid states, and I treated the other 285 as candidate spillover genes, meaning transcripts of neighboring cells that end up in a cell's own counts. I kept the myeloid and microglia cells that have at least one annotated neighbor, which gave 163,469 cells (SNU25 85,287, SNU21 34,321, SNU18 23,454, SNU33 20,407). Counts were scaled to 10,000 per cell and log2 transformed with a pseudocount of one. Neighbors came from a Delaunay graph with edges longer than 50 microns removed, which gave a mean degree of 5.8 and under 1\% isolated cells.
+
+For each myeloid cell I computed the fraction of its annotated neighbors that belong to each non-myeloid type. On average 56\% of a myeloid cell's neighbors are non-myeloid. The most common neighbors are oligodendrocytes (mean fraction 0.18) and neoplastic cells (0.13), and OPCs are rare (0.01). A neighbor type counted as present at a fraction of at least 0.1. A cell's label is its two most abundant present types, written A+B, a single present type, or none. Of the 36 possible pairs, 14 have at least 200 cells in at least 3 patients at this threshold. Table~\ref{tab:pairs} shows that this falls to 6 and 1 at thresholds of 0.2 and 0.3, so the cutoff decides what counts as a combination.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{lccc}\toprule
+presence threshold & 0.1 & 0.2 & 0.3\\\midrule
+pairs with at least 200 cells in at least 3 patients (of 36) & 14 & 6 & 1\\\bottomrule
+\end{tabular}
+\caption{Support for two-type pair labels at three presence thresholds.}
+\label{tab:pairs}
+\end{table}
+
+I defined a control in two ways, each taking the lowest 10\% within strata of patient, anatomical region and myeloid subtype (strata with fewer than 20 cells were skipped). The first takes the cells with the lowest total non-myeloid fraction, which I call lowfrac. The second takes the cells whose composition is closest to the patient average, which I call avgcomp. They pick largely different cells: only 12 to 28\% of lowfrac controls are also avgcomp controls. If the lowest 10\% is flagged patient-wide instead of within strata, 27\% of the cells in the necrotic region (NE), 19\% in IFN and 17\% in BS are flagged. Having few non-myeloid neighbors therefore concentrates in a few regions and is close to being a niche of its own.
+
+Of 3,233 human CellChatDB interactions, 34 cognate pairs have both genes on the panel (23 ligands and 25 receptors), and 19 involve a receptor detected in at least 10\% of myeloid cells (28 at 5\%). That is right at the threshold of about 20 pairs set in the proposal for preferring a set encoder over ligand-receptor weighting, so that choice was left open.
+
+In a PCA of the myeloid cells, PC1 and PC2 explain 8.9\% and 6.9\% of the variance. They separate the patients partly and do not separate the cells by dominant neighbor type, so neighbor type is not the main axis of variation in the 348 genes.
+
+\subsection{Evaluation}
+The task was on SNU21. I held out whole spatial tiles of a 5 by 5 grid until 20\% of the cells were held out, which gives five folds, with the same helper and settings as my other project. For each label with at least 30 held-out cells (16 to 20 per fold), the observed effect is the mean log2 CP10K expression of its held-out cells minus that of the held-out controls. A model is scored by the Pearson $r$ between predicted and observed effects over all labels and 348 genes. I report $r$ raw and as a fraction of a noise ceiling: the held-out cells are split into random halves, the effects of the two halves are correlated, and the Spearman-Brown correction gives the ceiling, which is 0.84 to 0.94 across folds.
+
+\subsection{Baselines}
+The baselines were fit on the training cells and predict log2 CPM per cell, and effects were computed from the predictions in the same way. They are cell-type only (the mean expression of the myeloid subtype), ridge regression on the nine neighbor fractions, and ridge on subtype plus the fractions (alpha 1). For the interaction test I added the 36 pairwise products of the nine fractions to the ridge features. For the placebo I permuted the training cells' neighborhoods among the training cells and kept the true neighborhoods for the held-out cells.
+
+\subsection{SHERLOCK}
+I checked the pipeline on SHERLOCK's Norman example at a reduced 60 of 500 epochs. For the spatial data I used combinatorial mode with synergy, pair labels from the top two neighbor types, and all 348 genes. The first setting, v1, trains for 300 epochs with an L0 weight of 0.1 and no validation split. The retune takes a validation block from the training region (15\% of the training cells), picks the epoch with the best validation effect $r$, and uses stronger regularization (L0 weight 0.5, penalties of 1e-2, KL weight 2). SHERLOCK has no per-cell dose input, so I added one: for a pair-labelled cell the scale of each parent is its neighbor fraction divided by the mean fraction among cells carrying that type, clipped to 0 to 2, and it is set to 1 at evaluation. The retune was also run on all five folds with three seeds (lowfrac controls only), averaged over seeds within a fold.
+
+\todo{November set-composition disclosure: the set-composition model was run in November, before the decision rule was fixed (see numbers.md)}
