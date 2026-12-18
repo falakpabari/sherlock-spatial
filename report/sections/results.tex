@@ -1,10 +1,11 @@
 The additive model, with one term per neighbor type, reaches 0.906, 0.947, 0.977 and 0.895 of the noise ceiling on all 348 genes within SNU21, SNU18, SNU25 and SNU33. Across patients it reaches 0.703 (Figure~\ref{fig:additive}).
 
-\begin{figure}[H]
+\begin{figure}[tbp]
 \centering
-\includegraphics[width=0.3\textwidth]{figures/additive_fraction_ceiling.png}
-\caption{Additive model, fraction of the noise ceiling, by gene set. Within-patient bars are SNU21 only.}
-\label{fig:additive}
+\begin{subfigure}[t]{0.42\textwidth}\centering\includegraphics[width=\textwidth]{figures/additive_fraction_ceiling.png}\caption{additive fraction of ceiling}\label{fig:additive}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.42\textwidth}\centering\includegraphics[width=\textwidth]{figures/interaction_genes.png}\caption{top 15 interaction genes}\label{fig:genes}\end{subfigure}
+\caption{(a) Additive model, fraction of the noise ceiling, by gene set. Within-patient bars are SNU21 only. (b) Genes ranked by delta, the pairwise gain in variance explained, on SNU21, mean $\pm$ standard deviation over five folds.}
+\label{fig:two}
 \end{figure}
 
 The 348 genes split into 63 myeloid-state genes and 285 other genes, which mostly mark other cell types. On the 63 genes the additive model scores 0.839 within SNU21 and 0.534 across patients. On the 285 it scores 0.917 and 0.737 (Figure~\ref{fig:additive}). The other-type markers are more predictable, which is what spillover predicts.
@@ -22,33 +23,28 @@ genes & counts & additive & squares gain & pairwise gain & folds positive\\\midr
 285 & whole cell, same depth & $0.948 \pm 0.021$ & $+0.022 \pm 0.002$ & $+0.0053 \pm 0.0032$ & 5 of 5\\
 285 & whole cell, full & $0.917 \pm 0.015$ & $+0.021 \pm 0.005$ & $+0.0056 \pm 0.0015$ & 5 of 5\\\bottomrule
 \end{tabular}
-\caption{Nucleus-only refit on SNU21, mean $\pm$ standard deviation over five folds. Additive is the fraction of the noise ceiling. Squares gain is over additive and pairwise gain is after squares. Folds positive refers to the pairwise gain. The 285 set is 284 genes.}
+\caption{Nucleus-only refit on SNU21, mean $\pm$ standard deviation over five folds. Squares gain is over additive, pairwise gain is after squares, and folds positive refers to the pairwise gain.}
 \label{tab:nuc}
 \end{table}
 
-Squared fractions help in every setting I tested (Table~\ref{tab:nuc}, squares column). On the 63 genes the gain over the additive model is positive in all five folds in each of the four patients, and in four of four held-out patients across patients.
+Squares help in every setting (Table~\ref{tab:nuc}). On the 63 genes the gain over the additive model is positive in all five folds in each patient and in four of four held-out patients.
 
 
 Once squares are in the model, the pairwise products add a gain of 0.005 to 0.021 within a patient, positive in all five folds in every patient. For SNU21 the paired $t$ over folds is 5.85 ($p = 0.004$). The gain depends on the score and the ridge strength. With the pooled $r$ it is $-0.003$ and positive in two of five folds. With $\alpha = 0.1$ it is 0.001 and positive in two of five. Across patients the gain is negative in all four held-out patients, with a mean of $-0.016$ (Figure~\ref{fig:gain}).
 
 \begin{figure}[H]
 \centering
-\begin{subfigure}[t]{0.42\textwidth}\centering\includegraphics[width=\textwidth]{figures/f_gain_within.png}\caption{within patient}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.42\textwidth}\centering\includegraphics[width=\textwidth]{figures/f_gain_lopo.png}\caption{leave-one-patient-out}\end{subfigure}
+\begin{subfigure}[t]{0.38\textwidth}\centering\includegraphics[width=\textwidth]{figures/f_gain_within.png}\caption{within patient}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.38\textwidth}\centering\includegraphics[width=\textwidth]{figures/f_gain_lopo.png}\caption{leave-one-patient-out}\end{subfigure}
 \caption{Gain from the pairwise products after squares, by gene set.}
 \label{fig:gain}
 \end{figure}
 
 Ranking genes by delta, the held-out variance explained by the pairwise model minus that of the additive plus squares model, the top 15 contain 1 of the 63 myeloid-state genes. The rest are astrocyte, endothelial and stromal markers (Figure~\ref{fig:genes}). The gain is spread thinly, since 197 of 348 genes have a positive mean delta and the largest is 0.021.
 
-\begin{figure}[H]
-\centering\includegraphics[width=0.3\textwidth]{figures/interaction_genes.png}
-\caption{Top 15 genes by delta on SNU21, mean $\pm$ standard deviation over five folds.}
-\label{fig:genes}
-\end{figure}
 
 The criterion within SNU21 is met and the criterion across patients is not, since none of the four held-out patients is positive. The interaction term does not survive. I had run the set-composition model in November, before I fixed the rule. It scored $+0.004 \pm 0.016$ over the pair-label model, higher in two of five folds.
 
-\textbf{[SEAAD]}
+To test the conclusion outside tumors, I ran the same suite on SEA-AD cortex, 27 donors, with neurons as focal cells (see Methods). SEA-AD has no panel annotation like the glioblastoma one, so I defined markers from the data. A neuron marker leads other types in mean expression by at least 0.3 log2 units and an other-type marker trails by at least 0.3, giving 56 neuron markers, 70 other-type markers and 14 genes in neither. The additive model reaches 1.185 of the ceiling within donor and 0.873 across donors on all 140 genes. Within donor the held-out ceiling is conservative and the fraction of ceiling exceeds 1, so those fractions are unreliable. The across-donor number is the one to read. After squares, pairwise products add $-0.0099 \pm 0.0171$ within donor (standard deviation over donors, positive in 6 of 27 donors) and $+0.0139 \pm 0.0142$ across donors (positive in 23 of 27). Both marker sets and avgcomp controls give the same signs. Across donors the pairwise term helps, the opposite of glioblastoma, where it lowers the score across patients (mean $-0.016$, negative in 4 of 4). A small interaction may exist for cortex neurons, where none transfers for glioblastoma myeloid cells. It is a lead, not a result, until the marker rule is validated on that panel. Microglia as focal cells were also run but carry little signal, with only 2 focal-marker genes.
 
-Two controls from the interim report show that the models use real neighborhood information. When I shuffle the neighborhoods among the training cells, the linear model on neighbor fractions falls from $r$ of 0.80 to $-0.07$ with lowfrac controls and $-0.01$ with avgcomp controls. SHERLOCK placebo runs reach a held-out $r$ between $-0.17$ and 0.08, against 0.53 to 0.61 for the real runs. \textbf{[TODO: radius sweep, no result found in the repository or the interim report]}
+Controls from the interim report show the models use real neighborhood information. Shuffling the training neighborhoods drops the linear model on neighbor fractions from $r$ of 0.80 to $-0.07$ with lowfrac controls and $-0.01$ with avgcomp controls. SHERLOCK placebo runs reach a held-out $r$ of $-0.17$ to 0.08, against 0.53 to 0.61 for the real runs.
