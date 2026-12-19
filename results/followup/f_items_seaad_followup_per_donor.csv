@@ -1,0 +1,973 @@
+control,alpha,gene_set,scope,gain,donor,value
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.028277307936181773
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.032475839168667475
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.012,0.051019889652860195
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.015,0.022706476273059994
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.025,0.040603029270256163
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.035,0.035937604124271605
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.040,0.050856435015394164
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.05269784510763542
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.001,0.03937027968686535
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.005,0.06880218930011073
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.006,0.06346940093011577
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.04280392949853806
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.012,0.04434541857582763
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.013,0.07156503855886864
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.014,0.030690978943705094
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.015,0.030940774089984746
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.07573432068069574
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.019,0.030442358391590485
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.021,0.08682912544559684
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.022,0.034639790093908385
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.023,0.052330955653206335
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.061124582031711894
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.028,0.13361375014777388
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.031,0.029880371729557265
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.039654075879213435
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.038,0.04914665082839287
+avgcomp,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.03594282323506626
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H20.33.001,0.03485933737163682
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H20.33.004,0.03520204623483192
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H20.33.012,0.012680214285975655
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H20.33.015,0.01390055343524943
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H20.33.025,0.019559598646958776
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H20.33.035,0.026386356990363957
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H20.33.040,0.024612680670371034
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H20.33.044,0.0293414524537845
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.001,0.014293737723137578
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.005,0.016292509567134683
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.006,0.05114318371846327
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.011,0.025128790039975257
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.012,0.04882667387168538
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.013,0.01713727984388491
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.014,0.022427001529305324
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.015,0.04833276194614178
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.016,0.01653264239221297
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.019,0.045121186993438034
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.021,0.07249834875712668
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.022,0.052958922175486034
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.023,0.013603190602480053
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.025,0.01465233342925698
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.028,0.01589537045245204
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.031,0.020052513019571006
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.032,0.0011489862999227718
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.038,0.005934171894351525
+avgcomp,1.0,all140,within donor,gain: +sq minus additive,H21.33.040,0.013344499361098716
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.001,-0.0013246756348339606
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.00995336802365665
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.01219940605701375
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.0045488497697406816
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.015968750165790024
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.009190248340296248
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.020328608600100773
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.02204963206578825
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.015300967172386604
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.008111652586935691
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.006,-0.0036060079060019623
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.006773868611028799
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.0036076922736756334
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.013,-0.002283461218363092
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.007836771008083665
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.02085574049872474
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.019793863861974126
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.0235871788695472
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.021,0.042077461235014435
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.00970126847388919
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.006875083477813293
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.004610247201755291
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.04685408868762986
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.018930570836467986
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.003947698264742838
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.038,-0.0017644045157310106
+avgcomp,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.015327435678178625
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H20.33.001,0.03540763141549874
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H20.33.004,0.03903561700424196
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H20.33.012,-0.026514567312339588
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H20.33.015,0.02894906783178397
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H20.33.025,0.06934957180019174
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H20.33.035,0.02187619943497221
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H20.33.040,0.017094197778466214
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H20.33.044,0.05033973200265618
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.001,0.09483307129447593
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.005,0.010922511803734936
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.006,0.05546811929038531
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.011,-0.00542138340989462
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.012,0.027836198235516862
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.013,0.036781428797070914
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.014,0.03402719134698329
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.015,0.038322026866885905
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.016,0.023879920519474962
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.019,0.07329615143969881
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.021,0.029671393849167504
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.022,0.08199459365470962
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.023,-0.02702247757864429
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.025,-0.029053198916714984
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.028,-0.0022972724906514808
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.031,0.037878478455434905
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.032,-0.022626090688721345
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.038,0.013698537322548665
+avgcomp,1.0,all140,LODO,gain: +sq minus additive,H21.33.040,0.018699983633969297
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.031119311141716066
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.03473394287451681
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,0.04899477828879317
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,0.023811125710760717
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,0.040564612595340055
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,0.03636650614324055
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,0.05047313516565399
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.05958618150431971
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,0.043330414454503696
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,0.0714675031318801
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,0.06253137028616718
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.04081137560390724
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,0.048166328722320184
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,0.08513110904267873
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,0.030149055598270635
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,0.030631749224737437
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.07898268312748269
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,0.02814552206433074
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.021,0.07663524554677137
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,0.030111474720600162
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,0.0542831834379085
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.058791406505483534
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,0.15985823262460808
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,0.0302421003671125
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.03555800420173871
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,0.04471674237226897
+avgcomp,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.03306310631672571
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.001,0.0447015269741704
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.004,0.0308640057599876
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.012,0.014189674306432698
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.015,0.016150835794685348
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.025,0.021618506774956803
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.035,0.027574777747848556
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.040,0.0267150138004717
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.044,0.029561797455947447
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.001,0.017344400070256283
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.005,0.01430188581512759
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.006,0.05179856791437709
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.011,0.024486790493762678
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.012,0.04947591421298747
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.013,0.022576842376259343
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.014,0.021143710014387862
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.015,0.04808991198645152
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.016,0.015933982005004177
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.019,0.04495503636554221
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.021,0.07150713052277613
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.022,0.05692649090663293
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.023,0.014809308809125454
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.025,0.01448826488138577
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.028,0.011609432237405626
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.031,0.024589695231967967
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.032,0.0008965651000565344
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.038,0.0028621615595043615
+avgcomp,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.040,0.013585176602917803
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,-0.0026237059664360185
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.012016625694768357
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.012396905778782497
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.004467103064137001
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.01626139602892651
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.007028893173754436
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.0212222686189123
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.02455562157472191
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.01955384166064167
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.013204724171045457
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,-0.0058403414317662605
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.006801223538846823
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.002615062748312358
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,-0.001209880548222797
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.00942486770246187
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.020595830318909436
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.02135580486704758
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.026218288138010637
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,0.03851341053604418
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.007984246639130999
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.00813241583509583
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.0022443456906816595
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.05778358200982103
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.02029593100681526
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.0006678473199014379
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,-0.0012329304960172482
+avgcomp,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.015111246720964866
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.001,0.0391715799793243
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.004,0.03262137716657454
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.012,-0.024505282320514077
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.015,0.03502791269366501
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.025,0.08107256735675461
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.035,0.024979331895293666
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.040,0.021314504741470452
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.044,0.05594312735883056
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.001,0.09964118072944539
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.005,0.0037397507499545846
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.006,0.05963787445327995
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.011,-0.0022093058052925496
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.012,0.025839289731240944
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.013,0.03430694412773572
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.014,0.04047249365461669
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.015,0.04394292702892699
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.016,0.02629376449948173
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.019,0.08190349881508086
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.021,0.03202343696926668
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.022,0.09462437367829546
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.023,-0.02484326036992568
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.025,-0.03746723732674029
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.028,-0.00930165946142858
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.031,0.04027504784407998
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.032,-0.008643836811027095
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.038,0.02434896812151921
+avgcomp,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.040,0.022571535918788688
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.017716800198370297
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.01965720917517144
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,0.04205071523623305
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,0.014335617621896057
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,0.02319857732497055
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,0.02352381972004025
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,0.03688338463027474
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.022396401021643086
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,0.023907001479478218
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,0.04494754458692651
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,0.044444967183963735
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.03112848498394194
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,0.026888986712303664
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,0.031165001034518136
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,0.02346579109840552
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,0.025811976542390536
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.044824814442525174
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,0.02814989528675227
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.021,0.09259297683451173
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,0.033263409222503704
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,0.03195701994331124
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.04467913753630581
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,0.06103711103119669
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,0.018924003121442157
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.049431214359947795
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,0.03688949232335048
+avgcomp,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.037094719354751504
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.001,0.014224582507181838
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.004,0.0397292637368476
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.012,0.010538863668280163
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.015,0.013907454179318046
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.025,0.01188384551724364
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.035,0.014413304647393321
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.040,0.021478980548522708
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.044,0.023107580052429633
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.001,0.006744554723931984
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.005,0.020044578118154188
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.006,0.04502888721632714
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.011,0.012724438503594504
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.012,0.029824597843709277
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.013,0.011813900968419055
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.014,0.018410018988263888
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.015,0.04390604033817813
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.016,0.01486264614252275
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.019,0.04428750207805643
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.021,0.04873324173734739
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.022,0.03804089975102576
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.023,0.009116833219560139
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.025,0.013145929245049093
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.028,0.0015497654937937089
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.031,0.008507928753947347
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.032,0.0026940486074822356
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.038,0.011661865155014661
+avgcomp,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.040,0.009526181418884727
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,0.0012789436305553625
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.004015344884973682
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.0097188187062891
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.0015349127185496636
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.007355658210566718
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.004467068746346947
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.012638199075219458
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.009338962685732977
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.007608252833853246
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,0.0063541687377592915
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,0.003515481242062579
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.002312651449407066
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.0012518157189886914
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,-0.013657106945732522
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,-0.0005288189999628212
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.004098986187846987
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.009769361046000236
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.004309966873210502
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,0.02615124278581238
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.006805619546223385
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.0008654156217098308
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.004325379262634876
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.004346571535061017
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.004032838690548379
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.010297279155792705
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.002862611860002362
+avgcomp,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.009782921300075409
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.001,0.014213039725433085
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.004,0.03864722644710694
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.012,-0.02313082855986759
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.015,0.00914596412884694
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.025,0.038516813431290986
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.035,0.010822462057862414
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.040,0.0038153673201185567
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.044,0.02734801627597183
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.001,0.05122451248975679
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.005,0.017062689514860452
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.006,0.03040278033075927
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.011,-0.0085271157692548
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.012,0.01622175835757189
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.013,0.03550472238301594
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.014,0.0074664173767274855
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.015,0.01601646890751285
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.016,0.011908031773860794
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.019,0.043796238386857866
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.021,0.00977107343296335
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.022,0.05339211242958919
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.023,-0.01842447767088795
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.025,-0.01063373267833334
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.028,0.023523497931014714
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.031,0.016482941979713783
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.032,-0.05219924920594876
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.038,-0.008307289170634613
+avgcomp,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.040,0.009585765808976965
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.026204926423593067
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.02878578888642158
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H20.33.012,0.05802994595145572
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H20.33.015,0.023581501777120817
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H20.33.025,0.05156791746255163
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H20.33.035,0.0392253444174
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H20.33.040,0.046312840170453784
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.06554234963480554
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.001,0.040071121014892075
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.005,0.093003413850139
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.006,0.09068873951873702
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.051273305222901966
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.012,0.04968807319910562
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.013,0.08893066567091945
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.014,0.04276087574934162
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.015,0.03707778891579849
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.08108333023748604
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.019,0.04255300390177852
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.021,0.1158672194573307
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.022,0.03427471582907882
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.023,0.08634484735228343
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.07003011552691629
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.028,0.15597264756222207
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.031,0.02704197229888039
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.06132519535446335
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.038,0.08838596882177252
+lowfrac,0.1,all140,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.043547404385852806
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H20.33.001,0.045944622581958194
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H20.33.004,0.037936087563630094
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H20.33.012,0.003950755758709512
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H20.33.015,0.02452847350283638
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H20.33.025,0.020004648491998678
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H20.33.035,0.013316940789545928
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H20.33.040,0.002542409061632389
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H20.33.044,0.02056174204955097
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.001,0.017457726248180983
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.005,0.016065173642250796
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.006,0.027929617463483103
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.011,0.02055821063960117
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.012,0.04734952160188488
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.013,0.018251948856847777
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.014,0.012493045382554913
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.015,0.03665064245723815
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.016,0.009412529681265491
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.019,0.04104456977542981
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.021,0.06108550989534489
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.022,0.03469575481608067
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.023,0.0040588010642435
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.025,-0.0025542081844887043
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.028,0.024884514470493002
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.031,0.009530426334461994
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.032,-0.002556623429616822
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.038,0.00350739877829942
+lowfrac,0.1,all140,within donor,gain: +sq minus additive,H21.33.040,0.011182960388859575
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H20.33.001,-0.0035855989932532806
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.012553084020991312
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.017404236819301366
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.005722641650341753
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.02019671579981508
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.011418057469245513
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.01565470866711094
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.024242558152827054
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.014563613830088307
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.0033013605683152036
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.006,-0.005199545291924679
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.014348812179768466
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.009960071428809503
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.013,0.011211591378365027
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.008964698643909697
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.02984650004690048
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.029578134778801668
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.028615450134126807
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.021,0.04637226815458628
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.00804042492947521
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.020743052672635764
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.0047580160329993015
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.048558980771056914
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.027038769663005224
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.014017724276857768
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.010986316989317846
+lowfrac,0.1,all140,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.021416084498331545
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H20.33.001,0.027549452935045182
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H20.33.004,0.02414816947074272
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H20.33.012,-0.040272321181396564
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H20.33.015,0.023451089625341592
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H20.33.025,0.05295908527028759
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H20.33.035,0.0031625964395050055
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H20.33.040,-0.004309080354665373
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H20.33.044,0.04007989754408314
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.001,0.09339664711182127
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.005,0.005370211968065863
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.006,0.0385874767997848
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.011,-0.017651215072031268
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.012,0.025188550467616033
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.013,0.02210344704147138
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.014,0.02715624409417927
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.015,0.031598915271082384
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.016,0.015299540263454925
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.019,0.07541123033268682
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.021,0.032972933477191324
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.022,0.06970548192316472
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.023,-0.04663162044611535
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.025,-0.04461569524717823
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.028,-0.023159361234054265
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.031,0.031230180166250676
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.032,-0.025663395471230643
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.038,0.00889717648681676
+lowfrac,0.1,all140,LODO,gain: +sq minus additive,H21.33.040,0.01162689967308006
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.027503188340481932
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.030121247932707762
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,0.057169288297421295
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,0.024595393498077822
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,0.05029565184145657
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,0.03778277044764322
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,0.042538934236972414
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.0748750651915926
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,0.04688131434713094
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,0.09366061710702911
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,0.08801454048878266
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.04861437562057391
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,0.05569004102447739
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,0.10487346232715056
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,0.04224766293488025
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,0.03602610390960992
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.08103504525680472
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,0.040538724861917785
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.021,0.10369876916988607
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,0.030549840326567823
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,0.08782033535987477
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.06612063560827486
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,0.18621736253119603
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,0.024623972640237524
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.057356763932250754
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,0.07800239703844936
+lowfrac,0.1,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.04007832880439954
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H20.33.001,0.05373600883134666
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H20.33.004,0.029708454119329097
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H20.33.012,0.0032149161789434277
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H20.33.015,0.02514115768915781
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H20.33.025,0.01887860014335052
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H20.33.035,0.010392397698139488
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H20.33.040,0.0012215444134768827
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H20.33.044,0.015466092631097106
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.001,0.017370318392814443
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.005,0.018252841924395913
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.006,0.028828082885581363
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.011,0.01740730681376479
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.012,0.04708344249259544
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.013,0.02271239954563442
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.014,0.009545285993823871
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.015,0.03516372250063693
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.016,0.008040558647574692
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.019,0.037842432949650506
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.021,0.057557706611432335
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.022,0.034461020189416214
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.023,0.003370662453202833
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.025,-0.0038520366621830338
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.028,0.021524206725961115
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.031,0.010676584840870307
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.032,-0.0025927714387186107
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.038,-0.005887948310842717
+lowfrac,0.1,focal_markers,within donor,gain: +sq minus additive,H21.33.040,0.010080308812850935
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,-0.004025000143739077
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.015671740336844264
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.01866480599613929
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.005865135805769306
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.019769392286331233
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.008272481248659869
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.016581557372670752
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.02600682576144775
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.019197033248440354
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.00504989125544586
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,-0.007836612219393913
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.015009970994341426
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.010420125902209532
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,0.019117160193905303
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.00981308216178578
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.0295438597530987
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.03170533595712777
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.03172717960391336
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,0.042573178397609324
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.006300030090625186
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.023164863251294743
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.0032843640170709953
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.059283895421897825
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.029035434927496828
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.01125813837358558
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.010080239626923504
+lowfrac,0.1,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.021618858463700263
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H20.33.001,0.027844145450126923
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H20.33.004,0.009975498179058073
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H20.33.012,-0.04311274364536111
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H20.33.015,0.02427311010185562
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H20.33.025,0.05523603070832217
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H20.33.035,-0.0009629176749392787
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H20.33.040,-0.005348608463820681
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H20.33.044,0.04107300060388219
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.001,0.092597395449599
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.005,-0.00028482456250744637
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.006,0.04013921077924376
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.011,-0.01875411731709542
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.012,0.019341291031435004
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.013,0.028385579186767318
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.014,0.02888030443848555
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.015,0.03546838941517372
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.016,0.011727729790534158
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.019,0.08184080182473286
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.021,0.033240711245526966
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.022,0.07685945873307054
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.023,-0.047974590817988716
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.025,-0.054858076809097156
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.028,-0.039971153743197374
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.031,0.030128453992025017
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.032,-0.014060785477853499
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.038,0.010656742053322343
+lowfrac,0.1,focal_markers,LODO,gain: +sq minus additive,H21.33.040,0.012677667847890373
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.014428531440833225
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.016504225558508168
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,0.048982376068650524
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,0.017318033361880758
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,0.026566255547532114
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,0.03136523602857566
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,0.03874442404772083
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.025556178722432987
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,0.026558274414937744
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,0.08016178750794256
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,0.06148385334811235
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.03980084410247331
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,0.024548164459590183
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,0.043089501587877166
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,0.03496797341597402
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,0.029580259713161583
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.05158254496152548
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,0.03806403463700092
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.021,0.13253493192470178
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,0.02703881088906268
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,0.057006669175731384
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.056490606550533284
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,0.06875868496691795
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,0.02136222634913887
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.05972434031130147
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,0.06183781522103904
+lowfrac,0.1,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.04538737071887078
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H20.33.001,0.02954042023908765
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H20.33.004,0.04896294552461311
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H20.33.012,0.007875995522089951
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H20.33.015,0.018222086503243418
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H20.33.025,0.017870089859655547
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H20.33.035,0.006367292843864503
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H20.33.040,0.0006650742539606735
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H20.33.044,0.02326834430620761
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.001,0.011674112593377473
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.005,0.007167391314645277
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.006,0.022630348956627966
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.011,0.012978128573641001
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.012,0.028494989781240765
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.013,0.011484090642615019
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.014,0.010683368782278047
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.015,0.03540649396267237
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.016,0.008811774557171637
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.019,0.04327952271061308
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.021,0.04957441515096783
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.022,0.02885265159860051
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.023,0.0057610109635279905
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.025,-0.00040776359491934144
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.028,0.01750974248056858
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.031,0.004427268496483006
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.032,-0.0037091516968772442
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.038,0.02513334617812779
+lowfrac,0.1,other_markers,within donor,gain: +sq minus additive,H21.33.040,0.011541807296877149
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,4.4503958811836775e-05
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.0026744890959624623
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.008654815724935316
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.00188237839963179
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.00514165840833769
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.005860205342899216
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.009628466539001512
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.009202469562485938
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.006215983473505493
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,0.004341891146249166
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,0.0021121938222024017
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.0049774342259935045
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.0012773282208911052
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,-0.018570952215099634
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.001521463394729805
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.005466788095838893
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.012314022386078594
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.0034400942517246458
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,0.022552514376740218
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.004175823185169736
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.007052652376914992
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.004909849444464598
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,-0.002174173647405242
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.0051055046559028705
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.013209347040316177
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.007808446455038753
+lowfrac,0.1,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.009713760374660874
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H20.33.001,0.01882844627288649
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H20.33.004,0.038758187932925514
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H20.33.012,-0.025710240726892986
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H20.33.015,0.0152162095573537
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H20.33.025,0.04708497736978512
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H20.33.035,0.005230717320349965
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H20.33.040,-0.01131660804117185
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H20.33.044,0.025339206230280187
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.001,0.05930969663480801
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.005,0.012075786376600561
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.006,0.02344163704763047
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.011,-0.012089108614772748
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.012,0.019895499581369824
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.013,0.017299604676591862
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.014,0.005815574018603109
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.015,0.012032710556094006
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.016,0.01499193625535955
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.019,0.04873184682887011
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.021,0.02027032071713797
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.022,0.05333391758349193
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.023,-0.026307386991414994
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.025,-0.02023381467369978
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.028,0.041240705599331684
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.031,0.0166848999166318
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.032,-0.05285291092012123
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.038,0.0035599835648429945
+lowfrac,0.1,other_markers,LODO,gain: +sq minus additive,H21.33.040,0.007788605546401817
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.02405542419005191
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.029159396392462567
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.012,0.05470949550668558
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.015,0.021029261368537444
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.025,0.045375614901520755
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.035,0.0397923736132908
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.040,0.04005619644543512
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.054379607921403394
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.001,0.03163376447751687
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.005,0.07704749186658577
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.006,0.06579411777889344
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.04340148867520632
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.012,0.04323749658191556
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.013,0.06790022974403298
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.014,0.03559917225190534
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.015,0.03401087302909578
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.06622347370650994
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.019,0.03683632582271734
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.021,0.08299324487335435
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.022,0.030216020482494166
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.023,0.06001382989790849
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.06663672867956683
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.028,0.12269498994837313
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.031,0.02656632911109935
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.04171265547180836
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.038,0.0741132816699479
+lowfrac,1.0,all140,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.03906727119529796
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H20.33.001,0.045461460569875656
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H20.33.004,0.03679833475502248
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H20.33.012,0.004229576060540419
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H20.33.015,0.024778438415481885
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H20.33.025,0.019569790773354967
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H20.33.035,0.013156034196423416
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H20.33.040,0.0016601356008376644
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H20.33.044,0.02073411566303074
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.001,0.01704215981400381
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.005,0.0144769738219086
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.006,0.0270909434803428
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.011,0.020311197425027183
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.012,0.04553985780921055
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.013,0.017774120530656523
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.014,0.01144748482496949
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.015,0.03709952344382139
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.016,0.010797336612610842
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.019,0.04089207037691733
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.021,0.05454708959324206
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.022,0.03373360202545839
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.023,0.005822745003981833
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.025,-0.002170359725323756
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.028,0.02627514611492776
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.031,0.009462911198199864
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.032,-0.001448865837120783
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.038,0.003270106114789062
+lowfrac,1.0,all140,within donor,gain: +sq minus additive,H21.33.040,0.010386635833030233
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.001,-0.0033390803393296142
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.012761840202521135
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.017201350287010198
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.005518948285346159
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.02029285298853778
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.011362869217355742
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.015749226092072743
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.024318313653370116
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.014715277323000264
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.0029521019063594167
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.006,-0.00483055534970267
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.014436401972355517
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.010106557695669371
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.013,0.011366905809420569
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.008978758946226573
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.029589619514263754
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.029415067742573853
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.028452151645302348
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.021,0.045567751124472866
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.008064219013652951
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.020299437448010993
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.004850958329794652
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.04884377763155334
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.026913296717147484
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.01390637501776415
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.011418607710294237
+lowfrac,1.0,all140,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.02124206816607288
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H20.33.001,0.02755102345271976
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H20.33.004,0.024093176432527175
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H20.33.012,-0.04022623831724392
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H20.33.015,0.02346509792327267
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H20.33.025,0.05292724079049871
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H20.33.035,0.0031997747608695226
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H20.33.040,-0.004294728350041188
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H20.33.044,0.040033626793530175
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.001,0.09331137145957391
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.005,0.0053429196287522185
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.006,0.038475170411898296
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.011,-0.01768748152996613
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.012,0.025169035989299315
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.013,0.02209852157575165
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.014,0.02712945771656139
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.015,0.031529288760508534
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.016,0.015278043147897158
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.019,0.07533662817821418
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.021,0.03283299849155652
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.022,0.06970382212540471
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.023,-0.04648241749225668
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.025,-0.044545781259928474
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.028,-0.02300370690548159
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.031,0.031184294000884183
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.032,-0.02570692544733788
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.038,0.008797574275873021
+lowfrac,1.0,all140,LODO,gain: +sq minus additive,H21.33.040,0.011607930358603857
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.025285190845607097
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.030137013716373673
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,0.05356930800171944
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,0.021968773515858242
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,0.04405811949065086
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,0.0393711813230897
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,0.03817555062272304
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.061928343673835595
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,0.036213195405680354
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,0.07777490000543552
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,0.06404486670120413
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.04145663494371443
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,0.04794969718236097
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,0.08283089036129843
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,0.0350527453455185
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,0.03347843844606957
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.06639007194039426
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,0.035595195907912824
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.021,0.0739082987824018
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,0.02699935985698665
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,0.06155344613775804
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.0627596502148473
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,0.14530173412864067
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,0.0249232268257642
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.037854607499903326
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,0.06440555189226194
+lowfrac,1.0,focal_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.03601531415082304
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.001,0.053227538248949324
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.004,0.028787185681691252
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.012,0.003519165197267915
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.015,0.025612086754051244
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.025,0.018522663543016238
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.035,0.009982694631796463
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.040,0.000569130471654411
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H20.33.044,0.016248979912341976
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.001,0.01688019794157314
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.005,0.015658203490913403
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.006,0.027700520405074647
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.011,0.01737816353699051
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.012,0.04509998766798606
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.013,0.02204243066461653
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.014,0.008698736098440074
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.015,0.03559835384903853
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.016,0.009517833041450041
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.019,0.037831528481882204
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.021,0.051525284880669986
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.022,0.033501906780700086
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.023,0.0052652092331162414
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.025,-0.003417793025854765
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.028,0.025405989916163607
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.031,0.010664866685284657
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.032,-0.001583270453634933
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.038,-0.004140954284600928
+lowfrac,1.0,focal_markers,within donor,gain: +sq minus additive,H21.33.040,0.009323255067659186
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,-0.00373168451245387
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.015880551409181987
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.018398008990881176
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.005654069208359203
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.019894672407237746
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.008270052793030391
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.01669491667972267
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.02610742685269074
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.019321844024515422
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,-0.0047304432072694524
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,-0.007381378033780472
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.015132774959808026
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.010588866938111341
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,0.01930434651472468
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.009831068742081062
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.0292987232713936
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.0315132590274767
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.031554373856095386
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,0.04178568278783046
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.006361318347360978
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.022692360150123325
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.0033823817217637497
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,0.059523619981385334
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.02890890280519831
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.011190316650888876
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.010567404633108457
+lowfrac,1.0,focal_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.021453079798403052
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.001,0.027854678392764565
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.004,0.009969773261895076
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.012,-0.043045600271096274
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.015,0.02429499713250194
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.025,0.05521471560061364
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.035,-0.0009039471752474437
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.040,-0.005324748462141593
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H20.33.044,0.04103975814955663
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.001,0.09252155253428784
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.005,-0.00028281849119526914
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.006,0.040024135329917776
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.011,-0.018791798449325325
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.012,0.019334912834881424
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.013,0.028399067778926756
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.014,0.0288505989686193
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.015,0.03539925241303177
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.016,0.011725726689519989
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.019,0.08176396819265774
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.021,0.033101206798268
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.022,0.07686545370852216
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.023,-0.04784202235815649
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.025,-0.05476920510958383
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.028,-0.03974295051520649
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.031,0.030092745573215396
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.032,-0.014113204616794661
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.038,0.010577691280512003
+lowfrac,1.0,focal_markers,LODO,gain: +sq minus additive,H21.33.040,0.01266836468506305
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.001,0.01301457744340806
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.004,0.017670562489128905
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.012,0.04525166246114076
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.015,0.01423184654566012
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.025,0.02473964353768232
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.035,0.02872638225137636
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.040,0.031037556638308095
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H20.33.044,0.02277981033550458
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.001,0.021031605942871456
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.005,0.061483487158404015
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.006,0.04675521090426238
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.011,0.03184241748534977
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.012,0.02353805154408417
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.013,0.02773185051377114
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.014,0.028653719266804156
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.015,0.02733440490373229
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.016,0.042368943461187136
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.019,0.029220107832659492
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.021,0.09610465810879854
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.022,0.02503731989087865
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.023,0.03847075356106666
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.025,0.054974738728980066
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.028,0.05221836048680473
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.031,0.02002290707448995
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.032,0.049943170740077036
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.038,0.05069219837015604
+lowfrac,1.0,other_markers,within donor,gain: +sq+pairs minus +sq,H21.33.040,0.03923259404113422
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.001,0.02908289698134303
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.004,0.04766798141283812
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.012,0.007786293893441432
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.015,0.018025625819498403
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.025,0.016956342045223893
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.035,0.006429057835281249
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.040,-0.0008244986939132115
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H20.33.044,0.021861784129939776
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.001,0.011714867110049987
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.005,0.008911819283232925
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.006,0.02270741660561315
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.011,0.012726326329154825
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.012,0.027765448756826183
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.013,0.01114209411754441
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.014,0.01035775048883214
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.015,0.03531105760265785
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.016,0.008919879438558986
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.019,0.04280640209901021
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.021,0.04559947356055072
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.022,0.028429064728069164
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.023,0.006252522695495033
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.025,0.00011285708575292652
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.028,0.015454545423415622
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.031,0.004295433125993453
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.032,-0.000385393187770644
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.038,0.021846816214241116
+lowfrac,1.0,other_markers,within donor,gain: +sq minus additive,H21.33.040,0.010752907138526613
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.001,0.00011805037619960768
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.004,0.0027859348640372206
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.012,0.00861392259560445
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.015,-0.0017525250052061736
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.025,0.005273713428394222
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.035,0.005832831478405853
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.040,0.009593575766317142
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H20.33.044,0.009284973239201966
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.001,0.006275143931238403
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.005,0.004464474963406184
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.006,0.002236420423109342
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.011,0.004974749579248039
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.012,0.0013451057357010132
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.013,-0.018356181563356166
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.014,0.0015379469310073945
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.015,0.0055080720413327455
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.016,0.012301025953278089
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.019,0.003432135034122763
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.021,0.02240139297779986
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.022,0.004216645552565068
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.023,0.006847534014863488
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.025,0.004904383162667725
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.028,-0.0017863255143364398
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.031,0.005155255812808179
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.032,0.013129154947376875
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.038,0.007938916664087303
+lowfrac,1.0,other_markers,LODO,gain: +sq+pairs minus +sq,H21.33.040,0.009671451683712196
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.001,0.018812694065983515
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.004,0.038650749994198264
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.012,-0.025702453342991594
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.015,0.015218190140382504
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.025,0.04704453903411887
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.035,0.005237738749420573
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.040,-0.011285731378765984
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H20.33.044,0.025301299312550207
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.001,0.059265610303192995
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.005,0.01201340459884026
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.006,0.023375561153692548
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.011,-0.01208384434480736
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.012,0.0198893763318988
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.013,0.01726495779456716
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.014,0.005829998585539231
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.015,0.012035700046712394
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.016,0.014938119528241867
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.019,0.04869198557073773
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.021,0.020118506679151715
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.022,0.053314956668907953
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.023,-0.026190302692706835
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.025,-0.02020587000364571
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.028,0.04119264812992207
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.031,0.016650240876304623
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.032,-0.05285103367267763
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.038,0.0034924466344197214
+lowfrac,1.0,other_markers,LODO,gain: +sq minus additive,H21.33.040,0.007768992406802067
