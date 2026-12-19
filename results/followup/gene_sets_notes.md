@@ -29,5 +29,5 @@ Contingency (rows old, columns new):
 | other (70) | 25 | 24 | 21 |
 | neither (14) | 13 | 0 | 1 |
 
-Overlap: focal and focal 53; other and other 24. 25 of the old "other" genes are reference neuronal markers (neuronal subtype genes such as PAX6, VIP, RORB, which the old rule called other because the old rule compared the focal coarse types against the other coarse types in the MERFISH means; in the reference they mark neuronal subclasses). The new other set is small (24), the panel is neuron-heavy.
+Overlap: focal and focal 53; other and other 24. 25 of the old "other" genes are reference neuronal markers (neuronal subtype genes such as VIP and RORB, which the old rule called other because the old rule compared the focal coarse types against the other coarse types in the MERFISH means; in the reference they mark neuronal subclasses). The new other set is small (24), the panel is neuron-heavy.
 Per-gene evidence (top supertypes) is in seaad_gene_sets_reference.csv. Raw table is not committed (24 MB).
