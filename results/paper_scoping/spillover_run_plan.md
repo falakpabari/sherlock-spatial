@@ -22,7 +22,7 @@ scripts/06_nuclear.py: inputs snu21_myeloid_counts.npz (all, nuc), xenium_meta.c
 | SPLIT | Does not fit: needs RCTD on all cells with an annotated GBM reference (GBmap), R + Seurat + spacexr install (large, GBs); ~21 GB peak RAM reported | R packages | not feasible on 16 GB / 1.8 GB disk | not applicable | > 16 GB | skip |
 Sources: ProSeg https://github.com/dcjones/proseg ; Baysor https://github.com/kharchenkolab/Baysor ; ovrlpy https://ovrlpy.readthedocs.io/stable/ ; SPLIT https://github.com/bdsc-tds/split ; earlier table results/followup/spillover_correction_tools.md. All runtimes are estimates; no tool publishes numbers for a 650k-cell Xenium section.
 
-**Recommendation: ProSeg on a cropped region first** (it yields a real corrected count matrix; ovrlpy only flags). Whole-section ProSeg/Baysor are over 6 hours or OOM risk: **ASK** the owner before any whole-section run; the VM is hands-off until Nov 13 per memory notes (check date; today is after it, but still needs the owner's go-ahead) and the laptop disk needs an external drive.
+**Recommendation: ProSeg on a cropped region first** (it yields a real corrected count matrix; ovrlpy only flags). Whole-section ProSeg/Baysor are over 6 hours or OOM risk: **ASK** the owner before any whole-section run (no VM use is assumed here); the laptop disk needs an external drive.
 
 ## 4. Steps (all run on an external drive; install and outputs NOT on the 1.8 GB internal disk)
 1. Choose crop: pick a rectangle (x_centroid/y_centroid from cells.csv.gz) with ~100k cells and >= 3,000 myeloid cells; record bounds (a pre-specified rule: largest-myeloid-count 3 mm x 3 mm window, no tuning on results). Padding margin 50 um around it for tool context.
