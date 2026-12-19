@@ -1,7 +1,7 @@
 # Reference gene sets (paper step 2)
 
 Date: 2026-12-19. Script: scripts/gene_sets_reference.py. Output: results/gene_sets_reference.csv (columns tissue, gene, prior_set, reference_set, reference_independent, reference, max_focal_mean, max_other_mean, diff) and results/gene_sets_gbm_contingency_xenium_window.csv.
-Gene sets committed before any model sees them. Commit hash of this table and script: COMMIT_HASH_PLACEHOLDER
+Gene sets committed before any model sees them. Commit hash of this table and script: b875a12cd565e89bdbb8788b6b114e22ac7631b1
 
 ## Rule (one rule, both tissues)
 Per gene, per cell type, trimmed mean of log-normalized expression. Focal marker if (max focal-type mean) - (max other-type mean) >= 1.0 log2 (2-fold); other-type marker is the mirror (<= -1.0); else neither.
