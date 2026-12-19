@@ -40,7 +40,7 @@ def r2(Y, Yh): return float(1 - ((Y - Yh) ** 2).sum() / ((Y - Y.mean(0)) ** 2).s
 
 
 # ---------------- neighborhood-composition target (4480)
-def _halves(neighbor_lists, labels, n_types, n_splits, seed, order, dtype):
+def split_half_halves(neighbor_lists, labels, n_types, n_splits, seed, order, dtype):
     """Disjoint random neighbor halves for every cell with >= 2 annotated neighbors. order='cell': cells outer, splits inner (spatialkit / niche.evaluate default);
     order='split': splits outer, cells inner (the draw order of the 4480 prepare_gbm noise_ceiling step; same distribution, different random numbers)."""
     labels = np.asarray(labels); rng = np.random.default_rng(seed); n = len(neighbor_lists)
@@ -59,20 +59,23 @@ def _halves(neighbor_lists, labels, n_types, n_splits, seed, order, dtype):
     else: raise ValueError(order)
     return HA, HB, ok
 
+def split_half_stats(HA, HB, m):
+    """dict(r2, r, spearman_brown, n_cells) of the half compositions HA, HB (n_splits x n x K) over the cells selected by the bool mask m (r2 symmetrized, r = mean split correlation)."""
+    r = _mean_r(HA, HB, m); r2s = np.mean([(r2(HB[s][m], HA[s][m]) + r2(HA[s][m], HB[s][m])) / 2 for s in range(len(HA))])
+    return dict(r2=float(r2s), r=r, spearman_brown=spearman_brown(r), n_cells=int(m.sum()))
+
 def _mean_r(HA, HB, m):
     return float(np.mean([np.corrcoef((HA[s][m] - HA[s][m].mean(0)).ravel(), (HB[s][m] - HB[s][m].mean(0)).ravel())[0, 1] for s in range(len(HA))]))
 
 def split_half_ceiling(neighbor_lists, labels, n_types, n_splits=20, seed=0, held=None, order="cell", dtype=np.float64):
     """neighbor_lists: list (per cell) of neighbor index arrays; labels: int array (-1 = unannotated). Returns dict(r2, r, spearman_brown, n_cells) on cells with >= 2 annotated
     neighbors (restricted to the boolean mask `held` if given). r = mean split-half correlation; spearman_brown = reliability(r) (the R2 ceiling); sqrt of it is the r ceiling."""
-    HA, HB, ok = _halves(neighbor_lists, labels, n_types, n_splits, seed, order, dtype); m = ok if held is None else ok & held
-    r2s = np.mean([(r2(HB[s][m], HA[s][m]) + r2(HA[s][m], HB[s][m])) / 2 for s in range(n_splits)]); r = _mean_r(HA, HB, m)
-    return dict(r2=float(r2s), r=r, spearman_brown=spearman_brown(r), n_cells=int(m.sum()))
+    HA, HB, ok = split_half_halves(neighbor_lists, labels, n_types, n_splits, seed, order, dtype); return split_half_stats(HA, HB, ok if held is None else ok & held)
 
 def split_half_reliability(neighbor_lists, labels, n_types, holds, n_splits=20, seed=0, order="cell", dtype=np.float32, score="r2", legacy=False):
     """One ceiling per column of `holds` (bool, n_cells x repeats): ceiling(mean split-half r over held-out cells with >= 2 annotated neighbors, score). Default dtype float32 and
     order='cell' reproduce niche.ceiling (the in-memory section build); order='split', dtype float64 reproduces the prepare_gbm noise_ceiling tables."""
-    HA, HB, ok = _halves(neighbor_lists, labels, n_types, n_splits, seed, order, dtype); holds = np.asarray(holds)
+    HA, HB, ok = split_half_halves(neighbor_lists, labels, n_types, n_splits, seed, order, dtype); holds = np.asarray(holds)
     return [ceiling(_mean_r(HA, HB, holds[:, r] & ok), score, legacy) for r in range(holds.shape[1])]
 
 
