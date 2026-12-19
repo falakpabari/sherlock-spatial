@@ -10,10 +10,10 @@ Usage: SEAAD_H5AD=... python scripts/08_seaad.py [--focal neurons,microglia] [--
 import os, sys, time, argparse, warnings
 from pathlib import Path
 import numpy as np, pandas as pd, scipy.sparse as sp, h5py
-from scipy.spatial import Delaunay
 warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(HERE))
 from spatialkit.holdout import holdout_block
+from spatialkit.graphs import build_graph
 from sherlock_spatial.models import products, design, flat_r, cen, ceilings_int, pool_setup, pool_score, fold_score, write_coverage, N_HALF, MIN_POOL
 ap = argparse.ArgumentParser(); ap.add_argument("--focal", default="neurons,microglia"); ap.add_argument("--quick", action="store_true"); ap.add_argument("--tau", type=float, default=0.3); ap.add_argument("--pooled", action="store_true", help="pooled out-of-fold scoring (on probation, not used by the paper); writes to results/pooled_probation"); args = ap.parse_args()
 H5 = os.environ.get("SEAAD_H5AD", str(HERE / "data/seaad/SEAAD_MTG_MERFISH.2024-12-11.h5ad")); LOG = os.environ.get("PROGRESS_LOG")
@@ -44,10 +44,7 @@ log(f"loaded {len(donor)} cells, {len(genes)} genes, types {TYPES}, {len(set(don
 mean_by_type = np.stack([X[code == k].mean(0) for k in range(K)])    # log2 scale
 
 # ---------------- helpers
-def adjacency(xyz):
-    S = Delaunay(xyz).simplices; E = np.unique(np.sort(np.vstack([S[:, [0, 1]], S[:, [1, 2]], S[:, [0, 2]]]), 1), axis=0)
-    E = E[np.linalg.norm(xyz[E[:, 0]] - xyz[E[:, 1]], axis=1) <= CAP]; n = len(xyz)
-    A = sp.coo_matrix((np.ones(len(E)), (E[:, 0], E[:, 1])), shape=(n, n)).tocsr(); return ((A + A.T) > 0).astype(np.float32).tocsr()
+def adjacency(xyz): return build_graph(xyz, "delaunay_%g" % CAP)[0].astype(np.float32)   # spatialkit Delaunay graph, edges <= CAP um
 def aug(X_): return np.c_[np.ones(len(X_)), X_]
 def solve(XtX, XtY): P = np.eye(XtX.shape[0]) * ALPHA; P[0, 0] = 0; return np.linalg.solve(XtX + P, XtY)   # ridge with unpenalised intercept (= sklearn Ridge)
 def onehot(l, nl): return sp.csr_matrix((np.ones(len(l)), (np.arange(len(l)), l)), shape=(len(l), nl))

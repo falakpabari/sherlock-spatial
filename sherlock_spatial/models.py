@@ -4,32 +4,12 @@ full-sample observed contrast; the score is a correlation r with the (unobserved
 Within-donor scores: out-of-fold predictions of the 5 block folds are stitched per donor (cells held in several folds: predictions averaged, never-held cells excluded) and r and the
 ceiling are computed on those same pooled cells and labels (>= MIN_POOL cells per label, N_HALF random half-splits)."""
 import numpy as np, pandas as pd, scipy.sparse as sp
-N_HALF, MIN_POOL, MIN_FOLD = 50, 200, 30
+from spatialkit.splithalf import (N_HALF, ceiling, reliability, ceiling_bound, bound_from_reliability, effects, effects_int, flat_r, cen, half_rho, ceilings_int, ceilings)   # ceiling code lives in spatialkit (single source); re-exported here so scripts keep their imports
+MIN_POOL, MIN_FOLD = 200, 30
 
-def reliability(rho): rho = float(rho); return 2 * rho / (1 + rho) if rho > 0 else float("nan")   # Spearman-Brown, full-sample reliability of the observed contrast
-def ceiling_bound(rho): s = reliability(rho); return float(np.sqrt(s)) if s == s else float("nan")   # THE ceiling: largest correlation with the truth that a perfect predictor can reach
 
 def products(F): n = F.shape[1]; return np.stack([F[:, i] * F[:, j] for i in range(n) for j in range(i + 1, n)], 1)
 def design(F, name): return F if name == "a_additive" else np.c_[F, F ** 2] if name == "b_squares" else np.c_[F, F ** 2, products(F)]
-def bound_from_reliability(sb): return float(np.sqrt(sb)) if sb == sb and sb > 0 else float("nan")   # re-score a stored Spearman-Brown value (e.g. from a SHERLOCK run) with the matched bound
-def effects(Y, lab, labels):  # rows = labels, cols = genes: mean of label cells minus mean of NTC cells
-    c = Y[lab == "NTC"].mean(0); return np.stack([Y[lab == l].mean(0) - c for l in labels])
-def flat_r(a, b): a = a.ravel(); b = b.ravel(); ok = np.isfinite(a) & np.isfinite(b); return float(np.corrcoef(a[ok], b[ok])[0, 1]) if a[ok].std() > 1e-12 and b[ok].std() > 1e-12 else float("nan")
-def cen(E): return E - E.mean(0, keepdims=True)
-
-def effects_int(Y, l, nl):  # integer labels 0..nl-1, NTC = nl: rows = labels, label mean minus NTC mean
-    M = np.asarray(sp.csr_matrix((np.ones(len(l)), (np.arange(len(l)), l)), shape=(len(l), nl + 1)).T @ Y) / np.maximum(np.bincount(l, minlength=nl + 1), 1)[:, None]; return M[:nl] - M[nl]
-def half_rho(Y, l, nl, rng, gsets, n_half=N_HALF):  # mean split-half correlation (contrast, pooled) over n_half random cell halves; same halves for all gene sets
-    n = len(l); Y = np.asarray(Y, np.float64); rows = np.arange(n); S_all = np.asarray(sp.csr_matrix((np.ones(n), (rows, l)), shape=(n, nl + 1)).T @ Y); N_all = np.bincount(l, minlength=nl + 1); rc = {g: [] for g in gsets}; rp = {g: [] for g in gsets}
-    for _ in range(n_half):
-        half = rng.random(n) < 0.5; S1 = np.asarray(sp.csr_matrix((half.astype(float), (rows, l)), shape=(n, nl + 1)).T @ Y); N1 = np.bincount(l[half], minlength=nl + 1); S2 = S_all - S1; N2 = N_all - N1
-        M1 = S1 / np.maximum(N1, 1)[:, None]; M2 = S2 / np.maximum(N2, 1)[:, None]; E1 = M1[:nl] - M1[nl]; E2 = M2[:nl] - M2[nl]
-        for g, m in gsets.items(): rp[g].append(flat_r(E1[:, m], E2[:, m])); rc[g].append(flat_r(cen(E1[:, m]), cen(E2[:, m])))
-    return {g: (float(np.nanmean(rc[g])), float(np.nanmean(rp[g]))) for g in gsets}
-def ceilings_int(Y, l, nl, rng, gsets, n_half=N_HALF): return {g: (ceiling_bound(a), ceiling_bound(b)) for g, (a, b) in half_rho(Y, l, nl, rng, gsets, n_half).items()}
-def ceilings(Yh, labh, labels, rng, gsel, n=N_HALF):  # string labels; returns {gene_set: (contrast ceiling, pooled ceiling)} = ceiling_bound of the mean split-half r
-    mp = {l: i for i, l in enumerate(labels)}; l = np.array([mp.get(x, len(labels) if x == "NTC" else -1) for x in labh]); ok = l >= 0
-    return ceilings_int(Yh[ok], l[ok], len(labels), rng, gsel, n)
 
 def pool_setup(Y, l, nl, cnt, GS, rng, min_cells=MIN_POOL, n_half=N_HALF):
     """Pooled out-of-fold cells: integer labels l (0..nl-1, NTC = nl, -1 = excluded), cnt = times each cell was held out. Labels with >= min_cells covered cells are kept; ceiling on the same cells."""
