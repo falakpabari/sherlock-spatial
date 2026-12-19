@@ -59,7 +59,7 @@ Any post hoc choice (another gene set, graph radius or kNN graph, control, alpha
 
 ## Outcome (2026-12-19)
 The preregistered rule was met. Gain after squares was positive in 7 of 8 donors (needed at least 6) and mean net was +0.0034 (needed above 0).
-The permuted-expression null gain under leave-one-donor-out was +0.0038, against a real gain of +0.0036. Its mean |r| was about 0.035.
+The permuted-expression null gain under leave-one-donor-out was +0.0038, against a real gain of +0.0036. Its mean null r was about 0.032, at most 0.035.
 The secondary within-donor score was positive in 0 of 8 donors (mean gain -0.0045).
 The effect is not distinguishable from the null.
 The rule should have included the permuted-expression null as a criterion. Future rules will include it.
