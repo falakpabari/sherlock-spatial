@@ -13,7 +13,7 @@ from sherlock_spatial.models import flat_r, cen, design
 src = (HERE / "scripts/08_seaad.py").read_text(); head = src.split("def genesets(")[0].replace("args = ap.parse_args()", "args = ap.parse_args([])")
 G = {"__file__": str(HERE / "scripts/08_seaad.py"), "__name__": "seaad_head"}; exec(compile(head, "08_seaad_head", "exec"), G); G["USE"] = set(G["donor"])
 build, labels, genes, log = G["build"], G["labels"], G["genes"], G["log"]
-ref = pd.read_csv(HERE / "results/followup/seaad_gene_sets_reference.csv")
+ref = pd.read_csv(HERE / "results/pooled_probation/stage_d/seaad_gene_sets_reference.csv")
 GS = {"all140": np.ones(len(genes), bool), "focal_markers": np.isin(genes, ref[ref.set == "focal_markers"].gene), "other_markers": np.isin(genes, ref[ref.set == "other_markers"].gene)}
 MINC, NH = 200, 50; DESIGNS = ["a_additive", "b_squares", "c_squares_pairs"]; CEIL_DEF = "pooled out-of-fold (within) / held-out donor (LODO); >=200 cells per label; 50 half-splits; sqrt of Spearman-Brown reliability (matched bound)"
 d = build("neurons"); pair, sup, pert = labels(d); Y = d["X"]; dons = sorted(set(d["donor"])); log(f"neurons {len(Y)} cells {len(dons)} donors")
