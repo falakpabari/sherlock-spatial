@@ -50,3 +50,9 @@ avgcomp and alpha 0.1 reported as sensitivity analyses. No threshold or gene set
 - The 20-of-27 threshold was set after seeing 23 of 27 in LODO; it is not independent of what was seen.
 - The new gene sets come from an independent reference, but the rule that defines them (1.0 log2 difference) was fixed by me and the resulting set sizes (91 / 24) were seen before this document was finalised; the ceiling fix was designed after seeing the fractions above 1.
 - The within-donor criterion is new (pooled out-of-fold scoring) and the earlier within-donor result (6 of 27 positive) used the old per-fold ceiling, so it is not directly comparable.
+
+## Outcome (2026-12-19)
+
+The within-donor criterion (criterion 2) rested on a scoring design, stitching the five held-out blocks of a donor into one out-of-fold prediction per cell, that was later shown to leak. In a control with the expression rows permuted among the cells of each donor (so no real signal can exist), that scoring still gave r of 0.37, 0.40 and 0.60 for the additive, +squares and +squares+pairs models and a "gain after squares" of +0.20 in all 27 donors; per-fold scoring and leave-one-donor-out gave about 0. The stage D verdict that the interaction term survives for cortex is therefore withdrawn. The within-donor scoring in this preregistration was also designed after seeing the earlier within-donor result.
+
+Leave-one-donor-out is not affected by the leak. It gave a gain after squares of +0.0141 in 23 of 27 donors. Adding pairwise product columns that were row-shuffled across cells gave +0.0041 in 25 of 27 donors, so the net gain over the shuffled control is about +0.010. This is exploratory and is not called confirmed; see results/cortex_exploratory.md and results/gain_with_shuffled_control.csv.
