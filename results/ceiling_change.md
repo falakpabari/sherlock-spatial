@@ -102,4 +102,52 @@ Rule A (threshold, 91/24/25) is kept as committed and rule B (rank, 35/33/72) is
 ## Not regenerated
 
 - 01-03 (azizilab-sherlock / raw data). Depend on 03 and re-scored only (stored test r / sqrt of the stored per-fold ceiling = sqrt_only): results/sherlock_runs.csv, results/sherlock_fold0.csv, fractions in results/sherlock_v1_*.json (listed in ceiling_change.csv; json untouched). results/sherlock_paired_comparisons.csv (raw r) unchanged. scripts/03_sherlock.py is edited to call ceiling_bound but was not run.
-- Left as committed (old formula, historical): results/followup/gbm_*, gbm_snu21_ceiling_check.csv, ceiling_diagnosis.csv, ceiling_fix.md, decision_cortex.md, the stage D tables in results/followup/ (their rerun is in results/pooled_probation/followup_stageD/), docs/ except the appended Outcome section, report/. 07 has no ceiling and was not rerun. results/cortex_exploratory* (step 3) were produced with pooled-ceiling variants and per-fold variants side by side and are unchanged.
+- Left as committed (old formula, historical): results/pooled_probation/stage_d/gbm_*, gbm_snu21_ceiling_check.csv, ceiling_diagnosis.csv, ceiling_fix.md, decision_cortex.md, the stage D tables in results/pooled_probation/stage_d/ (their rerun is in results/pooled_probation/followup_stageD/), docs/ except the appended Outcome section, report/. 07 has no ceiling and was not rerun. results/cortex_exploratory* (step 3) were produced with pooled-ceiling variants and per-fold variants side by side and are unchanged.
+
+
+## Adoption of per-fold predictions scored against the pooled ceiling (added 2026-12-18)
+
+Rule, set by the owner on 2026-12-18 after seeing that the GBM permuted-expression null gains were negative (it replaces my earlier, stricter two-sided threshold |null gain| < 0.005): a within-donor / within-patient score is adopted for a tissue when the permuted-expression null gain after squares (fraction of ceiling) is not positive beyond +0.005 and the null r is under 0.02 in magnitude for all three models. Negative null gains are noise overfitting and are fine; leaks would show as positive null gains. Under this rule the within-donor score is: per-fold predictions (never crossing folds), scored against the donor's pooled ceiling (scoring name fold_pooled). The stitched score stays dropped.
+
+Applied to numbers already computed (lowfrac, alpha 1.0; source results/permuted_control.csv), tissue / gene-set means:
+
+| tissue | gene set | scoring | null gain after squares | max abs null r | passes (<= +0.005, < 0.02) |
+|---|---|---|---|---|---|
+| GBM | all348 | fold_own | -0.0143 | 0.0088 | pass |
+| GBM | my63 | fold_own | -0.0063 | 0.0136 | pass |
+| GBM | non285 | fold_own | -0.0173 | 0.0121 | pass |
+| GBM | all348 | fold_pooled | -0.0080 | 0.0044 | pass |
+| GBM | my63 | fold_pooled | -0.0063 | 0.0181 | pass |
+| GBM | non285 | fold_pooled | -0.0087 | 0.0097 | pass |
+| cortex neurons | A_focal | fold_own | -0.0006 | 0.0087 | pass |
+| cortex neurons | A_other | fold_own | -0.0102 | 0.0124 | pass |
+| cortex neurons | B_focal | fold_own | -0.0015 | 0.0028 | pass |
+| cortex neurons | B_other | fold_own | -0.0086 | 0.0084 | pass |
+| cortex neurons | all140 | fold_own | -0.0035 | 0.0086 | pass |
+| cortex neurons | A_focal | fold_pooled | -0.0032 | 0.0077 | pass |
+| cortex neurons | A_other | fold_pooled | -0.0023 | 0.0062 | pass |
+| cortex neurons | B_focal | fold_pooled | -0.0081 | 0.0057 | pass |
+| cortex neurons | B_other | fold_pooled | -0.0018 | 0.0087 | pass |
+| cortex neurons | all140 | fold_pooled | -0.0032 | 0.0077 | pass |
+| cortex neurons | A_focal | lodo | +0.0000 | 0.0179 | pass |
+| cortex neurons | A_other | lodo | +0.0015 | 0.0040 | pass |
+| cortex neurons | B_focal | lodo | -0.0018 | 0.0178 | pass |
+| cortex neurons | B_other | lodo | +0.0004 | 0.0134 | pass |
+| cortex neurons | all140 | lodo | -0.0002 | 0.0173 | pass |
+
+Result at tissue / gene-set level: every row passes, for both fold_pooled (adopted) and fold_own (reference) and LODO. Largest positive null gain is +0.0015 (cortex LODO A_other); largest |null r| is 0.0181 (GBM my63, fold_pooled; cortex LODO A_focal 0.0179).
+
+Not clean at the single-patient level (stated plainly, because the rule says any exceedance blocks adoption): for GBM fold_pooled the following single patients exceed +0.005 or reach |null r| >= 0.02:
+- all348 SNU18 fold_pooled: null gain -0.0030, max |null r| 0.0327
+- all348 SNU25 fold_pooled: null gain +0.0081, max |null r| 0.0060
+- all348 SNU33 fold_pooled: null gain -0.0192, max |null r| 0.0382
+- my63 SNU21 only fold_pooled: null gain -0.0239, max |null r| 0.0524
+- my63 SNU25 fold_pooled: null gain +0.0260, max |null r| 0.0296
+- my63 SNU33 fold_pooled: null gain -0.0203, max |null r| 0.0206
+- non285 SNU21 only fold_pooled: null gain -0.0161, max |null r| 0.0244
+- non285 SNU18 fold_pooled: null gain -0.0014, max |null r| 0.0404
+- non285 SNU33 fold_pooled: null gain -0.0188, max |null r| 0.0453
+
+SNU25 has a positive null gain for all three gene sets under fold_pooled (and for my63 under fold_own, +0.0215); the largest is my63 at +0.0260. That could be noise of one patient, but it has not been shown to be. Decision: adopted for cortex (all 27 donors average, all five marker sets, no positive null gain beyond +0.0015). For GBM adopted on the tissue / gene-set mean (all three gene sets pass) with the SNU25 exception flagged; if the owner reads the rule as per-patient, GBM is not adopted and GBM within-patient stays on the per-fold own-ceiling score. Per-donor cortex null gains also scatter in both directions (per_donor.csv); the mean passes.
+
+From now on every within-donor / within-patient gain table prints the permuted-expression null gain beside the gain (results/gain_with_shuffled_control.csv, results/cortex_exploratory.md).
