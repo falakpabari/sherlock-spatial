@@ -2,6 +2,8 @@
 
 ## PASS (as written in docs/PREREGISTRATION_CONFIRMATORY.md)
 
+The permuted-expression null gain (+0.0038) matches the real gain (+0.0036) and the within-donor score is negative in 8 of 8 donors, so the effect is not distinguishable from null; the rule passed because it did not include that null.
+
 Primary = all 366 genes, lowfrac, alpha 1.0, leave-one-donor-out. Gain after squares positive in **7 of 8** donors (needs >= 6); mean net (real minus shuffled-columns gain) = **+0.0034** (needs > 0). Rule: PASS if both, else FAIL. Mean gain +0.0036 (sd 0.0037), mean shuffled gain +0.0001.
 
 Preregistration commit: 6bc56af7d30b5445260f7bcf34d3df71ecff5d0a (design file docs/PREREGISTRATION_CONFIRMATORY.md at that commit; one amendment, committed before any model run, in f448d0b). Ceiling: sherlock_spatial/models.py ceiling_bound = sqrt(2 rho/(1+rho)) (spatialkit-unify is not on origin/paper). Data: processed_xenium_slides.h5ad md5 8f96dcd7211d073e60998a4170c36a8e. Run once with the committed design; see the end of this file for any rerun note.
