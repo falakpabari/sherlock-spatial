@@ -56,3 +56,10 @@ PASS if (1) the gain after squares is positive in at least 6 of the 8 donors AND
 
 ## What would change nothing
 Any post hoc choice (another gene set, graph radius or kNN graph, control, alpha, floor, label threshold, including BA18, dropping or reweighting donors or sections, a different neighbor-type grouping, a different cell-type column, another ceiling) is exploratory and will be labelled exploratory; none changes the PASS/FAIL stated above. A technical crash before results exist may be fixed and rerun with the design unchanged, and this will be stated.
+
+## Outcome (2026-12-19)
+The preregistered rule was met. Gain after squares was positive in 7 of 8 donors (needed at least 6) and mean net was +0.0034 (needed above 0).
+The permuted-expression null gain under leave-one-donor-out was +0.0038, against a real gain of +0.0036. Its mean |r| was about 0.035.
+The secondary within-donor score was positive in 0 of 8 donors (mean gain -0.0045).
+The effect is not distinguishable from the null.
+The rule should have included the permuted-expression null as a criterion. Future rules will include it.
