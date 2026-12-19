@@ -18,12 +18,13 @@ from spatialkit.holdout import holdout_block
 from sherlock_spatial.data import INPUT, MYELOID_63, SPILLOVER_285, lcpm
 from sherlock_spatial.models import design, effects, flat_r, cen, ceilings, within_patient, write_coverage
 
-ap = argparse.ArgumentParser(); ap.add_argument("--quick", action="store_true"); ap.add_argument("--seeds", default="0,1,2"); ap.add_argument("--gene-sets", default="all348,my63,non285")
+ap = argparse.ArgumentParser(); ap.add_argument("--quick", action="store_true"); ap.add_argument("--pooled", action="store_true", help="pooled out-of-fold scoring (on probation, NOT used by the paper); writes to results/pooled_probation"); ap.add_argument("--seeds", default="0,1,2"); ap.add_argument("--gene-sets", default="all348,my63,non285")
 ap.add_argument("--outdir", default=None, help="write tables and figures here instead of results and figures"); ap.add_argument("--controls", default="lowfrac,avgcomp"); ap.add_argument("--alphas", default="1.0,0.1"); args = ap.parse_args()
+POOLED = args.pooled; NH = 50 if POOLED else 20   # default = per-fold scoring on each fold's own held-out cells (30-cell floor, 20 halves) with the matched bound sqrt(2rho/(1+rho))
 SEEDS = [int(s) for s in args.seeds.split(",")]; GSETS = args.gene_sets.split(","); CONTROLS = args.controls.split(","); ALPHAS = [float(a) for a in args.alphas.split(",")]
 PATIENTS = ["SNU21", "SNU18", "SNU25", "SNU33"]; NREP = 5; MIN_HELD = 30; NT = ("myeloid", "microglia"); DESIGNS = ["a_additive", "b_squares", "c_squares_pairs"]
 if args.quick: SEEDS = SEEDS[:1]; NREP = 2; PATIENTS = ["SNU21"]; CONTROLS = CONTROLS[:1]; ALPHAS = ALPHAS[:1]
-OUT = Path(args.outdir) if args.outdir else (HERE / "work/quick") if args.quick else (HERE / "results"); OUT.mkdir(parents=True, exist_ok=True); FIG = Path(args.outdir) if args.outdir else (HERE / "work/quick") if args.quick else (HERE / "figures"); FIG.mkdir(exist_ok=True)
+OUT = Path(args.outdir) if args.outdir else (HERE / "work/quick") if args.quick else (HERE / "results/pooled_probation") if POOLED else (HERE / "results"); OUT.mkdir(parents=True, exist_ok=True); FIG = Path(args.outdir) if args.outdir else (HERE / "work/quick") if args.quick else (HERE / "results/pooled_probation/figures") if POOLED else (HERE / "figures"); FIG.mkdir(parents=True, exist_ok=True)
 T0 = time.time()
 
 if not INPUT.exists(): sys.exit(f"Missing input {INPUT}. Set SPATIAL_INPUT to spatial_input_myeloid.h5ad (built by scripts/02_build_input.py or downloaded, see docs/DATA.md; not committed, about 164 MB).")
@@ -35,7 +36,7 @@ GS = {"all348": np.ones(len(genes), bool), "my63": np.isin(genes, g63), "non285"
 def run_fold(Y, F, lab, train, held, setting, patient, fold, seed, ctrl, ceil_seed, rows):
     labh = lab[held]; nh = pd.Series(labh).value_counts(); keep = [l for l in nh.index if l != "NTC" and nh[l] >= MIN_HELD]
     if "NTC" not in nh.index or len(keep) < 3: print("skip fold", setting, patient, fold, seed, "labels", len(keep), flush=True); return
-    Yh = Y[held]; Eo = effects(Yh, labh, keep); cl = ceilings(Yh, labh, keep, np.random.default_rng(ceil_seed), {g: GS[g] for g in GSETS})
+    Yh = Y[held]; Eo = effects(Yh, labh, keep); cl = ceilings(Yh, labh, keep, np.random.default_rng(ceil_seed), {g: GS[g] for g in GSETS}, n=NH)
     for dn in DESIGNS:
         X = design(F, dn)
         for alpha in ALPHAS:
@@ -50,25 +51,42 @@ for ctrl in CONTROLS:
     A = A_all[A_all.obs[f"pert_{ctrl}"] != "drop"]; keepmask = (A_all.obs[f"pert_{ctrl}"] != "drop").values
     lab = A.obs[f"pert_{ctrl}"].astype(str).values; Y = lcpm(A.X.toarray().astype(np.float64)); F = A.obsm["neighbor_fractions"][:, nm]
     pat = A.obs["patient"].astype(str).values; sec = A_all.obs["section"].astype(str).values; xy = A_all.obsm["spatial"]
-    names = sorted(set(lab) - {"NTC"}); nl = len(names); mp = {n: i for i, n in enumerate(names)}; mp["NTC"] = nl; lint = np.array([mp[x] for x in lab])
-    for p in PATIENTS:
-        ii = np.where(pat == p)[0]
-        for seed in SEEDS:
-            holds = []
-            for rep in range(NREP):
-                held_all = np.zeros(A_all.n_obs, bool)
-                for s in sorted(set(sec[(A_all.obs["patient"].astype(str).values == p)])): ms = (sec == s); held_all[ms] = holdout_block(xy[ms], rep, grid=5, fraction=0.2, seed=seed)
-                holds.append(held_all[keepmask][ii])
-            cov = within_patient(Y[ii], F[ii], lint[ii], nl, holds, DESIGNS, ALPHAS, {g: GS[g] for g in GSETS}, 1000 * seed + 17, dict(control=ctrl, patient=p, seed=seed), rows)
-            covrows.append(dict(control=ctrl, donor=p, seed=seed, **cov))
-        print(f"[{time.time() - T0:.0f}s] within done {ctrl} {p}", flush=True)
+    if not POOLED:   # default: per fold, each fold scored on its own held-out cells with its own ceiling (as submitted; only the ceiling is the matched bound)
+        for p in PATIENTS:
+            for seed in SEEDS:
+                for rep in range(NREP):
+                    held_all = np.zeros(A_all.n_obs, bool)
+                    for s in sorted(set(sec[(A_all.obs["patient"].astype(str).values == p)])): ms = (sec == s); held_all[ms] = holdout_block(xy[ms], rep, grid=5, fraction=0.2, seed=seed)
+                    held = held_all[keepmask]; train = (pat == p) & ~held; held = held & (pat == p)
+                    run_fold(Y, F, lab, train, held, "within", p, rep, seed, ctrl, rep + 1000 * seed, rows)
+            print(f"[{time.time() - T0:.0f}s] within done {ctrl} {p}", flush=True)
+    else:
+        names = sorted(set(lab) - {"NTC"}); nl = len(names); mp = {n: i for i, n in enumerate(names)}; mp["NTC"] = nl; lint = np.array([mp[x] for x in lab])
+        for p in PATIENTS:
+            ii = np.where(pat == p)[0]
+            for seed in SEEDS:
+                holds = []
+                for rep in range(NREP):
+                    held_all = np.zeros(A_all.n_obs, bool)
+                    for s in sorted(set(sec[(A_all.obs["patient"].astype(str).values == p)])): ms = (sec == s); held_all[ms] = holdout_block(xy[ms], rep, grid=5, fraction=0.2, seed=seed)
+                    holds.append(held_all[keepmask][ii])
+                cov = within_patient(Y[ii], F[ii], lint[ii], nl, holds, DESIGNS, ALPHAS, {g: GS[g] for g in GSETS}, 1000 * seed + 17, dict(control=ctrl, patient=p, seed=seed), rows)
+                covrows.append(dict(control=ctrl, donor=p, seed=seed, **cov))
+            print(f"[{time.time() - T0:.0f}s] within done {ctrl} {p}", flush=True)
     if not args.quick:
         for p in PATIENTS:
             test = pat == p; run_fold(Y, F, lab, ~test, test, "lopo", p, 0, -1, ctrl, 7, rows); print(f"[{time.time() - T0:.0f}s] lopo done {ctrl} {p}", flush=True)
 R = pd.DataFrame(rows); R.to_csv(OUT / "f_items.csv", index=False)
-if not args.quick and not args.outdir: write_coverage(OUT / "ceiling_coverage.csv", "GBM", covrows)
+if POOLED and not args.quick and not args.outdir: write_coverage(OUT / "ceiling_coverage.csv", "GBM", covrows)
 
-san = "NOTE: the November-suite sanity check (fold-level pooled r and per-fold ceiling) no longer applies: the within-patient score is now on pooled out-of-fold cells with the matched bound; see results/ceiling_change.md."
+if POOLED: san = "NOTE: pooled out-of-fold scoring (probation, not used by the paper); see results/ceiling_change.md."
+else:
+    old = pd.read_csv(HERE / "results/linear_suite_folds_metrics.csv"); o = old[(old.control == "lowfrac") & (old["mask"] == "none") & (old.fold == 0) & (old.model == "additive: fractions") & (old.alpha == 1.0)].iloc[0]
+    n = R[(R.control == "lowfrac") & (R.setting == "within") & (R.patient == "SNU21") & (R.fold == 0) & (R.seed == 0) & (R.design == "a_additive") & (R.alpha == 1.0) & (R.gene_set == "all348")].iloc[0]
+    san = (f"SANITY (SNU21 fold 0 lowfrac additive alpha 1.0, 348 genes): pooled r new {n.r_pooled:.5f} vs November {o.effect_r:.5f} (diff {abs(n.r_pooled - o.effect_r):.1e}); "
+           f"pooled ceiling new (sqrt) {n.ceiling_pooled:.5f} vs sqrt of November Spearman-Brown {np.sqrt(o.ceiling):.5f} (diff {abs(n.ceiling_pooled - np.sqrt(o.ceiling)):.1e}); "
+           f"{'PASS' if abs(n.r_pooled - o.effect_r) < 1e-3 and abs(n.ceiling_pooled - np.sqrt(o.ceiling)) < 1e-3 else 'FAIL'}")
+print(san, flush=True)
 
 # ---------------- summary
 PAIRS = [("c_squares_pairs", "b_squares", "gain_pairs_after_squares"), ("b_squares", "a_additive", "gain_squares"), ("c_squares_pairs", "a_additive", "gain_pairs_vs_additive")]
@@ -76,13 +94,13 @@ srows = []
 for (ctrl, gname, alpha), d in R.groupby(["control", "gene_set", "alpha"]):
     for metric in ("frac_contrast", "frac_pooled"):
         W = d[d.setting == "within"].groupby(["patient", "design", "fold"])[metric].mean().unstack("design")   # fold value = mean over seeds (per-fold r / pooled ceiling)
-        PW = d[d.setting == "within_pooled"].groupby(["patient", "design"])[metric].mean().unstack("design")      # reported score: pooled out-of-fold r / pooled ceiling, mean over seeds
+        PW = d[d.setting == "within_pooled"].groupby(["patient", "design"])[metric].mean().unstack("design") if POOLED else W.groupby(level=0).mean()   # pooled mode: pooled out-of-fold r / pooled ceiling; default: mean over folds
         L = d[d.setting == "lopo"].set_index(["patient", "design"])[metric].unstack("design")
         for hi, lo, pname in PAIRS:
             for p in sorted(set(W.index.get_level_values(0))):
                 v = (W.loc[p][hi] - W.loc[p][lo]).values; t = ttest_rel(W.loc[p][hi].values, W.loc[p][lo].values) if len(v) >= 3 else (np.nan, np.nan)
                 srows.append(dict(control=ctrl, gene_set=gname, alpha=alpha, metric=metric, setting="within", patient=p, pair=pname, gain_mean=v.mean(), gain_sd=v.std(ddof=1) if len(v) > 1 else np.nan,
-                                  positive_folds=int((v > 0).sum()), n_folds=len(v), paired_t=t[0], p=t[1], score_hi_mean=PW.loc[p][hi], score_lo_mean=PW.loc[p][lo], score_a_mean=PW.loc[p]["a_additive"], gain_pooled=PW.loc[p][hi] - PW.loc[p][lo]))
+                                  positive_folds=int((v > 0).sum()), n_folds=len(v), paired_t=t[0], p=t[1], score_hi_mean=PW.loc[p][hi], score_lo_mean=PW.loc[p][lo], score_a_mean=PW.loc[p]["a_additive"], gain_pooled=(PW.loc[p][hi] - PW.loc[p][lo]) if POOLED else np.nan))
             if len(L):
                 v = (L[hi] - L[lo]).values
                 for p, x in zip(L.index, v): srows.append(dict(control=ctrl, gene_set=gname, alpha=alpha, metric=metric, setting="lopo", patient=p, pair=pname, gain_mean=x, gain_sd=np.nan, positive_folds=int(x > 0), n_folds=1,
