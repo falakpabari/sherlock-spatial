@@ -62,6 +62,12 @@ def test_block_holdout_disjoint_exhaustive(xy):
     assert not np.array_equal(F[:, 0], F[:, 1])
     hr = holdout_random(xy, 2); assert hr.sum() == F[:, 2].sum() and not np.array_equal(hr, F[:, 2])
 
+def test_holdout_tiles_and_reference_frame(xy):
+    h, tiles = sk.holdout_tiles(xy, 1); t = tile_ids(xy, 5); assert np.array_equal(h, holdout_block(xy, 1)) and np.array_equal(np.unique(t[h]), np.sort(tiles)) and len(set(tiles)) == len(tiles)
+    assert np.array_equal(tile_ids(xy, 5, ref=xy), t)                      # reference frame = own bounding box: same tiles
+    far = np.array([[-50.0, -50.0], [2000.0, 2000.0]]); assert tile_ids(far, 5, ref=xy).tolist() == [0, 24]   # outside points clip to the corner tiles
+
+
 def test_leave_one_group_out():
     g = np.array(list("aabbbcccc")); seen = np.zeros(len(g), int)
     for name, tr, te in leave_one_group_out(g):
