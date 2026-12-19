@@ -1,0 +1,14 @@
+NOTE: pooled out-of-fold scoring (probation, not used by the paper); see results/ceiling_change.md.
+
+F6 decision rule: the interaction (pairwise-product) term survives if the gain after squares (score c minus score b; score = contrast r / contrast ceiling, 63 myeloid-state genes, lowfrac controls, ridge alpha 1.0)
+is positive in all 5 folds within patient SNU21 (fold = mean over seeds) AND positive in at least 3 of 4 held-out patients in leave-one-patient-out.
+
+Within patient (63 genes): SNU21 gain +0.0052 +- 0.0033 (sd over 5 folds), positive folds 5/5, paired t 3.51, p 0.0248.
+   alongside SNU18: gain +0.0164 +- 0.0062, positive folds 5/5, t 5.93, p 0.00405
+   alongside SNU25: gain +0.0156 +- 0.0016, positive folds 5/5, t 21.57, p 2.73e-05
+   alongside SNU33: gain +0.0176 +- 0.0064, positive folds 5/5, t 6.15, p 0.00356
+Leave-one-patient-out (63 genes): SNU18 -0.0311; SNU21 -0.0085; SNU25 -0.0224; SNU33 -0.0005; positive in 0 of 4.
+Criterion 1 (all 5 folds positive on SNU21): met. Criterion 2 (at least 3 of 4 held-out patients positive): not met.
+DECISION: the interaction term does not survive.
+
+November set-composition SHERLOCK result, run before this decision (source results/sherlock_paired_comparisons.csv, retune_set vs retune pair labels): +0.004 +- 0.016 (sd over 5 folds, 5 folds x 3 seeds averaged per fold), SHERLOCK set higher in 2 of 5 folds.
