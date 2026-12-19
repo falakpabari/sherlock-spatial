@@ -15,7 +15,7 @@ Excluded: Onubogu (2 patients), 10x FFPE GBM (1), Moffet (1 per platform), Green
 
 ## Recommended order
 1. F1 (8 tumours, Xenium like SNU21, includes segmentation and points so nucleus/transcript controls are possible later). First step before any download: read the Nature paper methods/Extended Data or the zarr table's obs columns (via a streamed read of one small section) to confirm myeloid label levels.
-2. F2 as a second set only if F1 labels are too coarse is NOT the case (F2 is coarser); F2's value is 8 more patients on a different panel (362).
+2. F2: coarser myeloid labels than F1 may be, but 8 more patients on a different panel (362) and a smaller download; use as the second set or as the fallback if F1 is too large.
 3. F6 only after confirming CosMx patients/files.
 
 ## Questions for owner / Lingting
