@@ -22,6 +22,7 @@ from sherlock.tools._trainers import VAETrainer
 from sherlock._configs import get_config
 from spatialkit.holdout import holdout_block
 from sherlock_spatial import sherlock_runs as SR
+from sherlock_spatial.models import ceiling_bound, reliability
 from sherlock_spatial.sherlock_runs import DoseState, DoseVAE, DoseDataset, SetState, SetVAE, SetDataset, TrainerBest, BEST, HIST, _build_set_model
 from sherlock_spatial.data import INPUT, lcpm
 
@@ -139,8 +140,8 @@ Yh = lcpm(Ah.X.toarray().astype(np.float64)); rng = np.random.default_rng(FOLD);
 def eff_h(Ym, lm): c = Ym[lm == NTC].mean(0); return pd.DataFrame({l: Ym[lm == l].mean(0) - c for l in keep}).T
 for _ in range(20):
     half = rng.random(len(labh)) < 0.5; rs.append(eff_r(eff_h(Yh[half], labh[half]), eff_h(Yh[~half], labh[~half])))
-r_half = float(np.mean(rs)); ceil = 2 * r_half / (1 + r_half)
+r_half = float(np.mean(rs)); ceil_rel = reliability(r_half); ceil = ceiling_bound(r_half)   # score ceiling = sqrt(Spearman-Brown reliability); not run here (needs the sherlock library)
 summary = dict(set_steps_used=SetState.used, test_r_label_level=r_test_label, train_r_label_level=r_train_label, seed=SEED, mask=MASK, n_genes=int(A.n_vars), variant=VARIANT, control=CTRL, fold=FOLD, placebo=PLACEBO, retune=RETUNE, dose=DOSE, n_fit=int(fit.sum()), n_val=int(val.sum()), n_test=int(test.sum()), n_labels_test=len(keep),
-               best_val_epoch=BEST["epoch"], dose_calls_used=DoseState.used, dose_calls_fallback=DoseState.fallback, val_r_best=r_val, train_r=r_train, test_r=r_test, ceiling_sb=ceil, test_r_fraction_of_ceiling=r_test / ceil, train_minus_test=r_train - r_test, runtime_s=time.time() - T0)
+               best_val_epoch=BEST["epoch"], dose_calls_used=DoseState.used, dose_calls_fallback=DoseState.fallback, val_r_best=r_val, train_r=r_train, test_r=r_test, ceiling_sb=ceil_rel, ceiling_bound=ceil, test_r_fraction_of_ceiling=r_test / ceil, train_minus_test=r_train - r_test, runtime_s=time.time() - T0)
 json.dump(summary, open(OUT / "summary.json", "w"), indent=1, default=float); pd.DataFrame(HIST, columns=["epoch", "val_r"]).to_csv(OUT / "val_history.csv", index=False)
 pred.to_csv(OUT / "predicted_effects_test.csv"); obs_eff.to_csv(OUT / "observed_effects_test.csv"); print(json.dumps(summary, indent=1, default=float), flush=True); log("DONE")
