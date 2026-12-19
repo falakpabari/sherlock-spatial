@@ -50,7 +50,7 @@ def agree(out, label, col):
 # ---- cortex
 tm = pd.read_csv(sys.argv[1], index_col=0)
 sha = hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest(); print("cortex trimmed_means.csv sha256", sha)
-panel = pd.read_csv(HERE / "results/followup/interaction_genes_cortex.csv").gene.tolist()
+panel = pd.read_csv(HERE / "results/pooled_probation/stage_d/interaction_genes_cortex.csv").gene.tolist()
 old = pd.read_csv(HERE / "results/f_items_seaad_gene_sets.csv"); old = old[old.focal == "neurons"].set_index("gene_set").genes.str.split().to_dict()
 prior = pd.Series({g: "focal" if g in old["focal_markers"] else "other" if g in old["other_markers"] else "neither" for g in panel})
 sub = pd.Series([re.sub(r"_\d+$", "", c) for c in tm.columns], index=tm.columns)

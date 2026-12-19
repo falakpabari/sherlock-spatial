@@ -1,9 +1,9 @@
-"""Followup figures for stage D and E6 (reads results/followup/*.csv)."""
+"""Followup figures for stage D and E6 (reads results/pooled_probation/stage_d/*.csv)."""
 import numpy as np, pandas as pd
 from pathlib import Path
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 HERE = Path(__file__).resolve().parent.parent; plt.rcParams.update({"font.size": 12})
-D = pd.read_csv(HERE / "results/followup/f_items_seaad_followup_per_donor.csv"); D = D[(D.control == "lowfrac") & (D.alpha == 1.0) & (D.gain == "gain: +sq+pairs minus +sq")]
+D = pd.read_csv(HERE / "results/pooled_probation/stage_d/f_items_seaad_followup_per_donor.csv"); D = D[(D.control == "lowfrac") & (D.alpha == 1.0) & (D.gain == "gain: +sq+pairs minus +sq")]
 gl = {"all140": "all 140 genes\n(decision set)", "focal_markers": "focal (neuron)\nmarkers (91)", "other_markers": "other-type\nmarkers (24)"}
 fig, axs = plt.subplots(1, 2, figsize=(13, 5.6)); rng = np.random.default_rng(0)
 for ax, scope in zip(axs, ("within donor", "LODO")):
@@ -15,7 +15,7 @@ for ax, scope in zip(axs, ("within donor", "LODO")):
     ax.axhline(0, color="k", lw=1); ax.set_xticks(range(len(gl))); ax.set_xticklabels(list(gl.values())); ax.set_ylabel("gain after squares: score(c) - score(b)\n(contrast r / ceiling; bar mean +- sd over donors)")
     ax.set_title(("Within donor (pooled out-of-fold, 5 block folds)" if scope == "within donor" else "Leave-one-donor-out") + "\nneurons, lowfrac, ridge alpha 1.0; threshold 20 of 27", fontsize=12)
 fig.tight_layout(); (HERE / "figures/followup").mkdir(parents=True, exist_ok=True); fig.savefig(HERE / "figures/followup/f_gain_cortex_followup.png", dpi=150); plt.close(fig)
-I = pd.read_csv(HERE / "results/followup/interaction_genes_cortex.csv").head(15)[::-1]; col = {"focal marker": "#0072B2", "other-type marker": "#D55E00", "neither": "#999999"}
+I = pd.read_csv(HERE / "results/pooled_probation/stage_d/interaction_genes_cortex.csv").head(15)[::-1]; col = {"focal marker": "#0072B2", "other-type marker": "#D55E00", "neither": "#999999"}
 fig, ax = plt.subplots(figsize=(8, 6.2)); ax.barh(I.gene, I.delta_r2_within_mean, xerr=I.delta_r2_within_sd_over_donors, color=[col[c] for c in I.marker_class], capsize=3, ecolor="k")
 ax.axvline(0, color="k", lw=0.8); ax.set_xlabel("held-out R$^2$ (+squares+pairs) minus R$^2$ (+squares)\nmean +- sd over 27 donors (within donor, 5 block folds)")
 from matplotlib.patches import Patch; ax.legend(handles=[Patch(color=v, label=k) for k, v in col.items()], loc="lower right", fontsize=11); ax.set_title("Cortex interaction genes, top 15 of 140 (neurons)", fontsize=12)

@@ -25,11 +25,11 @@ for g in P.index:
             else: top = P.loc[g, [c for c in P.columns if sub[c] in NONNEU]].sort_values(ascending=False).head(3)
             rows.append(dict(gene=g, set=s, source_table="trimmed_means.csv (Allen SEA-AD MTG 10x reference, per-supertype trimmed mean log-normalized CPM)", source_url=URL,
                              evidence=f"max_neuronal_subclass={nmax[g]:.2f} max_nonneuronal_type={omax[g]:.2f} diff={dn[g]:.2f}; top supertypes: " + ";".join(f"{k}={v:.2f}" for k, v in top.items())))
-R = pd.DataFrame(rows); R.to_csv(HERE / "results/followup/seaad_gene_sets_reference.csv", index=False)
+R = pd.DataFrame(rows); R.to_csv(HERE / "results/pooled_probation/stage_d/seaad_gene_sets_reference.csv", index=False)
 old = pd.read_csv(HERE / "results/f_items_seaad_gene_sets.csv"); old = old[old.focal == "neurons"].set_index("gene_set").genes.str.split().to_dict()
 oF, oO = set(old["focal_markers"]), set(old["other_markers"]); nF = set(R[R.set == "focal_markers"].gene); nO = set(R[R.set == "other_markers"].gene)
 print("panel", len(panel), "missing from reference", len(missing), missing); print("new focal", len(nF), "new other", len(nO), "both", int(both.sum()), "neither", len(P) - len(nF) - len(nO))
 oN = set(panel) - oF - oO; nN = set(P.index) - nF - nO
 lab = lambda g, a, b, c: "focal" if g in a else "other" if g in b else "neither"
 ct = pd.crosstab(pd.Series({g: lab(g, oF, oO, 0) for g in panel}, name="old"), pd.Series({g: lab(g, nF, nO, 0) if g in P.index else "not_in_reference" for g in panel}, name="new")); print(ct)
-ct.to_csv(HERE / "results/followup/gene_sets_overlap_contingency.csv")
+ct.to_csv(HERE / "results/pooled_probation/stage_d/gene_sets_overlap_contingency.csv")
