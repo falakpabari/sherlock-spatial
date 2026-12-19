@@ -2,12 +2,16 @@
 the additive-fraction-of-ceiling bar chart. SHERLOCK runs are read from results/sherlock_runs.csv (one row per run summary); if work/sherlock_variants/*/summary.json exist
 (new runs of scripts/03_sherlock.py) the table is rebuilt from them and results/sherlock_runs.csv is rewritten.
 Per-fold value = mean over seeds; tables report mean +- sd over the five folds.
+Ceilings: SHERLOCK runs (scripts/03_sherlock.py) store the per-fold Spearman-Brown reliability in ceiling_sb; the score ceiling is its square root (sherlock_spatial.models.bound_from_reliability). Stored runs are re-scored this way
+(per-fold ceiling on the held-out block, 30-cell floor, 20 halves: the stored predictions needed for the pooled out-of-fold ceiling are not available).
 Usage: python scripts/09_aggregate.py"""
 import json, glob
 from pathlib import Path
+import sys
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-HERE = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(HERE))
+from sherlock_spatial.models import bound_from_reliability
 OUT = HERE / "results"; OUT.mkdir(parents=True, exist_ok=True)
 pd.set_option("display.width", 250)
 
@@ -29,6 +33,7 @@ if rows:
     D.to_csv(OUT / "sherlock_runs.csv", index=False)
 else:
     D = pd.read_csv(HERE / "results/sherlock_runs.csv", float_precision="round_trip"); D["mask"] = D["mask"].fillna("")
+D["ceiling_bound"] = D["ceiling_sb"].map(bound_from_reliability); D["frac"] = D["test_r"] / D["ceiling_bound"]; D["test_r_fraction_of_ceiling"] = D["frac"]; D.to_csv(OUT / "sherlock_runs.csv", index=False)
 
 VARIANTS = ["v1", "v1_placebo", "retune", "retune_placebo", "retune_dose", "retune_dose_placebo"]
 # ---------- SHERLOCK runs on fold 0: v1 (summaries of the two untuned runs) and the variants
@@ -36,15 +41,15 @@ rows = []
 for c in ("lowfrac", "avgcomp"):
     f = HERE / f"results/sherlock_v1_{c}.json"
     if f.exists():
-        s = json.load(open(f)); rows.append(dict(variant="v1", control=c, placebo=False, best_val_epoch=np.nan, train_r=s["sherlock_effect_r_train"], val_r=np.nan, test_r=s["sherlock_effect_r_heldout"], ceiling=s["noise_ceiling_spearman_brown"]))
+        s = json.load(open(f)); rows.append(dict(variant="v1", control=c, placebo=False, best_val_epoch=np.nan, train_r=s["sherlock_effect_r_train"], val_r=np.nan, test_r=s["sherlock_effect_r_heldout"], ceiling=bound_from_reliability(s["noise_ceiling_spearman_brown"])))
 for _, s in D[D["dir"].str.endswith("_rep0")].sort_values("dir").iterrows():   # fold 0, seed 0 only (later folds and seeds enter the paired comparisons below)
     if s["variant"] not in VARIANTS: continue
-    rows.append(dict(variant=s["variant"], control=s["control"], placebo=s["placebo"], best_val_epoch=s["best_val_epoch"], train_r=s["train_r"], val_r=s["val_r_best"], test_r=s["test_r"], ceiling=s["ceiling_sb"]))
+    rows.append(dict(variant=s["variant"], control=s["control"], placebo=s["placebo"], best_val_epoch=s["best_val_epoch"], train_r=s["train_r"], val_r=s["val_r_best"], test_r=s["test_r"], ceiling=s["ceiling_bound"]))
 sh = pd.DataFrame(rows); sh["test_fraction_of_ceiling"] = sh["test_r"] / sh["ceiling"]; sh["train_minus_test"] = sh["train_r"] - sh["test_r"]
 sh["variant"] = pd.Categorical(sh["variant"], VARIANTS, ordered=True); sh = sh.sort_values(["control", "variant"]); sh.to_csv(OUT / "sherlock_fold0.csv", index=False); print(sh.round(3).to_string(index=False))
 
 # ---------- paired per-fold comparison with the linear models and between SHERLOCK variants (5 folds x 3 seeds)
-bl = pd.read_csv(HERE / "results/baselines_fold_metrics_long.csv"); bl = bl[(bl.control == "lowfrac") & (~bl.placebo)]
+bl = pd.read_csv(HERE / "results/baselines_fold_metrics_long.csv"); bl = bl[(bl.control == "lowfrac") & (~bl.placebo) & (bl.fold >= 0)]
 lin = bl.pivot(index="fold", columns="method", values="effect_r")
 
 def per_fold(variant, control="lowfrac", mask=""):

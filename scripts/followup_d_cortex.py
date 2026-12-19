@@ -14,7 +14,7 @@ G = {"__file__": str(HERE / "scripts/08_seaad.py"), "__name__": "seaad_head"}; e
 build, labels, genes, log = G["build"], G["labels"], G["genes"], G["log"]
 ref = pd.read_csv(HERE / "results/followup/seaad_gene_sets_reference.csv")
 GS = {"all140": np.ones(len(genes), bool), "focal_markers": np.isin(genes, ref[ref.set == "focal_markers"].gene), "other_markers": np.isin(genes, ref[ref.set == "other_markers"].gene)}
-MINC, NH = 200, 50; DESIGNS = ["a_additive", "b_squares", "c_squares_pairs"]; CEIL_DEF = "pooled out-of-fold (within) / held-out donor (LODO); >=200 cells per label; 50 half-splits; Spearman-Brown reliability"
+MINC, NH = 200, 50; DESIGNS = ["a_additive", "b_squares", "c_squares_pairs"]; CEIL_DEF = "pooled out-of-fold (within) / held-out donor (LODO); >=200 cells per label; 50 half-splits; sqrt of Spearman-Brown reliability (matched bound)"
 d = build("neurons"); pair, sup, pert = labels(d); Y = d["X"]; dons = sorted(set(d["donor"])); log(f"neurons {len(Y)} cells {len(dons)} donors")
 def aug(X): return np.c_[np.ones(len(X)), X]
 def solve(S, alpha): P = np.eye(S[0].shape[0]) * alpha; P[0, 0] = 0; return np.linalg.solve(S[0] + P, S[1])
@@ -30,7 +30,7 @@ def score(Yc, Pc, lc, nl0, rng):
     for dn in DESIGNS:
         Ep = eff(Pc[dn][sel], lr, nk)
         for g, m in GS.items(): out[dn][g] = flat_r(cen(Ep[:, m]), cen(Eo[:, m]))
-    return nk, out, {g: v[0] for g, v in cl.items()}
+    return nk, out, {g: v[1] for g, v in cl.items()}   # v = (reliability, ceiling_bound): score ceiling = sqrt(Spearman-Brown), sherlock_spatial.models.ceiling_bound
 rows, g_rows, cov_rows = [], [], []
 ONCE = os.environ.get("HELD_ONCE") == "1"; SUF = "_heldonce" if ONCE else ""   # post-hoc robustness: keep only cells held out in exactly one fold (no averaging of overlapping folds)
 RUNS = [("lowfrac", 1.0, True)] if ONCE else [("lowfrac", 1.0, True), ("avgcomp", 1.0, False), ("lowfrac", 0.1, False)]

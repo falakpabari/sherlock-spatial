@@ -1,5 +1,5 @@
 """Nucleus-only refit on SNU21: nuclear vs depth-matched whole-cell vs full whole-cell counts, same setup as scripts/05_f_items.py (ridge alpha 1.0, lowfrac controls,
-block holdout 5x5 tiles 20 percent, repeats 0..4 x seeds 0,1,2, contrast score = contrast r / split-half ceiling of the same metric on the same held-out cells, models a additive,
+block holdout 5x5 tiles 20 percent, repeats 0..4 x seeds 0,1,2, contrast score = contrast r / ceiling sqrt(2 rho / (1 + rho)) (sherlock_spatial.models.ceiling_bound) of the same metric, on pooled out-of-fold cells (5 block folds stitched per seed; labels with >= 200 cells; 50 halves; spread = sd of per-fold r / pooled ceiling over the 5 folds), models a additive,
 b +squares, c +squares+pairs; gene sets 63 / 285; fold value = mean over seeds, spread = sd over the 5 folds).
 Whole-cell counts are thinned per cell by a multivariate hypergeometric draw (rng seed 0) to that cell's nuclear transcript total; log2 CPM is computed AFTER thinning/selection,
 over the 347 genes shared with the nuclear counts of the companion project.
@@ -12,7 +12,7 @@ warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(HERE))
 from spatialkit.holdout import holdout_block
 from sherlock_spatial.data import INPUT, MYELOID_63, SPILLOVER_285, lcpm
-from sherlock_spatial.models import design, effects, flat_r, cen, ceilings
+from sherlock_spatial.models import within_patient
 ap = argparse.ArgumentParser(); ap.add_argument("--counts", required=True); ap.add_argument("--meta", required=True); ap.add_argument("--genes", required=True); ap.add_argument("--seeds", default="0,1,2"); args = ap.parse_args()
 SEEDS = [int(s) for s in args.seeds.split(",")]; NREP = 5; MIN_HELD = 30; NT = ("myeloid", "microglia"); DESIGNS = ["a_additive", "b_squares", "c_squares_pairs"]; ALPHA = 1.0; CTRL = "lowfrac"; P = "SNU21"
 OUT = HERE / "results"; OUT.mkdir(exist_ok=True)
@@ -39,27 +39,23 @@ n_nuc = NUC.sum(1); rng = np.random.default_rng(0); THIN = np.stack([rng.multiva
 print(f"median counts/cell whole {np.median(ALL.sum(1)):.0f} nuclear {np.median(n_nuc):.0f}; cells with 0 nuclear counts {int((n_nuc == 0).sum())}", flush=True)
 MATS = {"nuclear": NUC, "wholecell_depthmatched": THIN, "wholecell_full": ALL}; GS = {"my63": np.isin(gn, g63), "non285": np.isin(gn, g285)}; print("gene set sizes in the matched 347:", {k: int(v.sum()) for k, v in GS.items()}, flush=True)
 rows = []
+names = sorted(set(lab) - {"NTC"}); nl = len(names); mp = {n: i for i, n in enumerate(names)}; mp["NTC"] = nl; lint = np.array([mp[x] for x in lab])
+holds_by_seed = {seed: [h for rep_, sd_, tr_, h in folds() if sd_ == seed] for seed in SEEDS}
 for mn, M in MATS.items():
     Yall = lcpm(M)[keepmask]
-    for rep, seed, train, held in folds():
-        labh = lab[held]; nh = pd.Series(labh).value_counts(); keep = [l for l in nh.index if l != "NTC" and nh[l] >= MIN_HELD]
-        Yh = Yall[held]; Eo = effects(Yh, labh, keep); cl = ceilings(Yh, labh, keep, np.random.default_rng(rep + 1000 * seed), GS)
-        for dn in DESIGNS:
-            X = design(F, dn); Pm = Ridge(alpha=ALPHA).fit(X[train], Yall[train]).predict(X[held]); Ep = effects(Pm, labh, keep)
-            for g, mk in GS.items():
-                rc = flat_r(cen(Ep[:, mk]), cen(Eo[:, mk])); rp = flat_r(Ep[:, mk], Eo[:, mk]); cc, cp = cl[g]
-                rows.append(dict(matrix=mn, gene_set=g, design=dn, fold=rep, seed=seed, r_contrast=rc, ceiling_contrast=cc, frac_contrast=rc / cc, r_pooled=rp, ceiling_pooled=cp, frac_pooled=rp / cp))
+    for seed in SEEDS: within_patient(Yall, F, lint, nl, holds_by_seed[seed], DESIGNS, [ALPHA], GS, 1000 * seed + 17, dict(matrix=mn, seed=seed), rows)
     print(f"[{time.time() - T0:.0f}s] {mn} done", flush=True)
 R = pd.DataFrame(rows); (HERE / "work").mkdir(exist_ok=True); R.to_csv(HERE / "work/f_nuclear_raw.csv", index=False)
-W = R.groupby(["matrix", "gene_set", "design", "fold"])[["frac_contrast", "frac_pooled", "r_contrast", "ceiling_contrast"]].mean().reset_index()
+Rw = R[R.setting == "within"]; Rp = R[R.setting == "within_pooled"]
+W = Rw.groupby(["matrix", "gene_set", "design", "fold"])[["frac_contrast", "frac_pooled", "r_contrast", "ceiling_contrast"]].mean().reset_index(); Pp = Rp.groupby(["matrix", "gene_set", "design"])[["frac_contrast", "frac_pooled", "r_contrast", "ceiling_contrast"]].mean()
 out = []
 for (mn, g), d in W.groupby(["matrix", "gene_set"]):
-    P_ = {dn: d[d.design == dn].sort_values("fold") for dn in DESIGNS}
+    P_ = {dn: d[d.design == dn].sort_values("fold") for dn in DESIGNS}; pp = {dn: Pp.loc[(mn, g, dn)] for dn in DESIGNS}
     for dn, lo in [("a_additive", None), ("b_squares", "a_additive"), ("c_squares_pairs", "b_squares")]:
         v = P_[dn].frac_contrast.values; gv = v - P_[lo].frac_contrast.values if lo else np.full(len(v), np.nan)
-        out.append(dict(gene_set=g, matrix=mn, model=dn, fraction_of_ceiling_mean=v.mean(), fraction_of_ceiling_sd=v.std(ddof=1), pairwise_gain_definition=("none" if not lo else f"{dn} minus {lo}"),
+        out.append(dict(gene_set=g, matrix=mn, model=dn, fraction_of_ceiling_mean=pp[dn].frac_contrast, fraction_of_ceiling_sd=v.std(ddof=1), fraction_fold_mean=v.mean(), pairwise_gain_pooled=(pp[dn].frac_contrast - pp[lo].frac_contrast) if lo else np.nan, pairwise_gain_definition=("none" if not lo else f"{dn} minus {lo}"),
                         pairwise_gain_mean=np.nanmean(gv) if lo else np.nan, pairwise_gain_sd=gv.std(ddof=1) if lo else np.nan, n_folds_positive=int((gv > 0).sum()) if lo else np.nan, n_folds=len(v),
-                        r_contrast_mean=P_[dn].r_contrast.mean(), ceiling_contrast_mean=P_[dn].ceiling_contrast.mean(), fraction_pooled_mean=d[d.design == dn].frac_pooled.mean()))
+                        r_contrast_mean=pp[dn].r_contrast, ceiling_contrast_mean=pp[dn].ceiling_contrast, fraction_pooled_mean=pp[dn].frac_pooled))
 pd.DataFrame(out).sort_values(["gene_set", "matrix", "model"]).to_csv(OUT / "f_nuclear.csv", index=False); print(pd.DataFrame(out).round(4).to_string(), flush=True)
 
 print("DONE", time.time() - T0)
