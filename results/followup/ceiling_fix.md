@@ -12,7 +12,7 @@ Hypotheses tested: (1) tiles/blocks too small and too few cells per label: suppo
 Same held-out cells, min 200 cells per label (100 halves): ceiling 0.67 per fold, but only 113 of 135 folds are usable and only 7.8 labels remain per fold.
 Pooling the five held-out blocks per donor (all labelled donor cells; min 200 cells per label, 50 halves): ceiling 0.80 mean (min 0.60, max 0.91), 18 labels per donor, all 27 donors usable.
 Note on scale (not changed): the Spearman-Brown value is the reliability of the observed contrast; the highest r a perfect predictor can reach is its square root (0.49 -> 0.70; pooled 0.80 -> 0.89).
-sqrt values are saved in the table as ceil_sqrt_*. Applying it would also change the committed GBM fractions (SNU21 0.906 -> about 0.95 x scale), so it is flagged for the owner, not applied.
+sqrt values are saved in the table as ceil_sqrt_*. Applying it would also change the committed GBM fractions (SNU21 all348 ceiling 0.907 -> 0.952, additive fraction 0.906 -> about 0.86), so it is flagged for the owner, not applied.
 
 ## Fix chosen
 Option 2, pooling tiles per donor, with min 200 held-out cells per label and 50 half-splits (both built in ceiling_followup.py: `keep_labels(min_cells)`, `ceilings_fixed(n_half)`, `ceiling_int`).
