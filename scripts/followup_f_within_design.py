@@ -4,7 +4,7 @@ Options: base = 5x5 tile grid, 30-cell label floor, 20 half-splits, each fold's 
   a = 3x3 tile grid (20 percent held out); b = 200-cell floor per label (folds that fail dropped); c = 100 half-splits; and the combinations ab, ac, bc, abc (own ceiling).
 Metrics: placebo = additive model fitted with neighbor fractions row-shuffled among training cells (fraction of ceiling); additive fraction; permuted-expression control (expression rows permuted among the cells of each donor: no real signal possible)
 raw r per model and gain after squares; usable donors/folds; the real +pairs gain is tabulated but NOT used to choose.
-PRE-STATED THRESHOLDS (set before computing): (i) |mean placebo fraction| < 0.05; (ii) mean additive fraction over donors < 1; (iii) permuted control: |mean gain after squares (fraction)| < 0.005 and |mean r| < 0.02 for each model.
+PRE-STATED THRESHOLDS (set before computing): (i) |mean placebo fraction| < 0.05; (ii) mean additive fraction over donors < 1; (iii) [replaced 2026-12-18 by the owner after the GBM null gains were seen negative: positive null gain must not exceed +0.005, negative is fine] permuted control: mean null gain after squares (fraction) <= +0.005 and |mean r| < 0.02 for each model.
 Choice rule: among options meeting (i)-(iii), the one with the most usable folds; option 0 is adopted only if it passes (i)-(iii) here AND the permuted control is also ~0 for GBM (results/permuted_control.csv).
 Usage: SEAAD_H5AD=... python3 scripts/followup_f_within_design.py"""
 import os, sys, numpy as np, pandas as pd, warnings
@@ -56,7 +56,7 @@ for name, grid, cfg in OPT:
     for dn, t in (("a_additive", "null_r_additive"), ("b_squares", "null_r_squares"), ("c_squares_pairs", "null_r_pairs")): o[t] = D[("r_null", dn)].mean()
     gn = D[("frac_null", "c_squares_pairs")] - D[("frac_null", "b_squares")]; o["null_gain_frac_mean"] = gn.mean(); o["null_gain_donors_positive"] = int((gn > 0).sum())
     gr = D[("frac_real", "c_squares_pairs")] - D[("frac_real", "b_squares")]; o["real_gain_mean_NOT_USED"] = gr.mean(); o["real_gain_sd"] = gr.std(ddof=1); o["real_gain_donors_positive"] = int((gr > 0).sum())
-    o["pass_i_placebo"] = abs(o["placebo_frac_mean"]) < 0.05; o["pass_ii_additive_lt1"] = o["additive_frac_mean"] < 1; o["pass_iii_null"] = abs(o["null_gain_frac_mean"]) < 0.005 and max(abs(o["null_r_additive"]), abs(o["null_r_squares"]), abs(o["null_r_pairs"])) < 0.02
+    o["pass_i_placebo"] = abs(o["placebo_frac_mean"]) < 0.05; o["pass_ii_additive_lt1"] = o["additive_frac_mean"] < 1; o["pass_iii_null"] = o["null_gain_frac_mean"] <= 0.005 and max(abs(o["null_r_additive"]), abs(o["null_r_squares"]), abs(o["null_r_pairs"])) < 0.02
     o["passes_all"] = bool(o["pass_i_placebo"] and o["pass_ii_additive_lt1"] and o["pass_iii_null"]); out.append(o)
 T = pd.DataFrame(out); T.to_csv(HERE / "results/cortex_within_design.csv", index=False); R.to_csv(HERE / "work/cortex_within_design_raw.csv", index=False) if (HERE / "work").exists() else None
 pd.set_option("display.width", 300); print(T.round(4).T.to_string())
