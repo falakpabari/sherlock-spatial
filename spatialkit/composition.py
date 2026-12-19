@@ -10,3 +10,9 @@ def neighbor_composition(A, labels, n_types, cells=None, mode="exclude"):
     if mode == "count":    # unannotated neighbors counted as one extra 'unlabeled' column
         U = np.asarray(A[cells] @ (~ok).astype(float)).ravel(); C = np.c_[C, U]; deg = C.sum(1)
     return C / np.maximum(deg[:, None], 1), deg
+
+
+def neighbor_counts(A, code, focal, K):
+    """Counts of annotated neighbors of each type (float32, len(focal) x K) for the focal cells; code = int type per cell, -1 = unannotated."""
+    O = sp.csr_matrix((np.ones((code >= 0).sum()), (np.where(code >= 0)[0], code[code >= 0])), shape=(A.shape[0], K))
+    return np.asarray((A[focal] @ O).todense()).astype(np.float32)

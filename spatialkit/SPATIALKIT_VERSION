@@ -1,0 +1,13 @@
+{
+ "version": "0.2.0",
+ "sha256": {
+  "__init__.py": "ce5db5761ed8f600c8f76c3a7912f644444af4ab7de59451c865db5a3fd1abcd",
+  "graphs.py": "d09c5c1b767cdb5d54cbdd759960c32105577f046fa7f8f20a1f5626a73dc500",
+  "composition.py": "0a91e5f0eebdf351ce5df6d2d8c4e7187bbd8121d9e5d1a8c75bdb1fdce56ab9",
+  "holdout.py": "941a3424945a678d179ba8b27f35cb1ae92d56ff97a92108f901c54243ddaa87",
+  "splithalf.py": "23ef8e8fe04c91450bdd06fbe9ef608d98430ce852ab493284eb5694a1e0fb56",
+  "_manifest.py": "0deb3cf57826575a68cf48e3f75255267305886c89c2981aa74d46982f01c8bb",
+  "pyproject.toml": "edf3eff5e6d599ac2f2585630a197cc44c3024a8afd145d1bff7a0dd8c7ec4ce",
+  "README.md": "87ddab1a3766ae88b643bda4a7b25e7083b5c096af7ad40894f164c8e0c259fa"
+ }
+}

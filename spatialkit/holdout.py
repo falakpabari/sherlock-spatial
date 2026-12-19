@@ -16,3 +16,12 @@ def holdout_block(xy, rep, grid=5, fraction=0.2, seed=0):
 
 def holdout_random(xy, rep, grid=5, fraction=0.2, seed=0):
     k = int(holdout_block(xy, rep, grid, fraction, seed).sum()); h = np.zeros(len(xy), bool); h[np.random.default_rng(500 + rep).choice(len(xy), k, replace=False)] = True; return h
+
+def block_folds(xy, repeats=5, grid=5, fraction=0.2, seed=0):
+    """The 5 block-holdout folds of the pipelines: bool matrix (n_cells x repeats), column r = holdout_block(xy, r)."""
+    return np.stack([holdout_block(xy, r, grid, fraction, seed) for r in range(repeats)], 1)
+
+def leave_one_group_out(groups):
+    """LOPO / LODO splits: groups = per-cell group label (patient or donor). Yields (group, train_mask, test_mask); test = all cells of the group, train = all others."""
+    groups = np.asarray(groups)
+    for g in dict.fromkeys(groups.tolist()): t = groups == g; yield g, ~t, t
