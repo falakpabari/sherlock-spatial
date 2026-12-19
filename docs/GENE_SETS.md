@@ -2,7 +2,7 @@
 
 Dates: 2026-12-19 (first version), 2026-12-19 (revision with owner decisions). Script: scripts/gene_sets_reference.py. Output: results/gene_sets_reference.csv (columns tissue, gene, prior_set, ref_source, rule_a_threshold_set, rule_b_rank_set, max_focal_mean, max_other_mean, diff) and results/gene_sets_gbm_contingency_xenium_window_exploratory.csv.
 Gene sets committed before any model sees them (no model runs in this step).
-Commits: first version b875a12cd565e89bdbb8788b6b114e22ac7631b1 (hash note ef96c7896f9c4e6e0438b9208668846f8e971e3b); revision (two rules, relabeling): see REVISION_HASH at the end of this file.
+Commits: first version b875a12cd565e89bdbb8788b6b114e22ac7631b1 (hash note ef96c7896f9c4e6e0438b9208668846f8e971e3b); revision (two rules, relabeling): 39727c047ca3e9e8c52c68092de8ac48b2842f1c (2026-12-19).
 
 ## Two rules (no tuning of threshold or trim)
 Trimmed mean per gene per type of log-normalized expression: scipy trim_mean(x, 0.25), the central 50% of cells (25% cut each tail). The Allen file is precomputed by Allen; its exact trim fraction was NOT verifiable from Allen documentation.
