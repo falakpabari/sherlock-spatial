@@ -3,7 +3,7 @@
 Labels, metadata and coordinates only; no expression values, model fits or outcomes were looked at. File md5 8f96dcd7211d073e60998a4170c36a8e (matches the Zenodo API), 2,190,647,732 B. Stored outside the repo in ~/Desktop/BMCS4480/sherlock-spatial-data/external/zenodo_16703438/ (not committed). Companion files downloaded: slide_1..4_celltypes.csv (md5 verified), Xenium_Metadata.xlsx (md5 verified).
 
 ## Shape and fields
-- 1,032,994 cells x 366 genes (all 'Gene Expression'). X is a normalised CSR matrix; layers['counts'] holds the counts. obsm: X_pca, X_pca_harmony, X_umap, spatial.
+- 1,032,994 cells x 366 genes (all 'Gene Expression'). X is a CSR matrix; there is also a layers['counts'] (contents not inspected in Phase A). obsm: X_pca, X_pca_harmony, X_umap, spatial.
 - Panel = 266 predesigned Xenium Human Brain genes + the custom 100-gene panel (the 'Gene panel' sheet lists 99 non-empty names). Panel size 366.
 - obs columns: cell_id, QC columns (transcript_counts, total_counts, cell_area, nucleus_area, ...), Donor, Brain.Region, Disease.Group, ADNC, Braak stage, CERAD, Thal, Brain.Weight, Race, PMI, APOE_class, RIN, spatial_x, spatial_y, slide, metadata (section id slideN_donor_region_group), grey_matter_area, layers1, celltypes, custom_major_celltype_prediction, major_celltypes_leiden, major_celltypes_custom_prediction, major_celltypes_ingest, major_celltypes_DNN, ensemble_label, prediction_confidence, consensus_confidence, top_transcripts, matched_transcripts.
 - obs_names are NOT unique across slides (cell_id suffix); use positions.
