@@ -15,7 +15,7 @@ warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(HERE))
 from spatialkit.holdout import holdout_block
 from sherlock_spatial.models import products, design, flat_r, cen, ceilings_int, pool_setup, pool_score, fold_score, write_coverage, N_HALF, MIN_POOL
-ap = argparse.ArgumentParser(); ap.add_argument("--focal", default="neurons,microglia"); ap.add_argument("--quick", action="store_true"); ap.add_argument("--tau", type=float, default=0.3); args = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--focal", default="neurons,microglia"); ap.add_argument("--quick", action="store_true"); ap.add_argument("--tau", type=float, default=0.3); ap.add_argument("--pooled", action="store_true", help="pooled out-of-fold scoring (on probation, not used by the paper); writes to results/pooled_probation"); args = ap.parse_args()
 H5 = os.environ.get("SEAAD_H5AD", str(HERE / "data/seaad/SEAAD_MTG_MERFISH.2024-12-11.h5ad")); LOG = os.environ.get("PROGRESS_LOG")
 CAP = 100.0; THR = 0.10; Q = 0.10; MIN_STRATUM = 20; MIN_HELD = 30; ALPHA = 1.0; MIN_CELLS, MIN_DONORS = 200, 3; LODO_MIN = 200
 DESIGNS = ["a_additive", "b_squares", "c_squares_pairs"]; CONTROLS = ["lowfrac", "avgcomp"]; T0 = time.time()
@@ -53,6 +53,8 @@ def solve(XtX, XtY): P = np.eye(XtX.shape[0]) * ALPHA; P[0, 0] = 0; return np.li
 def onehot(l, nl): return sp.csr_matrix((np.ones(len(l)), (np.arange(len(l)), l)), shape=(len(l), nl))
 def effects(Y, l, nl, ntc):   # rows = labels 0..nl-1, mean of label cells minus mean of NTC cells (label index ntc)
     O = onehot(l, nl + 1); M = np.asarray(O.T @ Y) / np.maximum(np.asarray(O.sum(0)).ravel(), 1)[:, None]; return M[:nl] - M[nl]
+def ceilings(Yh, lh, nl, rng, GS): return {g: v[0] for g, v in ceilings_int(Yh, lh, nl, rng, GS, 20).items()}   # per-fold ceiling as submitted (20 halves) with the matched bound sqrt(2rho/(1+rho))
+
 def build(focal_name):
     FT = ["excitatory neuron", "inhibitory neuron"] if focal_name == "neurons" else ["microglia"]; fi = [TYPES.index(t) for t in FT]; nf = [k for k in range(K) if k not in fi]; non = [TYPES[k] for k in nf]
     foc_all = np.isin(coarse, FT); secs = sorted(set(section)); parts = []; npre = 0
@@ -120,27 +122,60 @@ def evaluate(d, focal_name, GS, rows, covrows):
             if k % 5 == 4 or k == len(dons) - 1: log(f"{focal_name} {ctrl}: donor {k + 1}/{len(dons)} done")
             if args.quick and k >= 2: break
 
+def evaluate_fold(d, focal_name, GS, rows, covrows):
+    dons = sorted(set(d["donor"])); Y = d["X"]; pair, sup, pert = labels(d); log(f"{focal_name}: {len(Y)} focal cells, {len(dons)} donors, supported labels {len(sup)}: {sup}")
+    for ctrl in CONTROLS:
+        lab = pert[ctrl]; use = lab != "drop"; names = sorted(set(lab[use]) - {"NTC"}); li = {n: i for i, n in enumerate(names)}; nl = len(names)
+        li_all = np.array([li.get(x, nl) if x != "drop" else -1 for x in lab]); log(f"{focal_name} {ctrl}: NTC {int((lab=='NTC').sum())}, labelled {int((use & (lab!='NTC')).sum())}, labels {nl}")
+        Ds = {dn: design(d["Fn"], dn) for dn in DESIGNS}
+        suff = {}   # per donor sufficient stats for LODO
+        for dn in DESIGNS:
+            suff[dn] = {}
+            for p in dons:
+                m = (d["donor"] == p) & use; Xa = aug(Ds[dn][m]); suff[dn][p] = (Xa.T @ Xa, Xa.T @ Y[m].astype(np.float64))
+        def score(held, train_stats, setting, p, fold, seed_):
+            lh = li_all[held]; cnts = np.bincount(lh, minlength=nl + 1)
+            kept = [i for i in range(nl) if cnts[i] >= MIN_HELD]
+            if cnts[nl] == 0 or len(kept) < 3: return
+            remap = np.full(nl + 1, -1); remap[kept] = np.arange(len(kept)); remap[nl] = len(kept); sel = remap[lh] >= 0; lr = remap[lh][sel]; nk = len(kept); Yh = Y[held][sel].astype(np.float64)
+            Eo = effects(Yh, lr, nk, None); cl = ceilings(Yh, lr, nk, np.random.default_rng(fold + 1000 * seed_ + 7 * (setting == "lodo")), GS)
+            for dn in DESIGNS:
+                B = solve(*train_stats[dn]); P = aug(Ds[dn][held][sel]) @ B; Ep = effects(P, lr, nk, None)
+                for g, mk in GS.items():
+                    rc = flat_r(cen(Ep[:, mk]), cen(Eo[:, mk])); rows.append(dict(focal=focal_name, control=ctrl, gene_set=g, n_genes=int(mk.sum()), design=dn, setting=setting, donor=p, fold=fold, n_labels=nk, r_contrast=rc, ceiling_contrast=cl[g], frac_contrast=rc / cl[g]))
+        for k, p in enumerate(dons):
+            sec_p = d["donor"] == p
+            for rep in range(1 if args.quick else 5):
+                held = sec_p & d["hold"][:, rep] & use; train = sec_p & ~d["hold"][:, rep] & use; ts = {}
+                for dn in DESIGNS: Xa = aug(Ds[dn][train]); ts[dn] = (Xa.T @ Xa, Xa.T @ Y[train].astype(np.float64))
+                score(held, ts, "within", p, rep, 0)
+            ts = {dn: (sum(v[0] for q, v in suff[dn].items() if q != p), sum(v[1] for q, v in suff[dn].items() if q != p)) for dn in DESIGNS}
+            score(sec_p & use, ts, "lodo", p, 0, 0)
+            if k % 5 == 4 or k == len(dons) - 1: log(f"{focal_name} {ctrl}: donor {k + 1}/{len(dons)} done")
+            if args.quick and k >= 2: break
+
 USE = set(donor) if not args.quick else set(sorted(set(donor))[:4])
-OUT = HERE / ("work/quick" if args.quick else "results"); OUT.mkdir(parents=True, exist_ok=True); WORK = HERE / "work"; FIGD = HERE / ("work/quick" if args.quick else "work"); WORK.mkdir(exist_ok=True)
+OUT = HERE / ("work/quick" if args.quick else "results/pooled_probation" if args.pooled else "results"); OUT.mkdir(parents=True, exist_ok=True); WORK = HERE / "work"; FIGD = HERE / ("work/quick" if args.quick else "work"); WORK.mkdir(exist_ok=True)
 allrows, gsrows, covrows = [], [], []
 for focal_name in args.focal.split(","):
     d = build(focal_name); FT = d["FT"]; GS, dlt = genesets([TYPES.index(t) for t in FT]); log(f"built {focal_name}: {d['n_pre']} focal cells before the >=1 labelled neighbor filter, {len(d['X'])} after, design types {d['non']}, gene sets " + ", ".join(f"{g}={int(m.sum())}" for g, m in GS.items()))
     for g, m in GS.items():
         if g != "all140": gsrows.append(dict(focal=focal_name, gene_set=g, n_genes=int(m.sum()), genes=" ".join(genes[m])))
-    rows = []; evaluate(d, focal_name, GS, rows, covrows); R = pd.DataFrame(rows); allrows.append(R); log(f"{focal_name} evaluation done")
+    rows = []; (evaluate if args.pooled else evaluate_fold)(d, focal_name, GS, rows, covrows); R = pd.DataFrame(rows); allrows.append(R); log(f"{focal_name} evaluation done")
     del d
-write_coverage(OUT / "ceiling_coverage.csv", "SEA-AD", covrows) if not args.quick else None
+write_coverage(OUT / "ceiling_coverage.csv", "SEA-AD", covrows) if (args.pooled and not args.quick) else None
 R = pd.concat(allrows); R.to_csv(WORK / "f_items_seaad_folds.csv", index=False); pd.DataFrame(gsrows).to_csv(OUT / "f_items_seaad_gene_sets.csv", index=False)
 
 # ---------------- summary
 srows, drows = [], []
 for (focal, ctrl, g), dd in R.groupby(["focal", "control", "gene_set"]):
-    PWt = dd[dd.setting == "within_pooled"].set_index(["donor", "design"]).frac_contrast.unstack("design"); L = dd[dd.setting == "lodo"].set_index(["donor", "design"]).frac_contrast.unstack("design")
-    W = dd[dd.setting == "within"].groupby(["donor", "design", "fold"]).frac_contrast.mean().unstack("design") if len(PWt) else PWt
-    rc = dd[dd.setting != "within"].groupby(["setting", "design"]).agg(r=("r_contrast", "mean"), c=("ceiling_contrast", "mean")); ng = int(dd.n_genes.iloc[0])
+    PWt = dd[dd.setting == "within_pooled"].set_index(["donor", "design"]).frac_contrast.unstack("design") if args.pooled else None; L = dd[dd.setting == "lodo"].set_index(["donor", "design"]).frac_contrast.unstack("design")
+    W = dd[dd.setting == "within"].groupby(["donor", "design", "fold"]).frac_contrast.mean().unstack("design") if (not args.pooled or len(PWt)) else PWt
+    if PWt is None: PWt = W.groupby(level=0).mean()
+    rc = (dd[dd.setting != "within"] if args.pooled else dd).groupby(["setting", "design"]).agg(r=("r_contrast", "mean"), c=("ceiling_contrast", "mean")); ng = int(dd.n_genes.iloc[0])
     for scope, T in (("within donor", W), ("LODO", L)):
         if not len(T): continue
-        per = PWt if scope == "within donor" else T; nd = len(per); st = "within_pooled" if scope == "within donor" else "lodo"
+        per = PWt if scope == "within donor" else T; nd = len(per); st = ("within_pooled" if args.pooled else "within") if scope == "within donor" else "lodo"
         for dn in DESIGNS:
             srows.append(dict(focal_type=focal, control=ctrl, gene_set=g, n_genes=ng, model=dn, scope=scope, frac_ceiling_mean=per[dn].mean(), frac_ceiling_sd_over_donors=per[dn].std(ddof=1), contrast_r_mean=rc.loc[(st, dn), "r"], ceiling_mean=rc.loc[(st, dn), "c"], n_donors=nd))
         for hi, lo, nm in (("c_squares_pairs", "b_squares", "gain: +sq+pairs minus +sq"), ("b_squares", "a_additive", "gain: +sq minus additive")):

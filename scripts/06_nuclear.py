@@ -12,10 +12,10 @@ warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(HERE))
 from spatialkit.holdout import holdout_block
 from sherlock_spatial.data import INPUT, MYELOID_63, SPILLOVER_285, lcpm
-from sherlock_spatial.models import within_patient
-ap = argparse.ArgumentParser(); ap.add_argument("--counts", required=True); ap.add_argument("--meta", required=True); ap.add_argument("--genes", required=True); ap.add_argument("--seeds", default="0,1,2"); args = ap.parse_args()
+from sherlock_spatial.models import within_patient, design, effects, flat_r, cen, ceilings
+ap = argparse.ArgumentParser(); ap.add_argument("--counts", required=True); ap.add_argument("--meta", required=True); ap.add_argument("--genes", required=True); ap.add_argument("--seeds", default="0,1,2"); ap.add_argument("--pooled", action="store_true", help="pooled out-of-fold scoring (on probation, not used by the paper); writes to results/pooled_probation"); args = ap.parse_args()
 SEEDS = [int(s) for s in args.seeds.split(",")]; NREP = 5; MIN_HELD = 30; NT = ("myeloid", "microglia"); DESIGNS = ["a_additive", "b_squares", "c_squares_pairs"]; ALPHA = 1.0; CTRL = "lowfrac"; P = "SNU21"
-OUT = HERE / "results"; OUT.mkdir(exist_ok=True)
+POOLED = args.pooled; OUT = HERE / ("results/pooled_probation" if POOLED else "results"); OUT.mkdir(parents=True, exist_ok=True); MIN_HELD = 30   # default: per fold, own ceiling (30-cell floor, 20 halves), matched bound
 T0 = time.time()
 A_all = ad.read_h5ad(INPUT); A_all = A_all[(A_all.obs.patient.astype(str) == P).values].copy()   # SNU21 only; holdouts are drawn per patient section so this is equivalent
 genes = np.array(A_all.var_names); types = list(A_all.uns["neighbor_types"]); nm = [i for i, t in enumerate(types) if t not in NT]
@@ -39,15 +39,28 @@ n_nuc = NUC.sum(1); rng = np.random.default_rng(0); THIN = np.stack([rng.multiva
 print(f"median counts/cell whole {np.median(ALL.sum(1)):.0f} nuclear {np.median(n_nuc):.0f}; cells with 0 nuclear counts {int((n_nuc == 0).sum())}", flush=True)
 MATS = {"nuclear": NUC, "wholecell_depthmatched": THIN, "wholecell_full": ALL}; GS = {"my63": np.isin(gn, g63), "non285": np.isin(gn, g285)}; print("gene set sizes in the matched 347:", {k: int(v.sum()) for k, v in GS.items()}, flush=True)
 rows = []
-names = sorted(set(lab) - {"NTC"}); nl = len(names); mp = {n: i for i, n in enumerate(names)}; mp["NTC"] = nl; lint = np.array([mp[x] for x in lab])
-holds_by_seed = {seed: [h for rep_, sd_, tr_, h in folds() if sd_ == seed] for seed in SEEDS}
-for mn, M in MATS.items():
-    Yall = lcpm(M)[keepmask]
-    for seed in SEEDS: within_patient(Yall, F, lint, nl, holds_by_seed[seed], DESIGNS, [ALPHA], GS, 1000 * seed + 17, dict(matrix=mn, seed=seed), rows)
-    print(f"[{time.time() - T0:.0f}s] {mn} done", flush=True)
+if not POOLED:
+    for mn, M in MATS.items():
+        Yall = lcpm(M)[keepmask]
+        for rep, seed, train, held in folds():
+            labh = lab[held]; nh = pd.Series(labh).value_counts(); keep = [l for l in nh.index if l != "NTC" and nh[l] >= MIN_HELD]
+            Yh = Yall[held]; Eo = effects(Yh, labh, keep); cl = ceilings(Yh, labh, keep, np.random.default_rng(rep + 1000 * seed), GS, n=20)
+            for dn in DESIGNS:
+                X = design(F, dn); Pm = Ridge(alpha=ALPHA).fit(X[train], Yall[train]).predict(X[held]); Ep = effects(Pm, labh, keep)
+                for g, mk in GS.items():
+                    rc = flat_r(cen(Ep[:, mk]), cen(Eo[:, mk])); rp = flat_r(Ep[:, mk], Eo[:, mk]); cc, cp = cl[g]
+                    rows.append(dict(matrix=mn, gene_set=g, design=dn, fold=rep, seed=seed, setting="within", r_contrast=rc, ceiling_contrast=cc, frac_contrast=rc / cc, r_pooled=rp, ceiling_pooled=cp, frac_pooled=rp / cp))
+        print(f"[{time.time() - T0:.0f}s] {mn} done", flush=True)
+else:
+    names = sorted(set(lab) - {"NTC"}); nl = len(names); mp = {n: i for i, n in enumerate(names)}; mp["NTC"] = nl; lint = np.array([mp[x] for x in lab])
+    holds_by_seed = {seed: [h for rep_, sd_, tr_, h in folds() if sd_ == seed] for seed in SEEDS}
+    for mn, M in MATS.items():
+        Yall = lcpm(M)[keepmask]
+        for seed in SEEDS: within_patient(Yall, F, lint, nl, holds_by_seed[seed], DESIGNS, [ALPHA], GS, 1000 * seed + 17, dict(matrix=mn, seed=seed), rows)
+        print(f"[{time.time() - T0:.0f}s] {mn} done", flush=True)
 R = pd.DataFrame(rows); (HERE / "work").mkdir(exist_ok=True); R.to_csv(HERE / "work/f_nuclear_raw.csv", index=False)
 Rw = R[R.setting == "within"]; Rp = R[R.setting == "within_pooled"]
-W = Rw.groupby(["matrix", "gene_set", "design", "fold"])[["frac_contrast", "frac_pooled", "r_contrast", "ceiling_contrast"]].mean().reset_index(); Pp = Rp.groupby(["matrix", "gene_set", "design"])[["frac_contrast", "frac_pooled", "r_contrast", "ceiling_contrast"]].mean()
+W = Rw.groupby(["matrix", "gene_set", "design", "fold"])[["frac_contrast", "frac_pooled", "r_contrast", "ceiling_contrast"]].mean().reset_index(); Pp = (Rp if POOLED else Rw).groupby(["matrix", "gene_set", "design"])[["frac_contrast", "frac_pooled", "r_contrast", "ceiling_contrast"]].mean()
 out = []
 for (mn, g), d in W.groupby(["matrix", "gene_set"]):
     P_ = {dn: d[d.design == dn].sort_values("fold") for dn in DESIGNS}; pp = {dn: Pp.loc[(mn, g, dn)] for dn in DESIGNS}

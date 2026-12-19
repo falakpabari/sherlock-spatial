@@ -2,6 +2,7 @@
 Within donor: 5 block folds (seed 0); the five held-out blocks are stitched into one out-of-fold prediction per labelled donor cell (cells held in several folds: predictions averaged; cells
 held in none: excluded), r and the ceiling computed on those same cells and labels (>= 200 cells per label, 50 half-splits, Spearman-Brown; sherlock_spatial/ceiling_followup.py), one score per donor.
 LODO: held-out donor = one block, same ceiling. Runs: (lowfrac, alpha 1.0) primary; (avgcomp, 1.0) and (lowfrac, 0.1) sensitivity. Also per-gene held-out R2 delta (c minus b) for E6 on the primary run.
+Stitched out-of-fold scoring is ON PROBATION and not used by the paper (see results/ceiling_change.md): outputs go to results/pooled_probation/followup_stageD/.
 Usage: SEAAD_H5AD=... python3 scripts/followup_d_cortex.py"""
 import os, sys, time, warnings, numpy as np, pandas as pd, scipy.sparse as sp
 from pathlib import Path
@@ -31,6 +32,7 @@ def score(Yc, Pc, lc, nl0, rng):
         Ep = eff(Pc[dn][sel], lr, nk)
         for g, m in GS.items(): out[dn][g] = flat_r(cen(Ep[:, m]), cen(Eo[:, m]))
     return nk, out, {g: v[1] for g, v in cl.items()}   # v = (reliability, ceiling_bound): score ceiling = sqrt(Spearman-Brown), sherlock_spatial.models.ceiling_bound
+(HERE / "results/pooled_probation/followup_stageD").mkdir(parents=True, exist_ok=True)
 rows, g_rows, cov_rows = [], [], []
 ONCE = os.environ.get("HELD_ONCE") == "1"; SUF = "_heldonce" if ONCE else ""   # post-hoc robustness: keep only cells held out in exactly one fold (no averaging of overlapping folds)
 RUNS = [("lowfrac", 1.0, True)] if ONCE else [("lowfrac", 1.0, True), ("avgcomp", 1.0, False), ("lowfrac", 0.1, False)]
@@ -71,7 +73,7 @@ for ctrl, alpha, primary in RUNS:
                 for g, m in GS.items(): rows.append(dict(focal="neurons", control=ctrl, alpha=alpha, gene_set=g, n_genes=int(m.sum()), design=dn, setting="lodo", donor=p, fold=0, n_labels=nk, r_contrast=out[dn][g], ceiling_contrast=cl[g], frac_contrast=out[dn][g] / cl[g], ceiling_definition=CEIL_DEF))
         if primary: g_rows.append(dict(setting="lodo", donor=p, n_folds=1, delta=(r2g(Ys.astype(np.float64), Pl["c_squares_pairs"]) - r2g(Ys.astype(np.float64), Pl["b_squares"])), fold_deltas=None))
         if k % 5 == 4 or k == len(dons) - 1: log(f"{ctrl} alpha {alpha}: donor {k + 1}/{len(dons)}")
-R = pd.DataFrame(rows); R.to_csv(HERE / f"results/followup/f_items_seaad_followup_folds{SUF}.csv", index=False); pd.DataFrame(cov_rows).to_csv(HERE / f"results/followup/holdout_coverage{SUF}.csv", index=False)
+R = pd.DataFrame(rows); R.to_csv(HERE / f"results/pooled_probation/followup_stageD/f_items_seaad_followup_folds{SUF}.csv", index=False); pd.DataFrame(cov_rows).to_csv(HERE / f"results/pooled_probation/followup_stageD/holdout_coverage{SUF}.csv", index=False)
 # ---- summary (columns of results/f_items_seaad.csv + alpha + ceiling_definition)
 srows, drows = [], []
 for (ctrl, alpha, g), dd in R.groupby(["control", "alpha", "gene_set"]):
@@ -82,7 +84,7 @@ for (ctrl, alpha, g), dd in R.groupby(["control", "alpha", "gene_set"]):
         for hi, lo, nm in (("c_squares_pairs", "b_squares", "gain: +sq+pairs minus +sq"), ("b_squares", "a_additive", "gain: +sq minus additive")):
             gain = T[hi] - T[lo]; srows.append(dict(focal_type="neurons", control=ctrl, alpha=alpha, gene_set=g, n_genes=ng, model=nm, scope=scope, gain_mean=gain.mean(), gain_sd_over_donors=gain.std(ddof=1), donors_positive=int((gain > 0).sum()), n_donors=nd, ceiling_definition=CEIL_DEF))
             for p, v in gain.items(): drows.append(dict(control=ctrl, alpha=alpha, gene_set=g, scope=scope, gain=nm, donor=p, value=v))
-S = pd.DataFrame(srows); S.to_csv(HERE / f"results/followup/f_items_seaad_followup{SUF}.csv", index=False); pd.DataFrame(drows).to_csv(HERE / f"results/followup/f_items_seaad_followup_per_donor{SUF}.csv", index=False)
+S = pd.DataFrame(srows); S.to_csv(HERE / f"results/pooled_probation/followup_stageD/f_items_seaad_followup{SUF}.csv", index=False); pd.DataFrame(drows).to_csv(HERE / f"results/pooled_probation/followup_stageD/f_items_seaad_followup_per_donor{SUF}.csv", index=False)
 # ---- E6 interaction genes
 cls = {r.gene: r.set for r in ref.itertuples()}; E = []
 for st in ("within", "lodo"):
@@ -90,5 +92,5 @@ for st in ("within", "lodo"):
     if st == "within":
         F_ = np.concatenate([r["fold_deltas"] for r in g_rows if r["setting"] == "within"]); E[-1]["delta_r2_within_sd_over_donor_folds"] = F_.std(0, ddof=1); E[-1]["n_donor_folds"] = len(F_)
 IG = pd.concat(E, axis=1).reset_index(); IG["marker_class"] = IG.gene.map(lambda g: {"focal_markers": "focal marker", "other_markers": "other-type marker"}.get(cls.get(g), "neither"))
-IG = IG.sort_values("delta_r2_within_mean", ascending=False).reset_index(drop=True); IG["rank_within"] = np.arange(1, len(IG) + 1); IG["rank_lodo"] = IG.delta_r2_lodo_mean.rank(ascending=False).astype(int); IG.to_csv(HERE / f"results/followup/interaction_genes_cortex{SUF}.csv", index=False)
+IG = IG.sort_values("delta_r2_within_mean", ascending=False).reset_index(drop=True); IG["rank_within"] = np.arange(1, len(IG) + 1); IG["rank_lodo"] = IG.delta_r2_lodo_mean.rank(ascending=False).astype(int); IG.to_csv(HERE / f"results/pooled_probation/followup_stageD/interaction_genes_cortex{SUF}.csv", index=False)
 log("DONE"); print(S[(S.control == "lowfrac") & (S.alpha == 1.0)].round(4).to_string())
