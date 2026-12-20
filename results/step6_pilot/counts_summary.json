@@ -1,0 +1,21 @@
+{
+ "pilot": "pilot, 19,999-cell centred square crop of SNU21, not comparable to the SNU21 tables",
+ "native_cells_in_crop": 19999,
+ "native_myeloid_cells_in_crop": 8640,
+ "baysor_cells": 21342,
+ "baysor_cells_with_native_majority": 21342,
+ "baysor_cells_majority_share_ge_half": 0.8576515790460125,
+ "baysor_median_majority_share": 0.7740363664410637,
+ "mutual_best_pairs_myeloid": 6460,
+ "label_transfer_rate_of_native_myeloid": 0.7476851851851852,
+ "corrected_cells_labelled_myeloid": 6460,
+ "corrected_cells_total": 21342,
+ "corrected_labelled_fraction": 0.30268953237747165,
+ "native_counts_equal_processed_input_X": 0.9984251942315879,
+ "median_transcripts_native": 385.0,
+ "median_transcripts_nuclear": 79.0,
+ "median_transcripts_corrected": 410.0,
+ "median_shared_transcripts_in_pair": 288.0,
+ "transcripts_unassigned_by_baysor": 33249,
+ "transcripts_total_qv20": 7431672
+}

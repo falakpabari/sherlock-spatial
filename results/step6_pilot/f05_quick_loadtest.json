@@ -1,0 +1,56 @@
+{
+ "native_whole": {
+  "returncode": 0,
+  "seconds": 2.9316179752349854,
+  "tail": [
+   "SANITY (SNU21 fold 0 lowfrac additive alpha 1.0, 348 genes): pooled r new 0.79779 vs November 0.78964 (diff 8.1e-03); pooled ceiling new (sqrt) 0.86827 vs sqrt of November Spearman-Brown 0.95686 (diff 8.9e-02); FAIL",
+   "SANITY (SNU21 fold 0 lowfrac additive alpha 1.0, 348 genes): pooled r new 0.79779 vs November 0.78964 (diff 8.1e-03); pooled ceiling new (sqrt) 0.86827 vs sqrt of November Spearman-Brown 0.95686 (diff 8.9e-02); FAIL",
+   "",
+   "F6 decision rule: the interaction (pairwise-product) term survives if the gain after squares (score c minus score b; score = contrast r / contrast ceiling, 63 myeloid-state genes, lowfrac controls, ridge alpha 1.0)",
+   "is positive in all 5 folds within patient SNU21 (fold = mean over seeds) AND positive in at least 3 of 4 held-out patients in leave-one-patient-out.",
+   "",
+   "Within patient (63 genes): SNU21 gain -0.0136 +- 0.0245 (sd over 5 folds), positive folds 1/2, paired t nan, p nan.",
+   "Criterion 1 (all 5 folds positive on SNU21): not met. Criterion 2 (at least 3 of 4 held-out patients positive): not evaluated (quick run).",
+   "DECISION: the interaction term cannot be decided in a quick run.",
+   "",
+   "November set-composition SHERLOCK result, run before this decision (source results/sherlock_paired_comparisons.csv, retune_set vs retune pair labels): +0.004 +- 0.016 (sd over 5 folds, 5 folds x 3 seeds averaged per fold), SHERLOCK set higher in 2 of 5 folds.",
+   "DONE runtime 1s"
+  ]
+ },
+ "native_nuclear": {
+  "returncode": 0,
+  "seconds": 2.8361940383911133,
+  "tail": [
+   "SANITY (SNU21 fold 0 lowfrac additive alpha 1.0, 348 genes): pooled r new 0.58356 vs November 0.78964 (diff 2.1e-01); pooled ceiling new (sqrt) 0.65786 vs sqrt of November Spearman-Brown 0.95686 (diff 3.0e-01); FAIL",
+   "SANITY (SNU21 fold 0 lowfrac additive alpha 1.0, 348 genes): pooled r new 0.58356 vs November 0.78964 (diff 2.1e-01); pooled ceiling new (sqrt) 0.65786 vs sqrt of November Spearman-Brown 0.95686 (diff 3.0e-01); FAIL",
+   "",
+   "F6 decision rule: the interaction (pairwise-product) term survives if the gain after squares (score c minus score b; score = contrast r / contrast ceiling, 63 myeloid-state genes, lowfrac controls, ridge alpha 1.0)",
+   "is positive in all 5 folds within patient SNU21 (fold = mean over seeds) AND positive in at least 3 of 4 held-out patients in leave-one-patient-out.",
+   "",
+   "Within patient (63 genes): SNU21 gain -0.0320 +- 0.0367 (sd over 5 folds), positive folds 0/2, paired t nan, p nan.",
+   "Criterion 1 (all 5 folds positive on SNU21): not met. Criterion 2 (at least 3 of 4 held-out patients positive): not evaluated (quick run).",
+   "DECISION: the interaction term cannot be decided in a quick run.",
+   "",
+   "November set-composition SHERLOCK result, run before this decision (source results/sherlock_paired_comparisons.csv, retune_set vs retune pair labels): +0.004 +- 0.016 (sd over 5 folds, 5 folds x 3 seeds averaged per fold), SHERLOCK set higher in 2 of 5 folds.",
+   "DONE runtime 1s"
+  ]
+ },
+ "corrected": {
+  "returncode": 0,
+  "seconds": 2.7449588775634766,
+  "tail": [
+   "SANITY (SNU21 fold 0 lowfrac additive alpha 1.0, 348 genes): pooled r new 0.72029 vs November 0.78964 (diff 6.9e-02); pooled ceiling new (sqrt) 0.83286 vs sqrt of November Spearman-Brown 0.95686 (diff 1.2e-01); FAIL",
+   "SANITY (SNU21 fold 0 lowfrac additive alpha 1.0, 348 genes): pooled r new 0.72029 vs November 0.78964 (diff 6.9e-02); pooled ceiling new (sqrt) 0.83286 vs sqrt of November Spearman-Brown 0.95686 (diff 1.2e-01); FAIL",
+   "",
+   "F6 decision rule: the interaction (pairwise-product) term survives if the gain after squares (score c minus score b; score = contrast r / contrast ceiling, 63 myeloid-state genes, lowfrac controls, ridge alpha 1.0)",
+   "is positive in all 5 folds within patient SNU21 (fold = mean over seeds) AND positive in at least 3 of 4 held-out patients in leave-one-patient-out.",
+   "",
+   "Within patient (63 genes): SNU21 gain -0.0076 +- 0.0130 (sd over 5 folds), positive folds 1/2, paired t nan, p nan.",
+   "Criterion 1 (all 5 folds positive on SNU21): not met. Criterion 2 (at least 3 of 4 held-out patients positive): not evaluated (quick run).",
+   "DECISION: the interaction term cannot be decided in a quick run.",
+   "",
+   "November set-composition SHERLOCK result, run before this decision (source results/sherlock_paired_comparisons.csv, retune_set vs retune pair labels): +0.004 +- 0.016 (sd over 5 folds, 5 folds x 3 seeds averaged per fold), SHERLOCK set higher in 2 of 5 folds.",
+   "DONE runtime 1s"
+  ]
+ }
+}
