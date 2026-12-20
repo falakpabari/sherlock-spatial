@@ -1,0 +1,4 @@
+dataset,patients,cells,panel_size,geneset_sizes_AB,additive_fraction,gain_after_squares,shuffled_gain,net,patients_positive,null_gain,null_r,any_fraction_above_1,status
+F1 GBM-Space S-BIAD2898,8 tumours,not run,315,not run,,,,,,,,,needs approval (16 of 17 files over 2 GB)
+F2 Khan/Petti Zenodo 20709378,8,not run,362,not run,,,,,,,,,needs approval (both Xenium objects over 2 GB)
+F6 GRIT-Atlas Zenodo 18009414,unverified,not run,unverified,not run,,,,,,,,,no CosMx object listed; files over 2 GB
