@@ -18,7 +18,7 @@ for key, long, short, unit, col in DSETS:
         if x.n_units == 0: continue
         r.update({f"additive_fraction_{sc}": x.additive_fraction_of_c, f"frac_a_{sc}": x.frac_a, f"frac_b_{sc}": x.frac_b, f"frac_c_{sc}": x.frac_c, f"gain_after_squares_{sc}": x.gain_after_squares, f"shuffled_null_gain_{sc}": x.shuffled_gain, f"permuted_null_gain_{sc}": x.permuted_null_gain, f"net_{sc}": x.net, f"units_gain_positive_{sc}": int(x.units_gain_positive), f"pass_shuffled_{sc}": bool(x.pass_shuffled_null), f"pass_permuted_{sc}": bool(x.pass_permuted_null)})
     r.update(claim1=a.claim1, claim2=a.claim2, claim3=b.loc["within"].verdict, claim4=b.loc["LOSO"].verdict); rows.append(r)
-T = pd.DataFrame(rows); open(B / "summary_table.csv", "w").write(T.to_csv(index=False) + "Huntington (pending: file not downloadable yet)" + "," * (len(T.columns) - 1) + "\n")
+T = pd.DataFrame(rows); T = T.astype({c: "Int64" for c in T.columns if c.startswith("units_gain_positive")}); open(B / "summary_table.csv", "w").write(T.to_csv(index=False) + "Huntington (pending: file not downloadable yet)" + "," * (len(T.columns) - 1) + "\n")
 f = lambda v, d=3: "n/a" if pd.isna(v) else f"{v:.{d}f}"; s4 = lambda v: "n/a" if pd.isna(v) else f"{v:+.4f}"
 al = lambda r, v, t, d=3: f(v, d) if r.dataset != "Melanoma" else f"{f(v, d)} [tiles {f(t, d)}]"
 hdr = "| dataset | units | within | placebo (p) | across (LOSO) | loss (points) | context recovery | additive fraction w / L | gain after squares w / L | shuffled null w / L | permuted null w / L |\n|---|---|---|---|---|---|---|---|---|---|---|\n"
