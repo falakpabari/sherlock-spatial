@@ -6,7 +6,8 @@ RULE A: focal marker if d >= 1; other marker if d <= -1; else neither.
 RULE B: for the focal group, the 10 genes with largest d; for each other-side type t, the 10 genes with the largest log2((x_t + 1) / (top_F + 1)); focal set = the focal top-10,
  other set = union of the other-type top-10 lists; genes in both sets are set to neither.
 Only panel genes present in the reference are scored. Reference types with fewer than MIN_REF_CELLS cells (cellcounts file) are dropped from both sides.
-Usage: python3 -I scripts/breadth_reference_rule.py PROFILES.csv CELLCOUNTS.csv PANEL_GENES.txt OUT_PREFIX [--min-ref-cells 100]
+Inputs PROFILES.csv and CELLCOUNTS.csv are in data/bruker_cosmx/ after `python3 -I scripts/breadth_fetch_reference.py` (not committed).
+Usage: python3 -I scripts/breadth_reference_rule.py PROFILES.csv CELLCOUNTS.csv PANEL_GENES.txt OUT_PREFIX --groups '{...}' [--min-ref-cells 100]
 Writes OUT_PREFIX_marker_counts.csv (one row per candidate focal group, the groups in GROUPS below chosen by --groups json) and OUT_PREFIX_gene_sets_<group>.csv for --emit GROUP."""
 import sys, json, argparse, numpy as np, pandas as pd
 D = 1.0; TOPK = 10

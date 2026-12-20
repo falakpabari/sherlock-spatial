@@ -1,5 +1,6 @@
 work/
 data/
+data/bruker_cosmx/
 __pycache__/
 *.pyc
 *.pt
