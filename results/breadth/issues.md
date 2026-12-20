@@ -26,3 +26,11 @@ Peak RSS: main process 2.8 GiB; largest single worker 2.8 GiB (LOSO, 3 workers i
 - Gene sets: fine types and the myeloid lineage both fail the 15-gene stop rule; no gene-set or enrichment analysis (not applicable).
 - Processes: two runs hung at 0 percent CPU when one process opened a second fork pool after the first (within then LOSO; context then LOSO); killed and run one step per process.
 - Time (laptop, 3 workers): macrophage within, LOSO, oracle, sparse survey under 1 min each, placebo about 12 min; T CD8 all steps about 9 min; direction B seconds.
+
+# Issues (CosMx NSCLC)
+
+- Focal type: the marker rule separates no candidate well (at most 1 rule A marker); plasmablast was chosen over endothelial on cell count after a 1 to 1 tie. Lineage retry failed (2 markers): no gene-set, enrichment or interaction-gene analysis.
+- Direction B: only Lung5 and Lung9 have all three supported neighbour labels at >= 200 focal cells, so claims 3 and 4 are "cannot be decided". Floors were not lowered.
+- Within-sample fraction is negative (positive in Lung12 and Lung5 only): claim 1 and claim 2 hold by the rules as written without positive skill.
+- Direction B crashed twice on first launch (N9); no output was produced by the crashed runs.
+- VM: about 45 min wall in one session (download, compaction, all fits). Flat-file archives, extracted files, Giotto object and compact arrays are kept in ~/ss_work/nsclc (about 19 GB) on falak-pabari-cll-cpu; its root disk had 17 GB free at the end.

@@ -1,0 +1,5 @@
+dataset,units_total,units_positive_ceiling_and_500_focal,direction_A_validity,within,claim1_registered,claim1_second_within_above_0
+seaad,27,27,sufficient,0.3009636442223598,holds,holds
+zenodo,8,8,sufficient,0.4467782759342315,holds,holds
+simvi_melanoma,25,1,insufficient,-0.336273320361076,holds,does not hold
+cosmx_nsclc,5,4,insufficient,-0.0612095236049689,holds,does not hold

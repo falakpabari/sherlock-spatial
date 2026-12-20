@@ -1,0 +1,6 @@
+donor,NTC,T/NK+fibroblast,T/NK+myeloid,drop,fibroblast+myeloid,focal_cells_with_labelled_neighbor,scored_unit
+Lung12,590,143,55,4195,62,5045,True
+Lung13,196,354,484,417,187,1638,True
+Lung5,2329,2212,1745,14149,2362,22797,True
+Lung6,57,28,32,281,13,411,True
+Lung9,936,1325,615,5100,699,8675,True

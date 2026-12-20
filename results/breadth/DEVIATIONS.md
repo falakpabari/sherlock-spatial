@@ -35,3 +35,8 @@ N5. CLARIFICATION, slides and units: section = slide (own graph, block tiles and
 N6. CLARIFICATION, LOSO scored on all focal cells of the held patient (primary, preregistration text) and on the 5 held tiles, as melanoma (M1).
 N7. Tie in the focal rule: Plasmablast and Endothelial both have 1 rule A focal marker (every other candidate 0); decided by the written tie-break, more focal cells (38,575 against 38,326).
 N8. CLARIFICATION, cell type labels: `cell_type` of the Giotto object of the same release, joined on slide, fov and cell ID.
+N9. After the fits started: a crash in direction B (unlabelled cells have code -1 and broke the neighbour one-hot; melanoma has none) was fixed by leaving unlabelled cells out of the neighbour counts, as `niche.graph.neighbor_counts` does. No direction B result existed; design unchanged. (The first fix commit, 93566a2, also commented out a line and crashed again before any output; the corrected line is in the results commit.)
+N10. Code only: NSCLC sections and ring features are built once and cached, then every direction A step runs in its own process. The placebo used all focal cells (no 50,000-cell subsample was needed). Direction A repeats: none was invalid.
+
+## Second readings (all datasets)
+Added after the cortex and melanoma results were seen: preregistration amendment, third entry (claim 1 also above 0; direction A needs 5 units with positive ceiling and 500 focal cells). Registered readings and numbers unchanged. Computed by scripts/breadth_second_readings.py (second_readings.csv, second_readings_samples.csv).
