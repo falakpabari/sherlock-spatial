@@ -1,0 +1,275 @@
+n_obs 56761 keys top-level ['X', 'layers', 'obs', 'obsm', 'obsp', 'raw', 'uns', 'var', 'varm', 'varp']
+obs columns ['AGE_AT_DX', 'BEST_RESPONSE_BY_SCAN', 'CPID', 'CPID_str', 'Control Surgical Number', 'Core Type', 'DX_STAGE', 'MUTATION', 'OS_FROM_START_OF_ITX', 'PFS_BY_SCAN', 'PROG_STATUS_BY_SCAN', 'Prior_Checkpoint_Blockade', 'RACE', 'SEX', 'SPEC_CATEGORY', 'SPID', 'TREATMENT', 'VITAL', '_index', 'block', 'cellID_str', 'cell_ID', 'celltype', 'fov', 'niche']
+obsm ['X_pca', 'X_umap', 'spatial'] layers [] uns ['CPID_str_colors', 'celltype_colors', 'log1p', 'neighbors', 'pca', 'umap']
+n_var 960
+var columns ['_index', 'mean', 'std']
+--- AGE_AT_DX (21 levels)
+78    6040
+59    4983
+88    4618
+76    3846
+68    3353
+71    3340
+82    3294
+52    2611
+63    2588
+75    2516
+79    2515
+73    2249
+54    2143
+83    2134
+74    2010
+60    1922
+36    1527
+58    1497
+38    1463
+61    1065
+57    1047
+--- BEST_RESPONSE_BY_SCAN (4 levels)
+SD    18251
+PR    16338
+PD    13178
+CR     8994
+--- CPID (25 levels)
+31790    6040
+31767    3340
+31797    3294
+29873    2798
+31770    2611
+31815    2588
+31769    2516
+31795    2515
+31811    2402
+31787    2374
+31793    2249
+31792    2244
+20477    2185
+31786    2143
+31788    2134
+31810    2115
+31808    2010
+28824    1922
+31796    1731
+31816    1527
+31817    1497
+31791    1463
+31794    1065
+31812    1047
+31814     951
+--- CPID_str (25 levels)
+31790    6040
+31767    3340
+31797    3294
+29873    2798
+31770    2611
+31815    2588
+31769    2516
+31795    2515
+31811    2402
+31787    2374
+31793    2249
+31792    2244
+20477    2185
+31786    2143
+31788    2134
+31810    2115
+31808    2010
+28824    1922
+31796    1731
+31816    1527
+31817    1497
+31791    1463
+31794    1065
+31812    1047
+31814     951
+--- Control Surgical Number (1 levels)
+    56761
+--- Core Type (1 levels)
+Tumor    56761
+--- DX_STAGE (9 levels)
+IV         12956
+IIIB       11683
+IIIC        7215
+IIB         6239
+IB          5811
+IIC         4249
+IIIA        3294
+UNKNOWN     2798
+III         2516
+--- MUTATION (6 levels)
+NONE          31954
+BRAF V600E    14958
+NRAS           3863
+NRAS Q61L      2374
+BRAF V600K     2115
+NRAS Q61H      1497
+--- OS_FROM_START_OF_ITX (24 levels)
+446     8050
+350     3340
+868     3294
+331     2798
+1169    2611
+688     2588
+128     2516
+481     2515
+240     2402
+476     2374
+415     2249
+107     2244
+610     2185
+687     2143
+528     2134
+980     2115
+604     1922
+160     1731
+681     1527
+377     1497
+574     1463
+261     1065
+279     1047
+853      951
+--- PFS_BY_SCAN (23 levels)
+397     6040
+141     4587
+270     3340
+833     3294
+66      2969
+202     2798
+1102    2611
+685     2588
+61      2516
+383     2515
+72      2374
+364     2249
+67      2244
+85      2143
+425     2134
+979     2115
+81      2010
+136     1731
+153     1527
+341     1497
+512     1463
+57      1065
+759      951
+--- PROG_STATUS_BY_SCAN (2 levels)
+1    28479
+0    28282
+--- Prior_Checkpoint_Blockade (2 levels)
+NO     48764
+YES     7997
+--- RACE (1 levels)
+WHITE    56761
+--- SEX (2 levels)
+M    38293
+F    18468
+--- SPEC_CATEGORY (4 levels)
+MET                25831
+CUTANEOUS PRIMA    16785
+NODE                9600
+MUCOSAL PRIMARY     4545
+--- SPID (25 levels)
+32154    6040
+32131    3340
+32161    3294
+30209    2798
+32134    2611
+32179    2588
+32133    2516
+32159    2515
+32175    2402
+32151    2374
+32157    2249
+32156    2244
+20803    2185
+32150    2143
+32152    2134
+32174    2115
+32172    2010
+32177    1922
+32160    1731
+32180    1527
+32181    1497
+32155    1463
+32158    1065
+32176    1047
+32178     951
+--- TREATMENT (3 levels)
+PEMBRO      36171
+IPI+NIVO    18346
+NIVO         2244
+--- VITAL (2 levels)
+0    30801
+1    25960
+--- block (16 levels)
+1-Jan     12222
+2-Jan      6790
+13-Feb     6040
+5-Jan      4764
+4-Jan      3863
+3-Feb      2588
+8-Jan      2516
+20-Jan     2402
+6-Jan      2374
+1-Feb      2244
+2-Mar      2185
+7-Jan      2143
+11-Jan     2134
+15-Jan     1922
+4-Feb      1527
+3-Jan      1047
+--- cellID_str: 56761 distinct values; first [b'1_1', b'1_2', b'1_3', b'1_4', b'1_5']
+--- cell_ID: 3700 distinct values; first [1, 2, 3, 4, 5]
+--- celltype (17 levels)
+Tumor_b         15080
+Tumor_d         12854
+Tumor_c          8096
+Tumor_a          5687
+macrophage       3101
+Tumor_f          2268
+T CD8 memory     2188
+Tumor_e          1904
+fibroblast       1488
+endothelial      1261
+Treg             1205
+B-cell           1129
+plasmablast       180
+pDC               167
+NK                 88
+mast               52
+T CD8 naive        13
+--- fov (26 levels)
+15    3377
+23    3340
+22    3294
+6     2798
+10    2663
+26    2611
+8     2588
+25    2516
+20    2515
+3     2402
+13    2374
+18    2249
+17    2244
+24    2185
+12    2143
+14    2134
+2     2115
+1     2010
+4     1922
+21    1731
+9     1527
+11    1497
+16    1463
+19    1065
+5     1047
+7      951
+--- niche (7 levels)
+niche1    16636
+niche3    11048
+niche2     8574
+niche7     7074
+niche4     6333
+niche5     4219
+niche6     2877
