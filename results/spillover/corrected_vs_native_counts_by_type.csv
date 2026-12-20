@@ -1,0 +1,13 @@
+major,corrected_cells,native_cells
+OPC,357,283
+astrocyte,1841,1905
+endothelial,5385,6083
+fibroblast,10503,9772
+lymphoid,5740,5593
+microglia,3668,3086
+myeloid,33952,31334
+neoplastic,13534,14370
+neurons,2754,2346
+oligodendrocyte,15050,13372
+pericytes,4622,5721
+unlabeled,16,1345

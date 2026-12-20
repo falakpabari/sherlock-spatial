@@ -1,0 +1,24 @@
+	Command being timed: "/home/falakpabari/ss_work/bin/baysor-0.9.0-linux-x86_64/bin/baysor run -x x_location -y y_location -z z_location -g feature_name --qv-column qv --min-qv 20 -s 9.0 -m 10 --prior-segmentation-confidence 0.2 --n-clusters 4 --polygon-format none --count-matrix-format tsv --output-style parquet --skip-ncv-color -o seg_full transcripts.parquet :prior"
+	User time (seconds): 13859.41
+	System time (seconds): 58.69
+	Percent of CPU this job got: 959%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:10.67
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13909072
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 22378958
+	Voluntary context switches: 190764
+	Involuntary context switches: 9366
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3166032
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
