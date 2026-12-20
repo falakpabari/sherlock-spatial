@@ -115,6 +115,7 @@ paired_b = np.full(nb, -1); nodes_rows = row_of[nat.focal.values]; pm = mutual[n
 corr = pd.DataFrame({"celltype": np.where(node_of_b >= 0, nat.celltype.values[np.maximum(node_of_b, 0)], "unlabeled"), "major": np.where(node_of_b >= 0, nat.major.values[np.maximum(node_of_b, 0)], "unlabeled"),
                      "af": np.where(node_of_b >= 0, nat.af.values[np.maximum(node_of_b, 0)], "NA"), "x": bx, "y": by, "focal": paired_b >= 0}, index=[f"b{u}" for u in range(nb)])
 cor_in, my_cor, _ = build_input(corr, B, "SNU21 Baysor-corrected counts; neighbor fractions and controls recomputed from the corrected cells (Delaunay-50 on Baysor centroids); labels transferred by majority native cell")
+cor_in.obs["native_partner"] = cells.cell_id.values[paired_b[my_cor]]; assert (paired_b[my_cor] >= 0).all(); cor_in.obs["partner_nuclear_total"] = np.asarray(NN[row2node[paired_b[my_cor]]].sum(1)).ravel()
 cor_in.write_h5ad(OUT / "input_corrected.h5ad", compression="gzip")
 
 # ---------------- label transfer statistics
