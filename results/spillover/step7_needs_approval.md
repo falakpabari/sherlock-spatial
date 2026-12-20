@@ -11,3 +11,5 @@ Date 2026-12-20. Rule applied: no single file over 2 GB is downloaded without th
 Not run and not blocked by size: Onubogu (2 patients), 10x FFPE GBM (1 donor), Moffet (1 patient per platform), Greenwald (protein), Sonpatki S1, S2, S5, S6 (5.0 to 13.5 GB each, already within the Sonpatki atlas of the main analysis).
 
 Questions for the owner: (1) approve the F1 download of AT10-BRA-5-FO-4, AT4-BRA-5-FO-2 and AT13-BRA-3-FO-1 (about 6.7 GB total, two files over 2 GB)? Default: yes for that set only. (2) F1 labels must show microglia vs macrophage states for the focal/other design; check the table's obs columns on the first file before adding more.
+
+Update 2026-12-20 (second session): the owner approved the F1 downloads of AT10-BRA-5-FO-4, AT4-BRA-5-FO-2 and AT13-BRA-3-FO-1 (6.67 GB in total); they were downloaded and analysed as a 3-tumour pilot, see step7_datasets.md. F2 and F6 remain blocked.

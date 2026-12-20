@@ -1,0 +1,100 @@
+cell_status,annotation_coarse,annotation_granular,n
+Malignant,AC-gliosis-like,AC-gliosis-like 1,51621
+Malignant,AC-gliosis-like,AC-gliosis-like 2,4279
+Malignant,AC-gliosis-like,AC-gliosis-like 3,4021
+Malignant,AC-gliosis-like,AC-gliosis-like 4,1577
+Malignant,AC-progenitor-like,AC progenitor-like 1,79937
+Malignant,AC-progenitor-like,AC progenitor-like 2,31542
+Malignant,AC-progenitor-like,AC progenitor-like 3,6226
+Malignant,AC-progenitor-like,AC progenitor-like 4,3008
+Malignant,Gliosis-like,Gliosis-like,18343
+Malignant,Hypoxic,Hypoxic 1,47312
+Malignant,Hypoxic,Hypoxic 2,21321
+Malignant,NPC-neuronal-like,NPC-neuronal-like 1,48101
+Malignant,NPC-neuronal-like,NPC-neuronal-like 2,26426
+Malignant,NPC-neuronal-like,NPC-neuronal-like 3,10959
+Malignant,NPC-neuronal-like,NPC-neuronal-like 4,8941
+Malignant,NPC-neuronal-like,NPC-neuronal-like 5,6617
+Malignant,OPC-NPC-like,OPC-NPC-like 1,47789
+Malignant,OPC-NPC-like,OPC-NPC-like 2,14986
+Malignant,OPC-NPC-like,OPC-NPC-like 3,13904
+Malignant,OPC-like,OPC-like 1,77700
+Malignant,OPC-like,OPC-like 2,31284
+Malignant,OPC-like,OPC-like 3,19648
+Malignant,OPC-like,OPC-like 4,12740
+Malignant,OPC-like,OPC-like 5,7477
+Malignant,OPC-neuronal-like,OPC-neuronal-like,16988
+Malignant,Proliferative,Proliferative AC-OPC-like,26250
+Malignant,Proliferative,Proliferative NPC-OPC-like,5010
+Malignant,Proliferative,Proliferative nIPC-like,13268
+TME,Astrocytes,Ambiguous (astrocytes),2499
+TME,Astrocytes,Deep layer astrocytes,209
+TME,Astrocytes,Homeostatic astrocytes 2,583
+TME,Astrocytes,Inflammatory astrocytes 1,1306
+TME,Astrocytes,Inflammatory astrocytes 2,381
+TME,Astrocytes,Neural-support astrocytes,2461
+TME,Lymphocytes,Ambiguous (lymphocyte),357
+TME,Lymphocytes,B cells,262
+TME,Lymphocytes,CD4+ TEM cells,1543
+TME,Lymphocytes,CD8+ T cells,605
+TME,Lymphocytes,CD8+ T cells (cytotoxic),1586
+TME,Lymphocytes,Dendritic cells,294
+TME,Lymphocytes,HSP-response T cells,415
+TME,Lymphocytes,IFN-response T cells,135
+TME,Lymphocytes,NK cells 1,1123
+TME,Lymphocytes,NK cells 2,284
+TME,Lymphocytes,Naïve T cells,360
+TME,Lymphocytes,Plasma cells,21
+TME,Lymphocytes,Proliferative T cells,132
+TME,Lymphocytes,T reg,188
+TME,Myeloid,Ambiguous (TAMs),12591
+TME,Myeloid,Angiogenic TAMs,8663
+TME,Myeloid,Anti-inflammatory TAMs,6864
+TME,Myeloid,Astrocyte-like TAMs,6263
+TME,Myeloid,Interferon TAMs,4684
+TME,Myeloid,Monocytes,8091
+TME,Myeloid,Pro-inflammatory TAMs,30017
+TME,Myeloid,Proliferative TAMs,2875
+TME,Myeloid,RTN1+ TAMs,8267
+TME,Myeloid,Resident BAM TAMs,4906
+TME,Myeloid,Resident-TAMs,8236
+TME,Myeloid,Stress-response TAMs,1463
+TME,Neurons (Exc),Ambiguous (neurons),649
+TME,Neurons (Exc),Exc L2-3 IT,11367
+TME,Neurons (Exc),Exc L4 IT,782
+TME,Neurons (Exc),Exc L4-5 IT,7148
+TME,Neurons (Exc),Exc L5 ET,115
+TME,Neurons (Exc),Exc L5-6 NP,610
+TME,Neurons (Exc),Exc L6 Car3,490
+TME,Neurons (Exc),Exc L6 IT,1997
+TME,Neurons (Exc),Exc L6CT,1103
+TME,Neurons (Exc),Exc L6b,1115
+TME,Neurons (Inh),Inh Chandelier,603
+TME,Neurons (Inh),Inh LAMP5,1576
+TME,Neurons (Inh),Inh PAX6,391
+TME,Neurons (Inh),Inh PVALB,2648
+TME,Neurons (Inh),Inh RELN,1873
+TME,Neurons (Inh),Inh SST,4867
+TME,Neurons (Inh),Inh SST (Chodl),61
+TME,Neurons (Inh),Inh VIP,4547
+TME,OPCs,OPCs,13900
+TME,OPCs,OPCs (differentiating),191
+TME,Oligodendrocytes,Ambiguous (oligo.),33913
+TME,Oligodendrocytes,Oligodendrocytes 1,72820
+TME,Oligodendrocytes,Oligodendrocytes 2,71506
+TME,Undefined,Undefined 1,978
+TME,Undefined,Undefined 2,894
+TME,Undefined,Undefined 3,433
+TME,Undefined,Undefined 4,1006
+TME,Undefined,Undefined 5,119
+TME,Undefined,Undefined 6,2790
+TME,Undefined,Undefined 7,4322
+TME,Vascular-associated,Ambiguous (vascular),633
+TME,Vascular-associated,Endothelial (CNA-associated),445
+TME,Vascular-associated,Endothelial (Other),433
+TME,Vascular-associated,Endothelial (arteriole),560
+TME,Vascular-associated,Endothelial (capillary),632
+TME,Vascular-associated,Endothelial (venule),171
+TME,Vascular-associated,Pericytes 1,846
+TME,Vascular-associated,Pericytes 2,510
+TME,Vascular-associated,VLMC,1346

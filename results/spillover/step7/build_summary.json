@@ -1,0 +1,59 @@
+{
+ "cells": 13864,
+ "per_tumour": {
+  "AT4": 5645,
+  "AT13": 5596,
+  "AT10": 2623
+ },
+ "supported_labels": [
+  "OPC+neoplastic",
+  "astrocyte+neoplastic",
+  "neoplastic",
+  "neoplastic+neurons",
+  "neoplastic+oligodendrocyte"
+ ],
+ "n_supported": 5,
+ "controls": {
+  "ctrl_lowfrac": 1531,
+  "ctrl_avgcomp": 1402
+ },
+ "labels_lowfrac": {
+  "AT10": {
+   "NTC": 326,
+   "OPC+neoplastic": 430,
+   "astrocyte+neoplastic": 338,
+   "drop": 589,
+   "neoplastic": 389,
+   "neoplastic+neurons": 179,
+   "neoplastic+oligodendrocyte": 372
+  },
+  "AT13": {
+   "NTC": 639,
+   "OPC+neoplastic": 546,
+   "astrocyte+neoplastic": 450,
+   "drop": 2514,
+   "neoplastic": 164,
+   "neoplastic+neurons": 418,
+   "neoplastic+oligodendrocyte": 865
+  },
+  "AT4": {
+   "NTC": 566,
+   "OPC+neoplastic": 965,
+   "astrocyte+neoplastic": 255,
+   "drop": 1378,
+   "neoplastic": 1542,
+   "neoplastic+neurons": 450,
+   "neoplastic+oligodendrocyte": 489
+  }
+ },
+ "types": [
+  "OPC",
+  "astrocyte",
+  "lymphoid",
+  "myeloid",
+  "neoplastic",
+  "neurons",
+  "oligodendrocyte",
+  "vascular"
+ ]
+}

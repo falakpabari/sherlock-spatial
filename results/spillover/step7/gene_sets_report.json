@@ -1,0 +1,23 @@
+{
+ "panel_genes": 315,
+ "panel_in_reference": 87,
+ "rules": {
+  "A": {
+   "focal": 17,
+   "other": 44,
+   "neither": 26,
+   "used": true
+  },
+  "B": {
+   "focal": 10,
+   "other": 24,
+   "neither": 53,
+   "used": false
+  }
+ },
+ "authors": {
+  "focal_63": 25,
+  "other_285": 62,
+  "used": true
+ }
+}
