@@ -20,7 +20,7 @@ Not independent of earlier work. SEA-AD MTG results (exploratory LODO gain +0.01
 | Zenodo 16703438 | cortex, Xenium, 366 genes | 8 donors (BA9 + BA17 of a donor together; BA18 excluded as before) | neurons (`celltypes` Ex*, In*) | same Allen table, sets as committed | local |
 | NSCLC, He 2022 | lung cancer, CosMx, 960 genes | 5 patients (all slides of a patient together: Lung5 Rep1-3, Lung9 Rep1-2, Lung6, Lung12, Lung13) | by the rule below, at run time | Bruker LungCancer_6k | on the VM only, not downloaded yet |
 | SIMVI melanoma | melanoma TMA (immune-checkpoint cohort), CosMx, 960 genes (Zenodo 14708000, Melanoma_5612.h5ad, md5 679da7c91a3563fc412eef5edbac851c, CC BY 4.0) | 25 patients (one TMA core each, 56,761 cells, 951 to 6,040 cells per core); a unit needs at least 100 focal cells to be scored | macrophage (override of the panel rule, Amendment A3; T CD8 as SECONDARY) | Bruker SkinCancer_6k | inspected (labels only) |
-| Huntington frontal cortex | cortex, MERFISH, 188 genes (adata_short_all.h5ad) | 14 donors (6 control + 8 HD per the Dryad README); HD versus control as a stratum | neurons (cluster_general; names to be read from the file) | Allen table restricted to the panel overlap | not downloaded: Dryad blocked it (see section below) |
+| Huntington frontal cortex | cortex, MERFISH, 188 genes (adata_short_all.h5ad) | 14 donors (6 control + 8 HD per the Dryad README); HD versus control as a stratum | neurons (cluster_general; names to be read from the file) | Allen table restricted to the panel overlap | pending, download via a lab account (second Amendment) |
 Not now: Vannan lung, LIBD, fetal cortex. GBM-Space waits for labels.
 
 ### Caveats stated up front
@@ -151,3 +151,6 @@ A5. Bruker profile and cell-count files are no longer committed. scripts/breadth
 A6. Accepted defaults: the within-sample null-validity rule; the placebo shuffled within sample, with the 50,000-cell subsample for the placebo only; the 100-cell minimum per reference type.
 
 Body text edited for this amendment: the header; the melanoma row of the dataset table; the NSCLC and melanoma rows and the stop-rule paragraph of the reference section; the sentence on the loss threshold under the claims table; "What would change nothing"; the first of the "Choices fixed here"; the melanoma focal rule and gene-set sentences; the Huntington stratum sentence.
+
+## Amendment (2026-12-20, second entry): Huntington download
+Huntington frontal cortex MERFISH: the owner's download is blocked by Dryad's new-account rule (downloads disabled for 3 weeks). Status: "pending, download via a lab account". The suite proceeds without the Huntington dataset; its row stays empty in the breadth table until the file arrives; design and rules are unchanged for when it does. Body text edited: the status cell of its row in the dataset table.
