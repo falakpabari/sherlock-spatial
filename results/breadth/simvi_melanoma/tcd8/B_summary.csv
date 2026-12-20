@@ -1,0 +1,3 @@
+dataset,scope,n_units,verdict,source
+simvi_melanoma/tcd8,within,0,cannot be decided (fewer than 5 units),"results/breadth/simvi_melanoma/tcd8/raw/B_{raw,null}.csv"
+simvi_melanoma/tcd8,LOSO,0,cannot be decided (fewer than 5 units),"results/breadth/simvi_melanoma/tcd8/raw/B_{raw,null}.csv"

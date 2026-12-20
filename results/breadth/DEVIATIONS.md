@@ -12,3 +12,15 @@ No definition, threshold, gene set or reference was changed after seeing a resul
 8. Numerics: workers use 1 torch thread (earlier runs used 6). The within-sample fractions of SEA-AD reproduce the stored cortex-neurons values to 1e-16.
 9. REUSED vs recomputed: see each dataset README. SEA-AD direction A within/LOSO recomputed (identical to origin/cortex-neurons: 0.3010 / 0.1966); direction B read from stored CSVs (identical quantity).
 10. Vendoring: `git checkout origin/spatialkit-unify -- spatialkit/` (commit 7248423 content, version 0.3.0, SPATIALKIT_VERSION manifest included) on top of the paper branch; holdout_block output verified identical to the paper-branch copy on random coordinates; paper-branch spatialkit/ceiling.py kept.
+
+## SIMVI melanoma (run after the cortex datasets; same rule: no definition, threshold, gene set or reference changed after a result). All readings below were fixed in the code before the first melanoma fit unless stated.
+
+M1. DIFFERENCE FROM CORTEX, LOSO scoring (see item 1): melanoma is scored on ALL focal cells (with >= 1 labelled neighbour) of the held-out patient, as the preregistration text says (PRIMARY; ceiling = split-half ceiling over all focal cells of the section), and also on the 5 held block tiles as the cortex runs did (same fitted networks). Cortex was not rerun. A unit's all-cells score is the mean over the 5 training repeats.
+M2. CLARIFICATION, units: the preregistration says one TMA core per patient; patient 31790 has two (fov 10 and 15). Section = core, unit = patient, unit value = mean over its sections.
+M3. CLARIFICATION, unit floor: ">= 100 focal cells" counts all focal cells of the patient; other patients are not scored but their focal cells train in LOSO (the cortex code drops whole sections under 100 focal cells).
+M4. CLARIFICATION, invalid repeats: a within repeat whose training cells do not outnumber the committed validation draw (n_val = max(100, 0.15 n)) has no fit set and no score; a repeat with split-half ceiling <= 0 or undefined has no score. A unit's score is the mean of its valid repeats. Loss and context recovery use the units with both a within and a LOSO score (macrophage 8; LOSO alone has 11).
+M5. CLARIFICATION, coordinates: global pixels x 0.18 um (vendor value). Not confirmed independently; the median nearest-neighbour distance it gives is 8.4 um (core medians 6.8 to 11.5), consistent with cell size.
+M6. CLARIFICATION, expression: log2(1 + CP10K) over the 960 genes (X = raw integer counts), as for Zenodo.
+M7. Lineage retry (Amendment A2) failed (1 focal marker), so direction B is the fine focal type, all genes only. The committed lineage gene-set CSV lists set membership only (no Bruker-derived values).
+M8. CLARIFICATION, direction B control strata = patient x author cell type (the analogue of donor x supertype); no unit reached a valid score, so this never affects a number.
+M9. Code only, no numeric effect: context features for melanoma are built in the parent process (a second fork pool deadlocked).

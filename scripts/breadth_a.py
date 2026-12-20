@@ -7,7 +7,9 @@ Steps (each writes results/breadth/<dataset>/raw/<step>.csv and is skipped when 
   oracle    same with the true composition of the annulus (50-100 um minus 1- and 2-hop neighbours) and the 100-200 um ring of ALL labelled cells appended (run_loso(use_ctx=True))
   survey    same with rings from a random 10, 3, 1 percent of the typed cells (5 draws = one per repeat; train and test units independent draws) and the 100 percent reference
   placebo   within-sample refit with the neighbour-composition rows (C, N, Y) shuffled across the focal cells of the same section (features, folds, ceiling unchanged); shuffles 0..99
-Usage: NICHE_DIR=... python3 scripts/breadth_a.py {seaad,zenodo} STEP[,STEP...] [--workers 7] [--shuffles 100]"""
+MELANOMA (simvi_melanoma: focal macrophage; simvi_melanoma_tcd8: T CD8, secondary; written to simvi_melanoma/tcd8): section = (patient, TMA core), unit = patient, only patients with >= 100 focal cells are scored (others still train in LOSO);
+LOSO is scored twice, on all focal cells of the held unit (scoring = all, the preregistration text, PRIMARY) and on the 5 held tiles (scoring = tiles, as cortex); a repeat with an empty fit set (n_train <= n_val) or a ceiling <= 0 is NaN.
+Usage: NICHE_DIR=... python3 scripts/breadth_a.py {seaad,zenodo,simvi_melanoma,simvi_melanoma_tcd8} STEP[,STEP...] [--workers 7] [--shuffles 100]"""
 import os, sys, time, argparse, warnings, contextlib, io, resource, pickle
 from pathlib import Path
 os.environ.setdefault('OMP_NUM_THREADS','1'); os.environ.setdefault('MKL_NUM_THREADS','1'); os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
@@ -16,7 +18,8 @@ warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(HERE)); sys.path.insert(0, os.environ["NICHE_DIR"])
 ap = argparse.ArgumentParser(); ap.add_argument("dataset"); ap.add_argument("steps"); ap.add_argument("--workers", type=int, default=7); ap.add_argument("--shuffles", type=int, default=100); ap.add_argument("--quick", action="store_true"); args = ap.parse_args()
 DS = args.dataset; T0 = time.time(); NREP = 5; CAP = 100.0
-DATA = Path.home() / "Desktop/BMCS4480"; OUT = HERE / "results/breadth" / (DS + ("_quick" if args.quick else "")) / "raw"; OUT.mkdir(parents=True, exist_ok=True)
+MEL = DS.startswith("simvi_melanoma"); OUTDS = {"simvi_melanoma_tcd8": "simvi_melanoma/tcd8"}.get(DS, DS)
+DATA = Path.home() / "Desktop/BMCS4480"; OUT = HERE / "results/breadth" / (OUTDS + ("_quick" if args.quick else "")) / "raw"; OUT.mkdir(parents=True, exist_ok=True)
 def log(m): s = f"{time.strftime('%Y-%m-%d %H:%M:%S')} [{(time.time() - T0) / 60:.1f}min] {m}"; print(s, flush=True); open(OUT.parent / "progress.log", "a").write(s + "\n")
 import torch
 from niche.evaluate import build_section, r2
@@ -71,9 +74,24 @@ def load_zenodo():
         S[s] = build_section(s, xy[m], Xf, code[m], cls[m], foc, K, CAP, with_rings=False); S[s]["group"] = don[m[0]]; S[s]["xy"] = xy[m]; S[s]["code"] = code[m]; S[s]["focal_idx"] = np.where(foc)[0]; S[s]["region"] = reg[m[0]]; del Xf
     return S, K, TYPES
 
-t_ = time.time(); S, K, TYPES = {"seaad": load_seaad, "zenodo": load_zenodo}[DS](); names = sorted(S, key=lambda s: -S[s]["n_focal"]); GROUPS = sorted(set(S[s]["group"] for s in S)); grp = {s: S[s]["group"] for s in S}
+def load_melanoma():
+    from niche.ceiling import split_half_ceiling
+    from breadth_melanoma_data import load
+    d = load(DATA); K = len(d["types"]); xy, X, code, cls, pat, sec = d["xy"], d["X"], d["code"], d["celltype"], d["patient"], d["section"]
+    focal_labels = ["macrophage"] if DS == "simvi_melanoma" else ["T CD8 memory", "T CD8 naive"]; focal_all = np.isin(cls, focal_labels); S = {}
+    for s in sorted(set(sec)):
+        m = np.where(sec == s)[0]; foc = focal_all[m]
+        if foc.sum() == 0: continue
+        S[s] = build_section(s, xy[m], X[m], code[m], cls[m], foc, K, CAP, with_rings=False); S[s]["group"] = pat[m][0]; S[s]["xy"] = xy[m]; S[s]["code"] = code[m]; S[s]["focal_idx"] = np.where(foc)[0]
+        A, _ = adjacency(xy[m], CAP); S[s]["ceil_all"] = split_half_ceiling(A, code[m], S[s]["focal_idx"], K, np.ones((int(foc.sum()), 1), bool))[0]
+    return S, K, d["types"]
+
+t_ = time.time(); S, K, TYPES = {"seaad": load_seaad, "zenodo": load_zenodo, "simvi_melanoma": load_melanoma, "simvi_melanoma_tcd8": load_melanoma}[DS](); names = sorted(S, key=lambda s: -S[s]["n_focal"]); GROUPS = sorted(set(S[s]["group"] for s in S)); grp = {s: S[s]["group"] for s in S}
+if MEL:
+    nfoc = pd.Series({s: S[s]["n_focal"] for s in S}).groupby(pd.Series(grp)).sum(); GROUPS = sorted(nfoc.index[nfoc >= 100]); names = [s for s in names if grp[s] in GROUPS]; log(f"units with >= 100 focal cells: {len(GROUPS)} {GROUPS}")
+def frac(r, c): return float(r / c) if c > 0 else float("nan")   # a ceiling <= 0 (or undefined) gives no score
 log(f"{DS}: {len(S)} sections, {len(GROUPS)} donors, focal cells {sum(S[s]['n_focal'] for s in S)}, K={K} {TYPES}, load {(time.time() - t_) / 60:.1f}min")
-pd.DataFrame([dict(section=s, donor=grp[s], cells=S[s]["n_cells"], focal=S[s]["n_focal"], focal_with_labelled_neighbor=int((S[s]["N"] >= 1).sum()), cap_um=CAP, mean_labelled_neighbors=S[s]["mean_labelled_neighbors"], ceiling_mean=float(np.mean(S[s]["ceil"]))) for s in sorted(S)]).to_csv(OUT.parent / "sections.csv", index=False)
+pd.DataFrame([dict(section=s, donor=grp[s], cells=S[s]["n_cells"], focal=S[s]["n_focal"], focal_with_labelled_neighbor=int((S[s]["N"] >= 1).sum()), cap_um=CAP, mean_labelled_neighbors=S[s]["mean_labelled_neighbors"], ceiling_mean=float(np.mean(S[s]["ceil"])), **(dict(ceiling_all=S[s]["ceil_all"], scored_unit=grp[s] in GROUPS) if MEL else {})) for s in sorted(S)]).to_csv(OUT.parent / "sections.csv", index=False)
 
 # ---------------------------------------------------------------- survey / oracle context features (spatialkit)
 RATES = [0.10, 0.03, 0.01]; DRAWS = [(1.0, 0)] + [(r, k) for r in RATES for k in range(NREP)]; DI = {d: i for i, d in enumerate(DRAWS)}
@@ -91,8 +109,13 @@ def need_ctx():
     global CTX
     if CTX is not None: return
     t = time.time(); disc = []
-    with mp_pool(args.workers) as P:
-        for s, out, dd in P.imap_unordered(ctx_task, names): S[s]["ctx_draws"] = out; disc += dd
+    # ctx for every section: unscored melanoma units still train in LOSO
+    every = sorted(S, key=lambda s: -S[s]['n_focal'])
+    if MEL:   # small data, run in the parent: a second fork pool in the same process deadlocked here
+        for s, out, dd in map(ctx_task, every): S[s]["ctx_draws"] = out; disc += dd
+    else:
+        with mp_pool(args.workers) as P:
+            for s, out, dd in P.imap_unordered(ctx_task, every): S[s]["ctx_draws"] = out; disc += dd
     pd.DataFrame(disc).to_csv(OUT / "survey_disc_counts.csv", index=False); CTX = True; log(f"context features built for {len(S)} sections, {len(DRAWS)} draws ({(time.time() - t) / 60:.1f}min)")
     s0 = min(S, key=lambda s: S[s]["n_focal"]); d = S[s0]; A, _ = adjacency(d["xy"], CAP); ann, rg = niche_rings(d["xy"], A, d["code"], d["focal_idx"], K); chk = np.abs(np.hstack([ann, rg]) - d["ctx_draws"][0]).max()
     log(f"check: spatialkit rate-1.0 rings vs niche.context.rings on {s0}: max abs diff {chk:.2e}"); assert chk < 1e-5
@@ -105,8 +128,10 @@ def within_dm(d, shuffle=None, si=0):
     rows = []
     for rep in range(NREP):
         te = np.where(d["hold"][:, rep] & (N >= 1))[0]; tr = np.where(~d["hold"][:, rep] & (N >= 1))[0]; o = np.random.default_rng(1000 + rep).permutation(tr); nv = n_val(len(tr)); val, fit = o[:nv], o[nv:]
+        if MEL and (len(tr) <= nv or len(te) < 2):   # empty fit set under the committed n_val rule
+            rows.append(dict(section=d["name"], donor=d["group"], repeat=rep, n_test=len(te), n_train=len(tr), r2=np.nan, ceiling=float(d["ceil"][rep]), fraction=np.nan)); continue
         mu, sd = stats(d["X"][tr]); Zt = torch.tensor(zs(d["X"], mu, sd)); net = train_dm(Zt, torch.tensor(C), torch.tensor(N), fit, val, rep); p_ = predict_dm(net, zs(d["X"][te], mu, sd)); rr = float(r2(Y[te], p_))
-        rows.append(dict(section=d["name"], donor=d["group"], repeat=rep, n_test=len(te), n_train=len(tr), r2=rr, ceiling=float(d["ceil"][rep]), fraction=rr / float(d["ceil"][rep])))
+        rows.append(dict(section=d["name"], donor=d["group"], repeat=rep, n_test=len(te), n_train=len(tr), r2=rr, ceiling=float(d["ceil"][rep]), fraction=frac(rr, float(d["ceil"][rep])) if MEL else rr / float(d["ceil"][rep])))
     return rows
 def feat(s, mode, rep):
     X = S[s]["X"]
@@ -119,8 +144,13 @@ def loso_task(a):
         Fs = {s: feat(s, mode, rep) for s in others}; Xo = np.vstack([Fs[s][S[s]["N"] >= 1] for s in others]); Co = np.vstack([S[s]["C"][S[s]["N"] >= 1] for s in others]); No = np.concatenate([S[s]["N"][S[s]["N"] >= 1] for s in others]); del Fs
         o = np.random.default_rng(1000 * rep + 7).permutation(len(Xo)); nv = n_val(len(Xo)); val, fit = o[:nv], o[nv:]; mu, sd = stats(Xo[fit]); Zt = torch.from_numpy(zs(Xo, mu, sd)); ntrain = len(Xo); del Xo; net = train_dm(Zt, torch.tensor(Co), torch.tensor(No), fit, val, rep); del Zt
         for s in [x for x in S if grp[x] == g]:
-            d = S[s]; te = np.where(d["hold"][:, rep] & (d["N"] >= 1))[0]; p_ = predict_dm(net, zs(feat(s, mode, rep)[te], mu, sd)); rr = float(r2(d["Y"][te], p_))
-            rows.append(dict(section=s, donor=g, mode=str(mode), repeat=rep, n_test=len(te), n_train=ntrain, r2=rr, ceiling=float(d["ceil"][rep]), fraction=rr / float(d["ceil"][rep])))
+            d = S[s]; te = np.where(d["hold"][:, rep] & (d["N"] >= 1))[0]
+            if not MEL or len(te) >= 2: p_ = predict_dm(net, zs(feat(s, mode, rep)[te], mu, sd)); rr = float(r2(d["Y"][te], p_))
+            if not MEL: rows.append(dict(section=s, donor=g, mode=str(mode), repeat=rep, n_test=len(te), n_train=ntrain, r2=rr, ceiling=float(d["ceil"][rep]), fraction=rr / float(d["ceil"][rep]))); continue
+            ta = np.where(d["N"] >= 1)[0]
+            for scoring, idx, ce in (("tiles", te, float(d["ceil"][rep])), ("all", ta, float(d["ceil_all"]))):
+                rr = float(r2(d["Y"][idx], predict_dm(net, zs(feat(s, mode, rep)[idx], mu, sd)))) if len(idx) >= 2 else np.nan
+                rows.append(dict(section=s, donor=g, mode=str(mode), repeat=rep, scoring=scoring, n_test=len(idx), n_train=ntrain, r2=rr, ceiling=ce, fraction=frac(rr, ce)))
     return rows
 def within_task(a):
     s, shuffle = a

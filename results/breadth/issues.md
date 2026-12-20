@@ -17,3 +17,12 @@ Laptop restart: the machine restarted (about 17:30 IST, 2026-12-20; cause not es
 | interaction genes | seconds (stored deltas) | 1.6 min |
 
 Peak RSS: main process 2.8 GiB; largest single worker 2.8 GiB (LOSO, 3 workers in parallel).
+
+# Issues (SIMVI melanoma)
+
+- Direction B (macrophage, and T CD8 secondary): unworkable as preregistered. No neighbour-type pair label has >= 200 focal cells in >= 3 patients, so no unit has a contrast score; claims 3 and 4 are "cannot be decided". Floors were not lowered.
+- Direction A within-sample: patients 31786, 31787 and 31790 (macrophage) have too few training cells for the committed validation draw (24 of 60 within repeats have no fit set); within, loss and recovery have 8 units. T CD8: 4 within units.
+- Within fraction is negative for both focal types (R2 below the held-cell mean), so the claim 1 rule (above placebo) is met without positive skill, and the claim 2 loss has no positive signal to be lost from. The rules were applied as written.
+- Gene sets: fine types and the myeloid lineage both fail the 15-gene stop rule; no gene-set or enrichment analysis (not applicable).
+- Processes: two runs hung at 0 percent CPU when one process opened a second fork pool after the first (within then LOSO; context then LOSO); killed and run one step per process.
+- Time (laptop, 3 workers): macrophage within, LOSO, oracle, sparse survey under 1 min each, placebo about 12 min; T CD8 all steps about 9 min; direction B seconds.

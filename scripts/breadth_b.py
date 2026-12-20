@@ -4,7 +4,8 @@
 Primary = all panel genes, lowfrac, ridge alpha 1.0, designs a additive / b +squares / c +squares+pairs / c_shuf (pair columns row-shuffled among each unit's cells).
 Permuted-expression null: expression rows permuted among each unit's cells; its r is divided by the REAL-data ceiling of the same unit, fold and design (a ceiling on permuted data is about 0; same convention as the confirmatory summary step).
 Writes results/breadth/<dataset>/B_per_unit.csv (one row per unit and scope) and B_summary.csv (one row per scope, with the claim 3 / 4 verdicts).
-Usage: python3 scripts/breadth_b.py {seaad,zenodo}"""
+  SIMVI melanoma: results/breadth/simvi_melanoma[/tcd8]/raw/B_{raw,null}.csv (scripts/breadth_b_melanoma.py). If no unit has a valid score the two claims are written as cannot be decided.
+Usage: python3 scripts/breadth_b.py {seaad,zenodo,simvi_melanoma,simvi_melanoma/tcd8}"""
 import sys, json, numpy as np, pandas as pd
 from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent; DS = sys.argv[1]; OUT = HERE / "results/breadth" / DS; OUT.mkdir(parents=True, exist_ok=True)
@@ -12,6 +13,10 @@ if DS == "seaad":
     R = pd.read_csv(HERE / "results/cortex_exploratory/raw_lowfrac_a1.0.csv"); N = pd.read_csv(HERE / "results/cortex_exploratory/null_lowfrac_a1.0.csv"); GSN = "all140"
     R = R[((R.scope == "within") & (R.variant == "fold_pooled")) | (R.scope == "lodo")]; N = N[((N.scope == "within") & (N.variant == "fold_pooled")) | (N.scope == "lodo")]
     SRC = "results/cortex_exploratory/{raw,null}_lowfrac_a1.0.csv (variant fold_pooled for within)"
+elif DS.startswith("simvi_melanoma"):
+    R = pd.read_csv(OUT / "raw/B_raw.csv"); N = pd.read_csv(OUT / "raw/B_null.csv"); GSN = "all960"; SRC = "results/breadth/" + DS + "/raw/B_{raw,null}.csv"
+    if len(R) == 0:
+        S = pd.DataFrame([dict(dataset=DS, scope=sc, n_units=0, verdict="cannot be decided (fewer than 5 units)", source=SRC) for sc in ("within", "LOSO")]); S.to_csv(OUT / "B_summary.csv", index=False); print(S.to_string()); sys.exit(0)
 else:
     R = pd.read_csv(HERE / "results/confirmatory/zenodo16703438_raw_lowfrac_a1.0.csv"); N = pd.read_csv(HERE / "results/confirmatory/zenodo16703438_null_lowfrac_a1.0.csv"); GSN = "all366"; SRC = "results/confirmatory/zenodo16703438_{raw,null}_lowfrac_a1.0.csv"
 K = ["gene_set", "scope", "donor", "fold", "design"]; R = R[R.gene_set == GSN].copy(); N = N[N.gene_set == GSN].copy(); R["donor"] = R.donor.astype(str); N["donor"] = N.donor.astype(str)
