@@ -1,0 +1,6 @@
+donor,B/plasma,B/plasma+T/NK,B/plasma+endothelial,B/plasma+epithelial,B/plasma+fibroblast,B/plasma+tumor,NTC,T/NK,T/NK+endothelial,T/NK+epithelial,T/NK+fibroblast,T/NK+tumor,drop,endothelial+epithelial,endothelial+fibroblast,endothelial+tumor,epithelial,epithelial+fibroblast,epithelial+tumor,fibroblast,fibroblast+tumor,tumor,focal_cells_with_labelled_neighbor,scored_unit
+Lung12,480,1265,496,270,1067,782,2659,256,676,206,2095,908,101,123,1070,556,64,383,424,2080,2635,1793,20389,True
+Lung13,117,1261,69,8,457,150,2658,2622,537,59,5156,2494,55,7,236,74,32,11,56,3046,1606,2309,23020,True
+Lung5,3255,10757,3482,1480,6512,894,18995,5699,4110,2045,6021,1396,2186,2272,2944,960,2852,1253,1126,3043,1375,5873,88530,True
+Lung6,60,247,93,143,41,126,2053,569,462,674,208,465,171,471,101,260,603,181,479,92,350,1436,9285,True
+Lung9,466,2004,542,420,1006,892,3317,1636,1690,1326,1952,3124,478,908,680,823,746,459,860,520,821,4639,29309,True

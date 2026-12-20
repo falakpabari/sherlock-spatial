@@ -64,3 +64,8 @@ cosmx_nsclc,Lung13,1,1638,0.28777,True,True,True
 cosmx_nsclc,Lung5,3,22798,0.37139,True,True,True
 cosmx_nsclc,Lung6,1,411,0.26390,True,False,False
 cosmx_nsclc,Lung9,2,8683,0.33384,True,True,True
+cosmx_nsclc/myeloid,Lung12,1,20397,0.44572,True,True,True
+cosmx_nsclc/myeloid,Lung13,1,23021,0.53626,True,True,True
+cosmx_nsclc/myeloid,Lung5,3,88532,0.48200,True,True,True
+cosmx_nsclc/myeloid,Lung6,1,9290,0.59342,True,True,True
+cosmx_nsclc/myeloid,Lung9,2,29321,0.50348,True,True,True

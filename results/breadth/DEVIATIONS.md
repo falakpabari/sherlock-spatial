@@ -40,3 +40,7 @@ N10. Code only: NSCLC sections and ring features are built once and cached, then
 
 ## Second readings (all datasets)
 Added after the cortex and melanoma results were seen: preregistration amendment, third entry (claim 1 also above 0; direction A needs 5 units with positive ceiling and 500 focal cells). Registered readings and numbers unchanged. Computed by scripts/breadth_second_readings.py (second_readings.csv, second_readings_samples.csv).
+
+## CosMx NSCLC, myeloid lineage (SECOND READING, POST HOC; preregistration amendment, fourth entry)
+P1. Declared after the registered plasmablast results were seen. Focal = macrophage, monocyte, mDC, pDC, neutrophil, mast. N1 to N10 apply unchanged (same scripts, seeds, cap, units, scoring); output cosmx_nsclc/myeloid/. In direction B the myeloid, neutrophil and mast coarse classes contain only focal cells and so have no column (N1). All genes only (no gene sets), so interaction genes are not applicable.
+P2. Code only: scripts/breadth_a.py takes the dataset name cosmx_nsclc_myeloid and scripts/breadth_b_nsclc.py the folder cosmx_nsclc/myeloid as an argument; the run used its own section cache. No definition changed.

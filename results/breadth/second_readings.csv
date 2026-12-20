@@ -3,3 +3,4 @@ seaad,27,27,sufficient,0.3009636442223598,holds,holds
 zenodo,8,8,sufficient,0.4467782759342315,holds,holds
 simvi_melanoma,25,1,insufficient,-0.336273320361076,holds,does not hold
 cosmx_nsclc,5,4,insufficient,-0.0612095236049689,holds,does not hold
+cosmx_nsclc/myeloid,5,5,sufficient,0.3736366428801097,holds,holds

@@ -1,39 +1,15 @@
-# Breadth suite: results for the datasets run so far (SEA-AD MTG, Zenodo 16703438, SIMVI melanoma, CosMx NSCLC)
+# Breadth suite: results for the datasets run so far (SEA-AD MTG, Zenodo 16703438, SIMVI melanoma, CosMx NSCLC; NSCLC myeloid second reading, post hoc)
 
-Preregistration: docs/PREREGISTRATION_BREADTH.md (commit 93b2748 when the runs started; later commits ccfe697 and 351ebab amend NSCLC, melanoma and Huntington only and change no cortex rule). Gene-set files: results/gene_sets_reference.csv (last commit 39727c0, sha256 cf7f7b24...), results/gene_sets_confirmatory_zenodo16703438.csv (last commit 16c2bc3, sha256 c64605a2...). Status: exploratory (see the preregistration). Per tissue, claims are never pooled. Melanoma was run later (gene-set commit bb6ff35, before any melanoma fit). NSCLC (He 2022) was run last, on the VM (focal type and gene sets committed before any NSCLC fit). Huntington (pending) is not run here.
+Preregistration: docs/PREREGISTRATION_BREADTH.md (commit 93b2748 when the runs started; later commits ccfe697 and 351ebab amend NSCLC, melanoma and Huntington only and change no cortex rule). Gene-set files: results/gene_sets_reference.csv (last commit 39727c0, sha256 cf7f7b24...), results/gene_sets_confirmatory_zenodo16703438.csv (last commit 16c2bc3, sha256 c64605a2...). Status: exploratory (see the preregistration). Per tissue, claims are never pooled. Melanoma was run later (gene-set commit bb6ff35, before any melanoma fit). NSCLC (He 2022) was run last, on the VM (focal type and gene sets committed before any NSCLC fit). Huntington (pending) is not run here. The NSCLC myeloid second reading was declared POST HOC, after the registered NSCLC results were seen (preregistration amendment, fourth entry, commit 7609d22; focal labels committed in c5f5ab9 before any myeloid fit).
 
-## Summary table
+## Cortex verdicts (SEA-AD MTG and Zenodo 16703438)
 
-Fractions of ceiling: direction A = R2 over the Spearman-Brown reliability (4480 pipeline, DM head); direction B = contrast r over its square root (4762 suite, ridge alpha 1.0, lowfrac), additive fraction = score(a) / score(c); w = within-sample, L = leave-one-sample-out. Unit = donor (melanoma, NSCLC: patient). LOSO scoring: SEA-AD and Zenodo are scored on the 5 held block tiles of the held-out unit; melanoma and NSCLC on all focal cells of the held-out unit (the preregistration text, primary) with the 5-tile value in brackets (DEVIATIONS.md). Melanoma direction B has no unit with a valid score (no neighbour label reaches the preregistered cell floor), so its columns are n/a; NSCLC direction B has fewer than 5 units with a score, so its direction B numbers enter no claim. The last two columns hold the second readings, added after the cortex and melanoma results were seen (preregistration amendment, third entry); INSUFFICIENT = fewer than 5 units with both a positive ceiling and at least 500 focal cells (direction A), registered numbers kept. Huntington is pending. Zenodo's confirmatory PASS (docs/PREREGISTRATION_CONFIRMATORY.md) is a record under its own rule (no permuted-expression null); the breadth rule scores both nulls.
+Registered rules; both datasets are sufficient under the second reading and claim 1 also holds under it. Details and caveats follow the table.
 
-| dataset | units | within | placebo (p) | across (LOSO) | loss (points) | context recovery | additive fraction w / L | gain after squares w / L | shuffled null w / L | permuted null w / L | units with ceiling > 0 and >= 500 focal cells (second reading) | claim 1 registered / second (within also > 0) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| SEA-AD | 27 | 0.301 | -0.040 (0.010) | 0.197 | 10.4 | 4.91 | 0.987 / 0.963 | -0.0025 / +0.0141 | -0.0002 / +0.0041 | -0.0032 / -0.0002 | 27 of 27 | holds / holds |
-| Zenodo | 8 | 0.447 | -0.039 (0.010) | 0.318 | 12.9 | 2.97 | 0.977 / 0.966 | -0.0045 / +0.0036 | -0.0001 / +0.0001 | -0.0031 / +0.0038 | 8 of 8 | holds / holds |
-| Melanoma | 11 (within 8, B 0) | -0.336 | -0.614 (0.010) | -0.692 [tiles -0.913]; paired -0.129 | -20.7 [tiles 4.1] | n/a [tiles 7.94] | n/a / n/a | n/a / n/a | n/a / n/a | n/a / n/a | 1 of 25: INSUFFICIENT | holds / does not hold |
-| NSCLC | 5 (within 5, B 2) | -0.061 | -0.141 (0.010) | -0.453 [tiles -0.566]; paired -0.453 | 39.2 [tiles 50.4] | 1.31 [tiles 1.14] | 1.008 / 0.943 | -0.0067 / +0.0045 | +0.0010 / +0.0142 | +0.0017 / +0.0075 | 4 of 5: INSUFFICIENT | holds / does not hold |
-| Huntington (pending) | | | | | | | | | | | | |
-
-Sparse survey (direction A, fraction of ceiling, LOSO + rings from labelled cells only): SEA-AD 10% 0.409, 3% 0.289, 1% 0.238; Zenodo 10% 0.494, 3% 0.392, 1% 0.351; Melanoma 10% -0.172, 3% -0.289, 1% -0.507; NSCLC 10% -0.062, 3% -0.206, 1% -0.339
-
-![summary](summary_figure.png)
-
-## Claim verdicts
-
-Claims 1 to 4 are the registered readings. 'Claim 1, second' and the sample count are SECOND READINGS added after the cortex and melanoma results were seen (preregistration amendment, third entry; no NSCLC score had been read). A dataset that is insufficient under the second reading has its registered verdicts in the appendix.
-
-| dataset (units) | units with ceiling > 0 and >= 500 focal cells | 1 contact-scale signal | claim 1, second (within also > 0) | 2 district-scale loss | 3 additive | 4 no transferable interaction |
-|---|---|---|---|---|---|---|
-| SEA-AD (27 donors) | 27 of 27 | holds | holds | holds | holds | holds |
-| Zenodo (8 donors) | 8 of 8 | holds | holds | holds | holds | holds |
-| Melanoma (11 patients) | 1 of 25 | insufficient (direction A; appendix) | insufficient | insufficient (appendix) | cannot be decided (fewer than 5 units) | cannot be decided (fewer than 5 units) |
-| NSCLC (5 patients) | 4 of 5 | insufficient (direction A; appendix) | insufficient | insufficient (appendix) | cannot be decided (fewer than 5 units) | cannot be decided (fewer than 5 units) |
-| Huntington | pending | pending | pending | pending | pending | pending |
-
-Per-unit focal cells (and ceiling) behind the count, for the insufficient datasets and NSCLC (all units of every dataset: second_readings_samples.csv):
-
-- Melanoma: 31767 579 (ceiling 0.32), 31793 310 (ceiling 0.34), 31816 308 (ceiling 0.36), 31797 267 (ceiling 0.38), 31788 227 (ceiling 0.31), 31815 210 (ceiling 0.43), 31770 199 (ceiling 0.46), 31796 131 (ceiling 0.46), 31790 122 (ceiling -0.04), 31786 102 (ceiling 0.15), 31787 100 (ceiling 0.39), 31792 90, 31795 86, 31791 67, 31810 51, 31769 50, 29873 47, 31817 38, 31812 25, 20477 21, 31808 20, 31794 20, 31811 17, 31814 10, 28824 4
-- NSCLC: Lung5 22,798 (ceiling 0.37), Lung9 8,683 (ceiling 0.33), Lung12 5,045 (ceiling 0.40), Lung13 1,638 (ceiling 0.29), Lung6 411 (ceiling 0.26)
+| dataset (units) | 1 contact-scale signal (within vs placebo, p) | 2 district-scale loss (LOSO, loss) | 3 additive (within gain after squares; shuffled / permuted null) | 4 no transferable interaction (LOSO gain; shuffled / permuted null; net) |
+|---|---|---|---|---|
+| SEA-AD (27 donors) | **holds**: 0.301 vs -0.040, p 0.0099 | **holds**: LOSO 0.197, loss 10.4 points | **holds**: -0.0025; -0.0002 / -0.0032 | **holds**: +0.0141; +0.0041 / -0.0002; net +0.0100 |
+| Zenodo (8 donors) | **holds**: 0.447 vs -0.039, p 0.0099 | **holds**: LOSO 0.318, loss 12.9 points | **holds**: -0.0045; -0.0001 / -0.0031 | **holds**: +0.0036; +0.0001 / +0.0038; net +0.0034 |
 
 ## SEA-AD MTG (MERFISH, 140 genes)
 
@@ -63,6 +39,72 @@ Interaction genes (top 15 by held-out per-gene R2 gain of c over b; one-sided hy
 
 The confirmatory rule asked only that the LOSO gain after squares be positive in >= 6 of 8 donors with a positive net over the shuffled-columns null (7 of 8, net +0.0034: PASS); the breadth rule also requires the gain to exceed the permuted-expression null (+0.0038 against the real +0.0036) and the shuffled-columns null by more than +0.005, so the same numbers fail both nulls and claim 4 reads as holding (and the gain is below 0.03 in any case).
 
+## Caveats on the cortex verdicts (verdicts unchanged)
+- SEA-AD claim 2: the mean loss of 10.4 points passes the 10-point rule, but the median per-donor loss is 0.1 points, and without donor H21.33.028 the mean loss is 3.6 points (post hoc).
+- Zenodo claim 3: depends on how the null r criterion is read; |mean r| over donors = 0.014 (adopted reading) passes < 0.02, mean |r| = 0.0205 does not (claim 3 would then be "cannot be decided").
+- Context recovery above 1 (SEA-AD 4.91, Zenodo 2.97) means LOSO with oracle context scores above the within-sample expression-only model.
+
+## Summary table (registered readings and second readings)
+
+Fractions of ceiling: direction A = R2 over the Spearman-Brown reliability (4480 pipeline, DM head); direction B = contrast r over its square root (4762 suite, ridge alpha 1.0, lowfrac), additive fraction = score(a) / score(c); w = within-sample, L = leave-one-sample-out. Unit = donor (melanoma, NSCLC: patient). LOSO scoring: SEA-AD and Zenodo are scored on the 5 held block tiles of the held-out unit; melanoma and NSCLC on all focal cells of the held-out unit (the preregistration text, primary) with the 5-tile value in brackets (DEVIATIONS.md). Melanoma direction B has no unit with a valid score (no neighbour label reaches the preregistered cell floor), so its columns are n/a; NSCLC direction B has fewer than 5 units with a score, so its direction B numbers enter no claim. The row NSCLC myeloid (post hoc) is a SECOND READING declared after the registered NSCLC (plasmablast) results were seen (preregistration amendment, fourth entry): focal = the six myeloid labels, same scripts and rules; it never replaces the registered NSCLC row. The last two columns hold the second readings, added after the cortex and melanoma results were seen (preregistration amendment, third entry); INSUFFICIENT = fewer than 5 units with both a positive ceiling and at least 500 focal cells (direction A), registered numbers kept. Huntington is pending. Zenodo's confirmatory PASS (docs/PREREGISTRATION_CONFIRMATORY.md) is a record under its own rule (no permuted-expression null); the breadth rule scores both nulls.
+
+| dataset | units | within | placebo (p) | across (LOSO) | loss (points) | context recovery | additive fraction w / L | gain after squares w / L | shuffled null w / L | permuted null w / L | units with ceiling > 0 and >= 500 focal cells (second reading) | claim 1 registered / second (within also > 0) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SEA-AD | 27 | 0.301 | -0.040 (0.010) | 0.197 | 10.4 | 4.91 | 0.987 / 0.963 | -0.0025 / +0.0141 | -0.0002 / +0.0041 | -0.0032 / -0.0002 | 27 of 27 | holds / holds |
+| Zenodo | 8 | 0.447 | -0.039 (0.010) | 0.318 | 12.9 | 2.97 | 0.977 / 0.966 | -0.0045 / +0.0036 | -0.0001 / +0.0001 | -0.0031 / +0.0038 | 8 of 8 | holds / holds |
+| Melanoma | 11 (within 8, B 0) | -0.336 | -0.614 (0.010) | -0.692 [tiles -0.913]; paired -0.129 | -20.7 [tiles 4.1] | n/a [tiles 7.94] | n/a / n/a | n/a / n/a | n/a / n/a | n/a / n/a | 1 of 25: INSUFFICIENT | holds / does not hold |
+| NSCLC | 5 (within 5, B 2) | -0.061 | -0.141 (0.010) | -0.453 [tiles -0.566]; paired -0.453 | 39.2 [tiles 50.4] | 1.31 [tiles 1.14] | 1.008 / 0.943 | -0.0067 / +0.0045 | +0.0010 / +0.0142 | +0.0017 / +0.0075 | 4 of 5: INSUFFICIENT | holds / does not hold |
+| NSCLC myeloid (post hoc) | 5 (within 5, B 5) | 0.374 | -0.026 (0.010) | 0.017 [tiles -0.067]; paired 0.017 | 35.7 [tiles 44.1] | 1.38 [tiles 1.21] | 0.989 / 0.981 | +0.0029 / -0.0086 | -0.0000 / +0.0077 | +0.0049 / -0.0046 | 5 of 5 | holds / holds |
+| Huntington (pending) | | | | | | | | | | | | |
+
+Sparse survey (direction A, fraction of ceiling, LOSO + rings from labelled cells only): SEA-AD 10% 0.409, 3% 0.289, 1% 0.238; Zenodo 10% 0.494, 3% 0.392, 1% 0.351; Melanoma 10% -0.172, 3% -0.289, 1% -0.507; NSCLC 10% -0.062, 3% -0.206, 1% -0.339; NSCLC myeloid (post hoc) 10% 0.419, 3% 0.315, 1% 0.191
+
+![summary](summary_figure.png)
+
+## Claim verdicts
+
+Claims 1 to 4 are the registered readings. 'Claim 1, second' and the sample count are SECOND READINGS added after the cortex and melanoma results were seen (preregistration amendment, third entry; no NSCLC score had been read). A dataset that is insufficient under the second reading has its registered verdicts in the appendix. The NSCLC myeloid row is itself a post hoc second reading (fourth entry); its claim rules are the registered ones.
+
+| dataset (units) | units with ceiling > 0 and >= 500 focal cells | 1 contact-scale signal | claim 1, second (within also > 0) | 2 district-scale loss | 3 additive | 4 no transferable interaction |
+|---|---|---|---|---|---|---|
+| SEA-AD (27 donors) | 27 of 27 | holds | holds | holds | holds | holds |
+| Zenodo (8 donors) | 8 of 8 | holds | holds | holds | holds | holds |
+| Melanoma (11 patients) | 1 of 25 | insufficient (direction A; appendix) | insufficient | insufficient (appendix) | cannot be decided (fewer than 5 units) | cannot be decided (fewer than 5 units) |
+| NSCLC (5 patients) | 4 of 5 | insufficient (direction A; appendix) | insufficient | insufficient (appendix) | cannot be decided (fewer than 5 units) | cannot be decided (fewer than 5 units) |
+| NSCLC myeloid (post hoc) (5 patients) | 5 of 5 | holds | holds | holds | holds | holds |
+| Huntington | pending | pending | pending | pending | pending | pending |
+
+Per-unit focal cells (and ceiling) behind the count, for the insufficient datasets and NSCLC (all units of every dataset: second_readings_samples.csv):
+
+- Melanoma: 31767 579 (ceiling 0.32), 31793 310 (ceiling 0.34), 31816 308 (ceiling 0.36), 31797 267 (ceiling 0.38), 31788 227 (ceiling 0.31), 31815 210 (ceiling 0.43), 31770 199 (ceiling 0.46), 31796 131 (ceiling 0.46), 31790 122 (ceiling -0.04), 31786 102 (ceiling 0.15), 31787 100 (ceiling 0.39), 31792 90, 31795 86, 31791 67, 31810 51, 31769 50, 29873 47, 31817 38, 31812 25, 20477 21, 31808 20, 31794 20, 31811 17, 31814 10, 28824 4
+- NSCLC: Lung5 22,798 (ceiling 0.37), Lung9 8,683 (ceiling 0.33), Lung12 5,045 (ceiling 0.40), Lung13 1,638 (ceiling 0.29), Lung6 411 (ceiling 0.26)
+
+## CosMx NSCLC (He 2022), focal = myeloid lineage: SECOND READING, POST HOC
+
+Declared after the registered NSCLC (plasmablast) results were seen (preregistration amendment, fourth entry, commit 7609d22). It does not replace the registered NSCLC verdicts (appendix). Prior reason: the 4480 external NSCLC result with a myeloid focal type, niche-project results/ring_js_dataset_summary.csv (row nsclc): within-slide DM 0.333 of ceiling, LOPO DM -0.188, loss 52.1 points (focal there: macrophage, monocyte, mDC, pDC).
+
+Focal labels (Giotto `cell_type`, as the registered run): macrophage, monocyte, mDC, pDC, neutrophil, mast; 170,561 focal cells: Lung12 20,397, Lung13 23,021, Lung5 88,532, Lung6 9,290, Lung9 29,321. Units: 5 patients (8 slides; all slides of a patient held out together). Neighbour types: the 9 coarse types (direction A); direction B drops the myeloid, neutrophil and mast columns (all of their cells are focal). Same scripts, rules and seeds as the registered run. Direction B: all genes only; interaction genes not applicable (no gene sets).
+
+Second readings: 5 of 5 units have a positive ceiling and >= 500 focal cells (sufficient); ceilings Lung12 0.45, Lung13 0.54, Lung5 0.48, Lung6 0.59, Lung9 0.50. Claim 1, second reading (within also > 0): **holds**.
+
+1. Contact-scale signal within a sample (A): **holds**. Within fraction 0.374 (5 units; per patient Lung12 +0.210, Lung13 +0.484, Lung5 +0.441, Lung6 +0.461, Lung9 +0.273); placebo (100 shuffles) mean -0.026, sd 0.002, max -0.022; 0 of 100 >= real; p = 0.0099.
+2. District-scale loss across samples (A): **holds**. LOSO 0.017 on all focal cells of the held patient (per patient Lung12 -0.143, Lung13 -0.191, Lung5 +0.133, Lung6 +0.110, Lung9 +0.175); loss 35.7 points (rule: >= 10); >= 10 points in 4 of 5; per-patient median 35.1 points. 5-tile scoring: LOSO -0.067, loss 44.1 points.
+3. Additive to within a few percent (B, within-sample): **holds**. 5 units. Fractions a / b / c = 0.735 / 0.740 / 0.743 (additive fraction 0.989); gain after squares +0.0029 (positive in 4 of 5); shuffled-columns null -0.0000 (passes: False); permuted-expression null +0.0049 (gain minus null -0.0020; passes: False); net +0.0029. Null adoption: True (max |mean null r| 0.0055; mean of |r| reading 0.0123, adopted True).
+4. No transferable interaction (B, LOSO): **holds**. 5 units. Fractions a / b / c = 0.394 / 0.410 / 0.401 (additive fraction 0.981); gain after squares -0.0086 (positive in 1 of 5); shuffled-columns null +0.0077 (passes: False); permuted-expression null -0.0046 (gain minus null -0.0040; passes: False); net -0.0163.
+
+Direction B labels: 20 supported neighbour labels; focal cells with a labelled neighbour Lung12 20,389, Lung13 23,020, Lung5 88,530, Lung6 9,285, Lung9 29,309 (cosmx_nsclc/myeloid/raw/B_labels.csv).
+
+Reported, not entering any claim: context recovery 1.38 (oracle rings 0.509; per-patient 0.77 to 4.87 over 5 patients with loss >= 3 points); tiles 1.21; sparse survey LOSO fraction, all cells: 10% 0.419, 3% 0.315, 1% 0.191 (tiles: 0.363, 0.250, 0.123); labelled cells per 100 um disc (median of section medians) 10% 15.5, 3% 5, 1% 1.
+
+## Appendix: registered verdicts of melanoma and NSCLC (plasmablast)
+
+These are the preregistered readings, unchanged. Both datasets are insufficient for direction A under the second reading (summary table).
+
+| dataset (units) | units with ceiling > 0 and >= 500 focal cells | 1 contact-scale signal | claim 1, second (within also > 0) | 2 district-scale loss | 3 additive | 4 no transferable interaction |
+|---|---|---|---|---|---|---|
+| Melanoma (11 patients) | 1 of 25 | holds | does not hold | does not hold | cannot be decided (fewer than 5 units) | cannot be decided (fewer than 5 units) |
+| NSCLC (5 patients) | 4 of 5 | holds | does not hold | holds | cannot be decided (fewer than 5 units) | cannot be decided (fewer than 5 units) |
+
 ## CosMx NSCLC (He 2022; 8 slides, 5 patients, 960 genes), focal = plasmablast
 
 Units: 5 patients (all slides of a patient held out together; section = slide), 38,575 focal plasmablasts. Neighbour types: the 9 coarse types of the niche-project NSCLC loader. Coordinates: pixels x 0.18 um (He et al. methods, 180 nm/pixel). Status: exploratory.
@@ -78,20 +120,6 @@ Plainly: the within-sample fraction is **negative**, so claim 1 "holds" only bec
 Why B has 2 units: three neighbour labels are supported (T/NK+fibroblast, T/NK+myeloid, fibroblast+myeloid); a patient needs all three with >= 200 focal cells, which only Lung5 and Lung9 have (cosmx_nsclc/raw/B_labels.csv).
 
 Reported, not entering any claim: context recovery 1.31 (oracle rings 0.061; per-patient 0.90 to 2.79); sparse survey LOSO fraction, all cells: 10% -0.062, 3% -0.206, 1% -0.339 (tiles: -0.136, -0.286, -0.415); labelled cells per 100 um disc (median of section medians) 10% 18, 3% 5.5, 1% 2.
-
-## Caveats on the cortex verdicts (verdicts unchanged)
-- SEA-AD claim 2: the mean loss of 10.4 points passes the 10-point rule, but the median per-donor loss is 0.1 points, and without donor H21.33.028 the mean loss is 3.6 points (post hoc).
-- Zenodo claim 3: depends on how the null r criterion is read; |mean r| over donors = 0.014 (adopted reading) passes < 0.02, mean |r| = 0.0205 does not (claim 3 would then be "cannot be decided").
-- Context recovery above 1 (SEA-AD 4.91, Zenodo 2.97) means LOSO with oracle context scores above the within-sample expression-only model.
-
-## Appendix: registered verdicts of the datasets that are insufficient under the second reading
-
-These are the preregistered readings, unchanged.
-
-| dataset (units) | units with ceiling > 0 and >= 500 focal cells | 1 contact-scale signal | claim 1, second (within also > 0) | 2 district-scale loss | 3 additive | 4 no transferable interaction |
-|---|---|---|---|---|---|---|
-| Melanoma (11 patients) | 1 of 25 | holds | does not hold | does not hold | cannot be decided (fewer than 5 units) | cannot be decided (fewer than 5 units) |
-| NSCLC (5 patients) | 4 of 5 | holds | does not hold | holds | cannot be decided (fewer than 5 units) | cannot be decided (fewer than 5 units) |
 
 ## SIMVI melanoma TMA (CosMx, 960 genes, Zenodo 14708000), focal = macrophage
 
