@@ -1,0 +1,184 @@
+2026-12-20 16:31:23 [0.3min] choose_cap on first section: 100 um; recovered logs 234737
+2026-12-20 16:32:48 [1.7min] seaad: 69 sections, 27 donors, focal cells 684807, K=8 ['OPC', 'VLMC', 'astrocyte', 'endothelial', 'excitatory neuron', 'inhibitory neuron', 'microglia', 'oligodendrocyte'], load 1.7min
+2026-12-20 16:33:29 [2.4min] within done in 0.7min; peak RSS self 2.74 GiB, children 0.46 GiB
+2026-12-20 16:33:53 [2.8min] loso: 1/27 donors
+2026-12-20 16:33:55 [2.8min] loso: 2/27 donors
+2026-12-20 16:33:56 [2.8min] loso: 3/27 donors
+2026-12-20 16:33:58 [2.9min] loso: 4/27 donors
+2026-12-20 16:33:59 [2.9min] loso: 5/27 donors
+2026-12-20 16:34:14 [3.1min] loso: 6/27 donors
+2026-12-20 16:34:17 [3.2min] loso: 7/27 donors
+2026-12-20 16:34:19 [3.2min] loso: 8/27 donors
+2026-12-20 16:34:21 [3.2min] loso: 9/27 donors
+2026-12-20 16:34:21 [3.3min] loso: 10/27 donors
+2026-12-20 16:34:54 [0.3min] choose_cap on first section: 100 um; recovered logs 234737
+2026-12-20 16:36:19 [1.7min] seaad: 69 sections, 27 donors, focal cells 684807, K=8 ['OPC', 'VLMC', 'astrocyte', 'endothelial', 'excitatory neuron', 'inhibitory neuron', 'microglia', 'oligodendrocyte'], load 1.7min
+2026-12-20 16:36:19 [1.7min] within: exists, skipped
+2026-12-20 16:36:33 [1.9min] loso: 1/27 donors
+2026-12-20 16:36:34 [2.0min] loso: 2/27 donors
+2026-12-20 16:36:37 [2.0min] loso: 3/27 donors
+2026-12-20 16:36:49 [2.2min] loso: 4/27 donors
+2026-12-20 16:36:50 [2.2min] loso: 5/27 donors
+2026-12-20 16:36:51 [2.2min] loso: 6/27 donors
+2026-12-20 16:37:05 [2.5min] loso: 7/27 donors
+2026-12-20 16:37:06 [2.5min] loso: 8/27 donors
+2026-12-20 16:37:08 [2.5min] loso: 9/27 donors
+2026-12-20 16:37:20 [2.7min] loso: 10/27 donors
+2026-12-20 16:37:21 [2.7min] loso: 11/27 donors
+2026-12-20 16:37:22 [2.8min] loso: 12/27 donors
+2026-12-20 16:37:35 [3.0min] loso: 13/27 donors
+2026-12-20 16:37:37 [3.0min] loso: 14/27 donors
+2026-12-20 16:37:38 [3.0min] loso: 15/27 donors
+2026-12-20 16:37:50 [3.2min] loso: 16/27 donors
+2026-12-20 16:37:50 [3.2min] loso: 17/27 donors
+2026-12-20 16:37:52 [3.3min] loso: 18/27 donors
+2026-12-20 16:38:05 [3.5min] loso: 19/27 donors
+2026-12-20 16:38:06 [3.5min] loso: 20/27 donors
+2026-12-20 16:38:12 [3.6min] loso: 21/27 donors
+2026-12-20 16:38:22 [3.8min] loso: 22/27 donors
+2026-12-20 16:38:24 [3.8min] loso: 23/27 donors
+2026-12-20 16:38:38 [4.0min] loso: 24/27 donors
+2026-12-20 16:38:41 [4.1min] loso: 25/27 donors
+2026-12-20 16:38:42 [4.1min] loso: 26/27 donors
+2026-12-20 16:38:54 [4.3min] loso: 27/27 donors
+2026-12-20 16:38:54 [4.3min] loso done in 2.6min; peak RSS self 2.77 GiB, children 2.39 GiB
+2026-12-20 16:39:29 [4.9min] context features built for 69 sections, 16 draws (0.6min)
+2026-12-20 16:39:30 [4.9min] check: spatialkit rate-1.0 rings vs niche.context.rings on H21.33.028.Cx28.MTG.02.007.1.02.04: max abs diff 0.00e+00
+2026-12-20 16:39:46 [5.2min] oracle: 1/27 donors
+2026-12-20 16:39:46 [5.2min] oracle: 2/27 donors
+2026-12-20 16:39:48 [5.2min] oracle: 3/27 donors
+2026-12-20 16:40:01 [5.4min] oracle: 4/27 donors
+2026-12-20 16:40:01 [5.4min] oracle: 5/27 donors
+2026-12-20 16:40:01 [5.4min] oracle: 6/27 donors
+2026-12-20 16:40:15 [5.6min] oracle: 7/27 donors
+2026-12-20 16:40:15 [5.6min] oracle: 8/27 donors
+2026-12-20 16:40:15 [5.6min] oracle: 9/27 donors
+2026-12-20 16:40:27 [5.8min] oracle: 10/27 donors
+2026-12-20 16:40:30 [5.9min] oracle: 11/27 donors
+2026-12-20 16:40:30 [5.9min] oracle: 12/27 donors
+2026-12-20 16:40:42 [6.1min] oracle: 13/27 donors
+2026-12-20 16:40:45 [6.1min] oracle: 14/27 donors
+2026-12-20 16:40:46 [6.1min] oracle: 15/27 donors
+2026-12-20 16:40:56 [6.3min] oracle: 16/27 donors
+2026-12-20 16:40:57 [6.3min] oracle: 17/27 donors
+2026-12-20 16:40:59 [6.4min] oracle: 18/27 donors
+2026-12-20 16:41:11 [6.6min] oracle: 19/27 donors
+2026-12-20 16:41:12 [6.6min] oracle: 20/27 donors
+2026-12-20 16:41:12 [6.6min] oracle: 21/27 donors
+2026-12-20 16:41:24 [6.8min] oracle: 22/27 donors
+2026-12-20 16:41:25 [6.8min] oracle: 23/27 donors
+2026-12-20 16:41:27 [6.8min] oracle: 24/27 donors
+2026-12-20 16:41:38 [7.0min] oracle: 25/27 donors
+2026-12-20 16:41:39 [7.0min] oracle: 26/27 donors
+2026-12-20 16:41:40 [7.1min] oracle: 27/27 donors
+2026-12-20 16:41:40 [7.1min] oracle done in 2.8min; peak RSS self 2.77 GiB, children 2.68 GiB
+2026-12-20 16:41:55 [7.3min] survey10: 1/27 donors
+2026-12-20 16:41:56 [7.3min] survey10: 2/27 donors
+2026-12-20 16:41:56 [7.3min] survey10: 3/27 donors
+2026-12-20 16:42:09 [7.5min] survey10: 4/27 donors
+2026-12-20 16:42:09 [7.5min] survey10: 5/27 donors
+2026-12-20 16:42:10 [7.6min] survey10: 6/27 donors
+2026-12-20 16:42:23 [7.8min] survey10: 7/27 donors
+2026-12-20 16:42:23 [7.8min] survey10: 8/27 donors
+2026-12-20 16:42:23 [7.8min] survey10: 9/27 donors
+2026-12-20 16:42:37 [8.0min] survey10: 10/27 donors
+2026-12-20 16:42:38 [8.0min] survey10: 11/27 donors
+2026-12-20 16:42:40 [8.1min] survey10: 12/27 donors
+2026-12-20 16:42:53 [8.3min] survey10: 13/27 donors
+2026-12-20 16:42:53 [8.3min] survey10: 14/27 donors
+2026-12-20 16:42:56 [8.3min] survey10: 15/27 donors
+2026-12-20 16:43:07 [8.5min] survey10: 16/27 donors
+2026-12-20 16:43:07 [8.5min] survey10: 17/27 donors
+2026-12-20 16:43:11 [8.6min] survey10: 18/27 donors
+2026-12-20 16:43:21 [8.7min] survey10: 19/27 donors
+2026-12-20 16:43:22 [8.8min] survey10: 20/27 donors
+2026-12-20 16:43:24 [8.8min] survey10: 21/27 donors
+2026-12-20 16:43:35 [9.0min] survey10: 22/27 donors
+2026-12-20 16:43:35 [9.0min] survey10: 23/27 donors
+2026-12-20 16:43:38 [9.0min] survey10: 24/27 donors
+2026-12-20 16:43:49 [9.2min] survey10: 25/27 donors
+2026-12-20 16:43:52 [9.2min] survey10: 26/27 donors
+2026-12-20 16:43:52 [9.3min] survey10: 27/27 donors
+2026-12-20 16:43:52 [9.3min] survey10 done in 2.2min; peak RSS self 2.77 GiB, children 2.84 GiB
+2026-12-20 16:44:08 [9.5min] survey3: 1/27 donors
+2026-12-20 16:44:10 [9.6min] survey3: 2/27 donors
+2026-12-20 16:44:10 [9.6min] survey3: 3/27 donors
+2026-12-20 16:44:23 [9.8min] survey3: 4/27 donors
+2026-12-20 16:44:27 [9.8min] survey3: 5/27 donors
+2026-12-20 16:44:28 [9.9min] survey3: 6/27 donors
+2026-12-20 16:44:39 [10.0min] survey3: 7/27 donors
+2026-12-20 16:44:41 [10.1min] survey3: 8/27 donors
+2026-12-20 16:44:44 [10.1min] survey3: 9/27 donors
+2026-12-20 16:44:53 [10.3min] survey3: 10/27 donors
+2026-12-20 16:44:59 [10.4min] survey3: 11/27 donors
+2026-12-20 16:45:00 [10.4min] survey3: 12/27 donors
+2026-12-20 16:45:10 [10.6min] survey3: 13/27 donors
+2026-12-20 16:45:16 [10.7min] survey3: 14/27 donors
+2026-12-20 16:45:17 [10.7min] survey3: 15/27 donors
+2026-12-20 16:45:27 [10.8min] survey3: 16/27 donors
+2026-12-20 16:45:32 [10.9min] survey3: 17/27 donors
+2026-12-20 16:45:32 [10.9min] survey3: 18/27 donors
+2026-12-20 16:45:43 [11.1min] survey3: 19/27 donors
+2026-12-20 16:45:46 [11.2min] survey3: 20/27 donors
+2026-12-20 16:45:47 [11.2min] survey3: 21/27 donors
+2026-12-20 16:46:00 [11.4min] survey3: 22/27 donors
+2026-12-20 16:46:00 [11.4min] survey3: 23/27 donors
+2026-12-20 16:46:02 [11.4min] survey3: 24/27 donors
+2026-12-20 16:46:15 [11.6min] survey3: 25/27 donors
+2026-12-20 16:46:15 [11.6min] survey3: 26/27 donors
+2026-12-20 16:46:16 [11.7min] survey3: 27/27 donors
+2026-12-20 16:46:16 [11.7min] survey3 done in 2.4min; peak RSS self 2.77 GiB, children 2.84 GiB
+2026-12-20 16:46:34 [12.0min] survey1: 1/27 donors
+2026-12-20 16:46:34 [12.0min] survey1: 2/27 donors
+2026-12-20 16:46:35 [12.0min] survey1: 3/27 donors
+2026-12-20 16:46:52 [12.3min] survey1: 4/27 donors
+2026-12-20 16:46:52 [12.3min] survey1: 5/27 donors
+2026-12-20 16:46:54 [12.3min] survey1: 6/27 donors
+2026-12-20 16:47:08 [12.5min] survey1: 7/27 donors
+2026-12-20 16:47:09 [12.5min] survey1: 8/27 donors
+2026-12-20 16:47:15 [12.6min] survey1: 9/27 donors
+2026-12-20 16:47:26 [12.8min] survey1: 10/27 donors
+2026-12-20 16:47:26 [12.8min] survey1: 11/27 donors
+2026-12-20 16:47:31 [12.9min] survey1: 12/27 donors
+2026-12-20 16:47:41 [13.1min] survey1: 13/27 donors
+2026-12-20 16:47:45 [13.1min] survey1: 14/27 donors
+2026-12-20 16:47:49 [13.2min] survey1: 15/27 donors
+2026-12-20 16:47:57 [13.3min] survey1: 16/27 donors
+2026-12-20 16:47:59 [13.4min] survey1: 17/27 donors
+2026-12-20 16:48:03 [13.4min] survey1: 18/27 donors
+2026-12-20 16:48:13 [13.6min] survey1: 19/27 donors
+2026-12-20 16:48:17 [13.7min] survey1: 20/27 donors
+2026-12-20 16:48:22 [13.8min] survey1: 21/27 donors
+2026-12-20 16:48:32 [13.9min] survey1: 22/27 donors
+2026-12-20 16:48:33 [13.9min] survey1: 23/27 donors
+2026-12-20 16:48:39 [14.0min] survey1: 24/27 donors
+2026-12-20 16:48:49 [14.2min] survey1: 25/27 donors
+2026-12-20 16:48:50 [14.2min] survey1: 26/27 donors
+2026-12-20 16:48:56 [14.3min] survey1: 27/27 donors
+2026-12-20 16:48:56 [14.3min] survey1 done in 2.7min; peak RSS self 2.77 GiB, children 2.84 GiB
+2026-12-20 16:48:56 [14.3min] placebo: 0 shuffles done, 100 to go
+2026-12-20 16:51:49 [17.2min] placebo: shuffles [0, 1, 2, 3, 4] done
+2026-12-20 16:54:38 [20.0min] placebo: shuffles [5, 6, 7, 8, 9] done
+2026-12-20 16:57:29 [22.9min] placebo: shuffles [10, 11, 12, 13, 14] done
+2026-12-20 17:00:20 [25.7min] placebo: shuffles [15, 16, 17, 18, 19] done
+2026-12-20 17:03:05 [28.5min] placebo: shuffles [20, 21, 22, 23, 24] done
+2026-12-20 17:05:37 [31.0min] placebo: shuffles [25, 26, 27, 28, 29] done
+2026-12-20 17:08:06 [33.5min] placebo: shuffles [30, 31, 32, 33, 34] done
+2026-12-20 17:10:35 [36.0min] placebo: shuffles [35, 36, 37, 38, 39] done
+2026-12-20 17:13:06 [38.5min] placebo: shuffles [40, 41, 42, 43, 44] done
+2026-12-20 17:15:35 [41.0min] placebo: shuffles [45, 46, 47, 48, 49] done
+2026-12-20 17:18:48 [44.2min] placebo: shuffles [50, 51, 52, 53, 54] done
+2026-12-20 17:23:38 [49.0min] placebo: shuffles [55, 56, 57, 58, 59] done
+2026-12-20 17:40:42 [0.4min] choose_cap on first section: 100 um; recovered logs 234737
+2026-12-20 17:42:13 [1.9min] seaad: 69 sections, 27 donors, focal cells 684807, K=8 ['OPC', 'VLMC', 'astrocyte', 'endothelial', 'excitatory neuron', 'inhibitory neuron', 'microglia', 'oligodendrocyte'], load 1.8min
+2026-12-20 17:42:13 [1.9min] placebo: 60 shuffles done, 40 to go
+2026-12-20 17:45:05 [4.7min] placebo: shuffles [60, 61, 62, 63, 64] done
+2026-12-20 17:47:52 [7.5min] placebo: shuffles [65, 66, 67, 68, 69] done
+2026-12-20 17:50:35 [10.3min] placebo: shuffles [70, 71, 72, 73, 74] done
+2026-12-20 17:53:19 [13.0min] placebo: shuffles [75, 76, 77, 78, 79] done
+2026-12-20 17:56:23 [16.0min] placebo: shuffles [80, 81, 82, 83, 84] done
+2026-12-20 17:59:22 [19.0min] placebo: shuffles [85, 86, 87, 88, 89] done
+2026-12-20 18:02:15 [21.9min] placebo: shuffles [90, 91, 92, 93, 94] done
+2026-12-20 18:05:01 [24.7min] placebo: shuffles [95, 96, 97, 98, 99] done
+2026-12-20 18:05:01 [24.7min] placebo done in 22.8min, peak RSS self 2.18 GiB
+2026-12-20 18:05:01 [24.7min] DONE
