@@ -1,0 +1,9 @@
+dataset,setting,rule,set,set_size,n_genes,top_n,in_top,expected,p_enrichment,p_depletion,stop_rule_fewer_than_15,delta_source
+zenodo,within,A,focal,183,366,15,13,7.5,0.0031455137657892913,0.9996097130353345,False,computed here
+zenodo,within,A,other,83,366,15,0,3.401639344262295,1.0,0.019359448586547687,False,computed here
+zenodo,within,B,focal,68,366,15,6,2.7868852459016393,0.041024911418780875,0.9895240139411432,False,computed here
+zenodo,within,B,other,53,366,15,0,2.1721311475409837,1.0,0.09103890812388127,False,computed here
+zenodo,LOSO,A,focal,183,366,15,12,7.5,0.015783035526109476,0.9968544862342107,False,computed here
+zenodo,LOSO,A,other,83,366,15,0,3.401639344262295,1.0,0.019359448586547687,False,computed here
+zenodo,LOSO,B,focal,68,366,15,4,2.7868852459016393,0.297093674078612,0.8748928083048566,False,computed here
+zenodo,LOSO,B,other,53,366,15,0,2.1721311475409837,1.0,0.09103890812388127,False,computed here

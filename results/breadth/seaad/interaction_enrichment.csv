@@ -1,0 +1,9 @@
+dataset,setting,rule,set,set_size,n_genes,top_n,in_top,expected,p_enrichment,p_depletion,stop_rule_fewer_than_15,delta_source
+seaad,within,A,focal,91,140,15,11,9.75,0.3414893243703032,0.8418860389658452,False,stored (followup_e)
+seaad,within,A,other,24,140,15,2,2.5714285714285716,0.7719760759510088,0.5057582710813018,False,stored (followup_e)
+seaad,within,B,focal,35,140,15,3,3.75,0.7791718792850971,0.45442942977400974,False,stored (followup_e)
+seaad,within,B,other,33,140,15,3,3.5357142857142856,0.7378979987894402,0.5094327811299706,False,stored (followup_e)
+seaad,LOSO,A,focal,91,140,15,11,9.75,0.3414893243703032,0.8418860389658452,False,stored (followup_e)
+seaad,LOSO,A,other,24,140,15,1,2.5714285714285716,0.9496570557294435,0.22802392404899116,False,stored (followup_e)
+seaad,LOSO,B,focal,35,140,15,2,3.75,0.9310944089529078,0.2208281207149029,False,stored (followup_e)
+seaad,LOSO,B,other,33,140,15,4,3.5357142857142856,0.49056721887002935,0.7413053873044182,False,stored (followup_e)
