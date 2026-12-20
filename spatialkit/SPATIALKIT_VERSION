@@ -1,13 +1,14 @@
 {
- "version": "0.2.0",
+ "version": "0.3.0",
  "sha256": {
-  "__init__.py": "50d0473a2ad776ebc438b67fb808cd42bd2e5328911535c21b70eba620416b5f",
+  "__init__.py": "af943f05c730192c0109c40242452003cd37bd8811fb276ab44b0a4239ff9d54",
   "graphs.py": "d09c5c1b767cdb5d54cbdd759960c32105577f046fa7f8f20a1f5626a73dc500",
   "composition.py": "0a91e5f0eebdf351ce5df6d2d8c4e7187bbd8121d9e5d1a8c75bdb1fdce56ab9",
   "holdout.py": "72e38a90292d90bd0a68b605dcaa8c558574894f4419ea6e2b655234dcd8a0f0",
   "splithalf.py": "d9a25cda38498fe7ddccbfd766060dc9c47fd7bde2ba6c0d294d74b3954631ab",
-  "_manifest.py": "0deb3cf57826575a68cf48e3f75255267305886c89c2981aa74d46982f01c8bb",
-  "pyproject.toml": "edf3eff5e6d599ac2f2585630a197cc44c3024a8afd145d1bff7a0dd8c7ec4ce",
+  "sparse_survey.py": "ca4d993ad1e680825e78c23bd2390bcf9fcc6aab3b81bb5f801cd4106e7b6bab",
+  "_manifest.py": "7ac3354adafa7ac64c9e2958d69dc36fdbdac5613ad4074dc1222baded3c1b45",
+  "pyproject.toml": "80a58766eebefc270e9e394e3e201d5c587dd5ba1673622ebea280c786d5b4cc",
   "README.md": "87ddab1a3766ae88b643bda4a7b25e7083b5c096af7ad40894f164c8e0c259fa"
  }
 }
