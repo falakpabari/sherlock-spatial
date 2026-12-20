@@ -26,7 +26,7 @@ parts = []; nfoc = {}
 for s in sorted(set(d["section"])):
     m = np.where(d["section"] == s)[0]; c = d["code"][m]; foc = np.where(np.isin(d["celltype"][m], FL))[0]; p = d["patient"][m][0]; nfoc[p] = nfoc.get(p, 0) + len(foc)
     if len(foc) == 0: continue
-    A = adjacency(d["xy"][m]); O = sp.csr_matrix((np.ones(len(c)), (np.arange(len(c)), c)), shape=(len(m), K)); C = np.asarray((A[foc] @ O).todense()); ok = C.sum(1) >= 1
+    A = adjacency(d["xy"][m]); lb = np.where(c >= 0)[0]; O = sp.csr_matrix((np.ones(len(lb)), (lb, c[lb])), shape=(len(m), K))   # unlabelled cells are not neighbours of any type; C = np.asarray((A[foc] @ O).todense()); ok = C.sum(1) >= 1
     hold = np.stack([holdout_block(d["xy"][m][foc], r, grid=5, fraction=0.2, seed=0) for r in range(5)], 1)
     parts.append(dict(row=m[foc][ok], C=C[ok], hold=hold[ok]))
 rows_ = np.concatenate([x["row"] for x in parts]); C = np.concatenate([x["C"] for x in parts]); hold = np.concatenate([x["hold"] for x in parts]).astype(bool)
