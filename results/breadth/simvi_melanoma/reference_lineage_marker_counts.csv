@@ -1,0 +1,2 @@
+candidate,ref_types,other_lineages,n_panel_in_ref,ruleA_focal,ruleA_other,ruleB_focal,ruleB_other
+lineage myeloid,Macrophage+Neutrophil+Plasmacytoid dendritic cell+Mast cell,lymphoid+stromal+epithelial or tumour,804,1,49,10,30

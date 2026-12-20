@@ -1,0 +1,11 @@
+candidate,ref_types,n_panel_in_ref,ruleA_focal,ruleA_other,ruleB_focal,ruleB_other
+macrophage,Macrophage,804,0,69,10,99
+T CD8,T cell CD8,804,1,82,10,87
+Treg,T cell regulatory,804,0,81,10,84
+B-cell,B cell,804,0,76,10,89
+plasmablast,Plasmablast,804,0,82,10,83
+pDC,Plasmacytoid dendritic cell,804,0,93,10,66
+NK,NK cell,804,0,86,10,74
+mast,Mast cell,804,2,82,10,79
+fibroblast,Fibroblast,804,6,60,10,96
+endothelial,Endothelial,804,2,64,10,83
