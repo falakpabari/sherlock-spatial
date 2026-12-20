@@ -1,0 +1,15 @@
+candidate,ref_types,n_panel_in_ref,ruleA_focal,ruleA_other,ruleB_focal,ruleB_other
+B cell,B cell,804,0,61,10,116
+Plasmablast,Plasmablast,804,1,79,10,81
+NK cell,NK cell,804,0,64,10,99
+T cell CD4,T cell CD4,804,0,74,10,90
+T cell CD8,T cell CD8,804,0,67,10,94
+T cell regulatory,T cell regulatory,804,0,69,10,91
+Endothelial,Endothelial A+Endothelial B,804,1,55,10,88
+Epithelial,Epithelial,804,0,64,10,86
+Fibroblast,Fibroblast,804,0,57,10,87
+Conventional dendritic cell,Conventional dendritic cell,804,0,56,10,107
+Plasmacytoid dendritic cell,Plasmacytoid dendritic cell,804,0,80,10,84
+Macrophage,Macrophage,804,0,34,10,119
+Monocyte,Monocyte,804,0,77,10,89
+Neutrophil,Neutrophil,804,0,80,10,72

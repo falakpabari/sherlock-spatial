@@ -2,11 +2,12 @@
 Unit = donor; unit value = mean over its sections of the mean over the 5 repeats of R2 / ceiling (as niche-project notebooks/10_cortex_neurons.ipynb). Loss = within minus LOSO (points of fraction, x100 in the table).
 Context recovery = (oracle - LOSO) / (within - LOSO) from the unit means; undefined ('no loss to recover') when within - LOSO < 0.03; per-unit range over the units whose own loss is >= 0.03.
 Placebo p = (1 + #{placebo fractions >= real fraction}) / (1 + number of shuffles). MELANOMA (simvi_melanoma, simvi_melanoma/tcd8): LOSO-type columns use the all-cells scoring (primary; *_tiles = the 5-tile scoring), only units with >= 100 focal cells; loss and context recovery use the units with a valid within score AND LOSO score.
-Usage: python3 scripts/breadth_a_summary.py {seaad,zenodo,simvi_melanoma,simvi_melanoma/tcd8}"""
+cosmx_nsclc is summarised as melanoma.
+Usage: python3 scripts/breadth_a_summary.py {seaad,zenodo,simvi_melanoma,simvi_melanoma/tcd8,cosmx_nsclc}"""
 import sys, numpy as np, pandas as pd
 from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent; DS = sys.argv[1]; D = HERE / "results/breadth" / DS; R = D / "raw"
-MEL = DS.startswith("simvi_melanoma")
+MEL = DS.startswith(("simvi_melanoma", "cosmx_nsclc"))   # all-cells LOSO primary, tiles beside it, >= 100 focal cells per unit
 def unit(df, scoring="all"):
     if "scoring" in df: df = df[df.scoring == scoring]
     return df.groupby(["donor", "section"]).fraction.mean().groupby("donor").mean()

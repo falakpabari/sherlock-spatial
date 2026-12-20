@@ -1,0 +1,15 @@
+candidate,he_labels,focal_cells,cells_Lung12,cells_Lung13,cells_Lung5,cells_Lung6,cells_Lung9,patients_ge_200,eligible,ruleA_focal,ruleA_other,ruleB_focal,ruleB_other,n_panel_in_ref,chosen
+B cell,B-cell,27512,1356,70,23971,487,1628,4,False,0,61,10,116,804,False
+Plasmablast,plasmablast,38575,5045,1638,22798,411,8683,5,True,1,79,10,81,804,True
+NK cell,NK,7875,567,105,5091,184,1928,3,False,0,64,10,99,804,False
+T cell CD4,T CD4 naive+T CD4 memory,46177,2276,9406,26366,1118,7011,5,True,0,74,10,90,804,False
+T cell CD8,T CD8 naive+T CD8 memory,16070,1310,3251,6277,1230,4002,5,True,0,67,10,94,804,False
+T cell regulatory,Treg,6054,18,2244,488,319,2985,4,False,0,69,10,91,804,False
+Endothelial,endothelial,38326,3121,1449,23443,2583,7730,5,True,1,55,10,88,804,False
+Epithelial,epithelial,24284,2154,132,12193,4120,5685,4,False,0,64,10,86,804,False
+Fibroblast,fibroblast,93413,16548,13609,38111,3252,21893,5,True,0,57,10,87,804,False
+Conventional dendritic cell,mDC,16796,780,338,13675,904,1099,5,True,0,56,10,107,804,False
+Plasmacytoid dendritic cell,pDC,13284,408,2702,7381,470,2323,5,True,0,80,10,84,804,False
+Macrophage,macrophage,53195,1291,17989,21382,6884,5649,5,True,0,34,10,119,804,False
+Monocyte,monocyte,8296,143,93,5563,296,2201,3,False,0,77,10,89,804,False
+Neutrophil,neutrophil,67726,16699,412,32936,482,17197,5,True,0,80,10,72,804,False

@@ -1,0 +1,26 @@
+{
+ "focal": "Plasmablast",
+ "he_labels": [
+  "plasmablast"
+ ],
+ "ruleA_focal": 1,
+ "ruleA_other": 79,
+ "focal_cells": 38575,
+ "n_panel": 960,
+ "n_panel_in_ref": 804,
+ "lineage": "lymphoid",
+ "lineage_retry": true,
+ "lineage_pass": false,
+ "lineage_ruleA_focal": 2,
+ "lineage_ruleA_other": 19,
+ "B_focal_labels": [
+  "plasmablast"
+ ],
+ "B_cells": "fine type",
+ "gene_sets_file": "reference_gene_sets_Plasmablast.csv",
+ "gene_sets_pass": {
+  "rule_a_set": false,
+  "rule_b_set": false
+ },
+ "gene_sets_sha256": "570a9c894ee04ee1189e99f0a95e3a8ba4bf4f69e2e6bbfd7c6ddfe9dff7b979"
+}

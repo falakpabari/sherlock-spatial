@@ -24,3 +24,14 @@ M6. CLARIFICATION, expression: log2(1 + CP10K) over the 960 genes (X = raw integ
 M7. Lineage retry (Amendment A2) failed (1 focal marker), so direction B is the fine focal type, all genes only. The committed lineage gene-set CSV lists set membership only (no Bruker-derived values).
 M8. CLARIFICATION, direction B control strata = patient x author cell type (the analogue of donor x supertype); no unit reached a valid score, so this never affects a number.
 M9. Code only, no numeric effect: context features for melanoma are built in the parent process (a second fork pool deadlocked).
+
+## CosMx NSCLC (He 2022). N1 to N8 were written and committed with the focal type and gene sets, before any NSCLC model fit. No definition, threshold, gene set or reference was changed.
+
+N1. CLARIFICATION, neighbor types (the preregistration gives no list for NSCLC): the 9 coarse types of niche-project `niche.data.load_nsclc` (B/plasma, T/NK, endothelial, epithelial, fibroblast, mast, myeloid, neutrophil, tumor). Direction A uses all 9. Direction B takes the focal cells out of their coarse class (for plasmablast, the B/plasma column then counts B cells only); they stay in the denominator of the fractions, as the melanoma focal type does.
+N2. CLARIFICATION, expression: direction A ln(1 + CP10K) as `load_nsclc` (the model z-scores its input); direction B log2(1 + CP10K) as Zenodo and melanoma. 960 genes, negative and control probes dropped. All flat-file cells are kept in the graph; cells without a Giotto label are unlabelled.
+N3. CLARIFICATION, graph cap 100 um fixed (as Zenodo and melanoma), not the per-dataset `choose_cap` of `load_nsclc`.
+N4. CLARIFICATION, coordinates: global pixels x 0.18 um, from the He et al. methods (bioRxiv 10.1101/2021.11.03.467020, SMI instrument: "the sampling at the image plane is 180 nm/pixel"), the same factor as niche-project scripts/prepare_external.py. The downloaded archives hold no readme.
+N5. CLARIFICATION, slides and units: section = slide (own graph, block tiles and context rings); unit = patient, all of its slides held out together (Lung5 3 slides, Lung9 2). Unit value = mean over slides of the mean over repeats (A); direction B within-sample fold r = fold r of every slide of the patient, stitched. Replicate slides are not independent units. The 100-focal-cell unit floor and the melanoma treatment of invalid repeats (M4) apply.
+N6. CLARIFICATION, LOSO scored on all focal cells of the held patient (primary, preregistration text) and on the 5 held tiles, as melanoma (M1).
+N7. Tie in the focal rule: Plasmablast and Endothelial both have 1 rule A focal marker (every other candidate 0); decided by the written tie-break, more focal cells (38,575 against 38,326).
+N8. CLARIFICATION, cell type labels: `cell_type` of the Giotto object of the same release, joined on slide, fov and cell ID.

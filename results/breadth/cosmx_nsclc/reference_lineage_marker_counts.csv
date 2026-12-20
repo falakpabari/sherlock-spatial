@@ -1,0 +1,2 @@
+candidate,ref_types,other_lineages,n_panel_in_ref,ruleA_focal,ruleA_other,ruleB_focal,ruleB_other
+lineage lymphoid,B cell+Plasma+Plasmablast+NK cell+T cell CD4+T cell CD8+T cell regulatory,myeloid+stromal+epithelial or tumour,804,2,19,10,30
