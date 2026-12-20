@@ -1,0 +1,13 @@
+{
+ "median_tx_native_whole_full": 335.0,
+ "median_tx_thin_whole": 65.0,
+ "median_tx_nuclear": 65.0,
+ "median_tx_corrected_full": 382.0,
+ "median_tx_thin_corrected": 74.0,
+ "cells_native": 34321,
+ "cells_corrected": 26370,
+ "cells_with_zero_nuclear": 93,
+ "corrected_cells_capped": 17,
+ "native_capped": 0,
+ "corrected_cells_zero_target": 16
+}
