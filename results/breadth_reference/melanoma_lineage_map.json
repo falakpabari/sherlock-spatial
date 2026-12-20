@@ -1,0 +1,1 @@
+{"myeloid": ["Macrophage", "Monocyte", "Neutrophil", "Conventional dendritic cell", "Plasmacytoid dendritic cell", "Mast cell"], "lymphoid": ["B cell", "Plasma", "Plasmablast", "NK cell", "T cell CD4", "T cell CD8", "T cell regulatory"], "stromal": ["Endothelial", "Fibroblast"], "epithelial or tumour": ["Keratinocyte", "Malignancy A", "Malignancy B"]}
