@@ -1,0 +1,34 @@
+{
+ "focal": "myeloid lineage (POST HOC second reading, preregistration amendment fourth entry)",
+ "he_labels": [
+  "macrophage",
+  "monocyte",
+  "mDC",
+  "pDC",
+  "neutrophil",
+  "mast"
+ ],
+ "focal_cells": 170561,
+ "focal_cells_per_patient": {
+  "Lung12": 20397,
+  "Lung13": 23021,
+  "Lung5": 88532,
+  "Lung6": 9290,
+  "Lung9": 29321
+ },
+ "B_focal_labels": [
+  "macrophage",
+  "monocyte",
+  "mDC",
+  "pDC",
+  "neutrophil",
+  "mast"
+ ],
+ "B_cells": "lineage (all genes only)",
+ "gene_sets_file": null,
+ "gene_sets_pass": {
+  "rule_a_set": false,
+  "rule_b_set": false
+ },
+ "interaction_genes": "not applicable (no gene sets)"
+}

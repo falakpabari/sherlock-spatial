@@ -3,7 +3,8 @@
 Focal cells and gene sets from results/breadth/cosmx_nsclc/focal_choice.json (written and committed before any fit). Neighbor types = the 9 coarse types of niche.data.load_nsclc; focal cells are taken out of their coarse class
 (a class made of focal cells only has no column); they stay in the denominator of the fractions, as the melanoma focal type does. Expression log2(1 + CP10K) over the 960 genes.
 Writes results/breadth/cosmx_nsclc/raw/B_{raw,null}.csv (scored by scripts/breadth_b.py), B_labels.csv, B_pair_counts.csv.
-Usage: NSCLC_DATA=... python3 scripts/breadth_b_nsclc.py"""
+NSCLC myeloid second reading (POST HOC, amendment fourth entry): pass cosmx_nsclc/myeloid as the first argument (focal_choice.json and raw/ in that folder; all genes only).
+Usage: NSCLC_DATA=... python3 scripts/breadth_b_nsclc.py [cosmx_nsclc | cosmx_nsclc/myeloid]"""
 import sys, warnings, numpy as np, pandas as pd, scipy.sparse as sp
 from pathlib import Path
 from scipy.spatial import Delaunay
@@ -12,10 +13,10 @@ HERE = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(HERE)); sy
 from sherlock_spatial.models import design, pool_setup, pool_score, fold_score
 from spatialkit.holdout import holdout_block
 from breadth_nsclc_data import load
-DS = "cosmx_nsclc"; OUT = HERE / "results/breadth" / DS / "raw"; OUT.mkdir(parents=True, exist_ok=True)
+DS = sys.argv[1] if len(sys.argv) > 1 else "cosmx_nsclc"; OUT = HERE / "results/breadth" / DS / "raw"; OUT.mkdir(parents=True, exist_ok=True)
 THR, Q, MIN_STRATUM, MIN_CELLS, MIN_DONORS, ALPHA, CAP = 0.10, 0.10, 20, 200, 3, 1.0, 100.0
 import json
-CH = json.load(open(HERE / "results/breadth/cosmx_nsclc/focal_choice.json")); FL = CH["B_focal_labels"]
+CH = json.load(open(HERE / "results/breadth" / DS / "focal_choice.json")); FL = CH["B_focal_labels"]
 d = load(); d["X"] = (d["X"] / np.log(2)).tocsr()   # ln(1 + CP10K) -> log2
 isf = np.isin(d["celltype"], FL); TYPES = list(d["types"]) + ["focal"]; K = len(TYPES); d["code"] = np.where(isf, K - 1, d["code"])
 FOC = [K - 1] + [k for k in range(K - 1) if not (d["code"] == k).any()]
@@ -42,9 +43,9 @@ dons = sorted(set(donor)); scored = [p for p in dons if nfoc[p] >= 100]
 pd.DataFrame(cnt_).to_csv(OUT / "B_pair_counts.csv")
 L = pd.crosstab(pd.Series(donor, name="donor"), pd.Series(lab, name="label")); L["focal_cells_with_labelled_neighbor"] = pd.Series(donor).value_counts(); L["scored_unit"] = L.index.isin(scored); L.to_csv(OUT / "B_labels.csv")
 GS = {"all960": np.ones(X.shape[1], bool)}
-gsf = pd.read_csv(HERE / "results/breadth/cosmx_nsclc" / CH["gene_sets_file"]).set_index("gene")
+gsf = pd.read_csv(HERE / "results/breadth/cosmx_nsclc" / CH["gene_sets_file"]).set_index("gene") if CH.get("gene_sets_file") else None
 for col, tag in (("rule_a_set", "A"), ("rule_b_set", "B")):
-    if CH["gene_sets_pass"][col]:
+    if gsf is not None and CH["gene_sets_pass"][col]:
         for kind in ("focal", "other"): GS[f"{tag}_{kind}"] = pd.Series(d["genes"]).map(gsf[col]).eq(kind).values
 print("gene sets:", {k: int(v.sum()) for k, v in GS.items()}); DES = ["a_additive", "b_squares", "c_squares_pairs", "c_shuf"]; Ds = {dn: design(Fn, dn) for dn in DES[:3]}; NB = Ds["b_squares"].shape[1] + 1
 print(f"{DS}: {len(X)} focal cells with a labelled neighbour, {len(dons)} patients, {len(scored)} scored units, supported labels {sorted(supported)}, NTC {(lab == 'NTC').sum()}", flush=True)

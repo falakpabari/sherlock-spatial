@@ -11,7 +11,8 @@ MELANOMA (simvi_melanoma: focal macrophage; simvi_melanoma_tcd8: T CD8, secondar
 LOSO is scored twice, on all focal cells of the held unit (scoring = all, the preregistration text, PRIMARY) and on the 5 held tiles (scoring = tiles, as cortex); a repeat with an empty fit set (n_train <= n_val) or a ceiling <= 0 is NaN.
 NSCLC (cosmx_nsclc): section = slide, unit = patient, focal = the fine type of results/breadth/cosmx_nsclc/focal_choice.json; scored like melanoma (LOSO on all cells primary and on the 5 tiles). Extra steps run first and alone:
 build (sections cached in $NSCLC_CACHE/S.pkl) and ctx (ring features cached in $NSCLC_CACHE/ctx.pkl), so that each later step runs in its own process with one fork pool. NSCLC_DATA = compact per-slide folders.
-Usage: NICHE_DIR=... python3 scripts/breadth_a.py {seaad,zenodo,simvi_melanoma,simvi_melanoma_tcd8,cosmx_nsclc} STEP[,STEP...] [--workers 7] [--shuffles 100]"""
+NSCLC myeloid second reading (POST HOC, preregistration amendment, fourth entry): cosmx_nsclc_myeloid, focal = the six myeloid labels of results/breadth/cosmx_nsclc/myeloid/focal_choice.json, written to cosmx_nsclc/myeloid; use its own NSCLC_CACHE.
+Usage: NICHE_DIR=... python3 scripts/breadth_a.py {seaad,zenodo,simvi_melanoma,simvi_melanoma_tcd8,cosmx_nsclc,cosmx_nsclc_myeloid} STEP[,STEP...] [--workers 7] [--shuffles 100]"""
 import os, sys, time, argparse, warnings, contextlib, io, resource, pickle
 from pathlib import Path
 os.environ.setdefault('OMP_NUM_THREADS','1'); os.environ.setdefault('MKL_NUM_THREADS','1'); os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
@@ -20,7 +21,7 @@ warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(HERE)); sys.path.insert(0, os.environ["NICHE_DIR"])
 ap = argparse.ArgumentParser(); ap.add_argument("dataset"); ap.add_argument("steps"); ap.add_argument("--workers", type=int, default=7); ap.add_argument("--shuffles", type=int, default=100); ap.add_argument("--quick", action="store_true"); args = ap.parse_args()
 DS = args.dataset; T0 = time.time(); NREP = 5; CAP = 100.0
-MEL = DS.startswith("simvi_melanoma"); NSCLC = DS == "cosmx_nsclc"; ALLC = MEL or NSCLC; OUTDS = {"simvi_melanoma_tcd8": "simvi_melanoma/tcd8"}.get(DS, DS)
+MEL = DS.startswith("simvi_melanoma"); NSCLC = DS.startswith("cosmx_nsclc"); ALLC = MEL or NSCLC; OUTDS = {"simvi_melanoma_tcd8": "simvi_melanoma/tcd8", "cosmx_nsclc_myeloid": "cosmx_nsclc/myeloid"}.get(DS, DS)
 DATA = Path.home() / "Desktop/BMCS4480"; OUT = HERE / "results/breadth" / (OUTDS + ("_quick" if args.quick else "")) / "raw"; OUT.mkdir(parents=True, exist_ok=True)
 def log(m): s = f"{time.strftime('%Y-%m-%d %H:%M:%S')} [{(time.time() - T0) / 60:.1f}min] {m}"; print(s, flush=True); open(OUT.parent / "progress.log", "a").write(s + "\n")
 import torch
@@ -93,7 +94,7 @@ def load_nsclc():
     from niche.ceiling import split_half_ceiling
     from breadth_nsclc_data import load
     d = load(); K = len(d["types"]); xy, X, code, cls, pat, sec = d["xy"], d["X"], d["code"], d["celltype"], d["patient"], d["section"]
-    focal_all = np.isin(cls, json.load(open(HERE / "results/breadth/cosmx_nsclc/focal_choice.json"))["he_labels"]); S = {}
+    focal_all = np.isin(cls, json.load(open(HERE / "results/breadth" / OUTDS / "focal_choice.json"))["he_labels"]); S = {}
     for s in sorted(set(sec)):
         m = np.where(sec == s)[0]; foc = focal_all[m]
         if foc.sum() == 0: continue
@@ -108,7 +109,7 @@ def cached_nsclc():
     if f.exists(): return pickle.load(open(f, "rb"))
     r = load_nsclc(); CACHE.mkdir(parents=True, exist_ok=True); pickle.dump(r, open(f, "wb"), protocol=4); return r
 
-t_ = time.time(); S, K, TYPES = {"seaad": load_seaad, "zenodo": load_zenodo, "simvi_melanoma": load_melanoma, "simvi_melanoma_tcd8": load_melanoma, "cosmx_nsclc": cached_nsclc}[DS](); names = sorted(S, key=lambda s: -S[s]["n_focal"]); GROUPS = sorted(set(S[s]["group"] for s in S)); grp = {s: S[s]["group"] for s in S}
+t_ = time.time(); S, K, TYPES = {"seaad": load_seaad, "zenodo": load_zenodo, "simvi_melanoma": load_melanoma, "simvi_melanoma_tcd8": load_melanoma, "cosmx_nsclc": cached_nsclc, "cosmx_nsclc_myeloid": cached_nsclc}[DS](); names = sorted(S, key=lambda s: -S[s]["n_focal"]); GROUPS = sorted(set(S[s]["group"] for s in S)); grp = {s: S[s]["group"] for s in S}
 if ALLC:
     nfoc = pd.Series({s: S[s]["n_focal"] for s in S}).groupby(pd.Series(grp)).sum(); GROUPS = sorted(nfoc.index[nfoc >= 100]); names = [s for s in names if grp[s] in GROUPS]; log(f"units with >= 100 focal cells: {len(GROUPS)} {GROUPS}")
 def frac(r, c): return float(r / c) if c > 0 else float("nan")   # a ceiling <= 0 (or undefined) gives no score
