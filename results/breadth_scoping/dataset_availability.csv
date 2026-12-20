@@ -1,0 +1,23 @@
+dataset,item,where_now,size_bytes,over_2GB,source_or_note
+SEA-AD MTG MERFISH,SEAAD_MTG_MERFISH.2024-12-11.h5ad,~/Desktop/BMCS4480/niche-project-wt/notebook_data/seaad/data/,497737587,no,HEAD on sea-ad-spatial-transcriptomics.s3.amazonaws.com matches (498 MB); 27 donors 69 sections 140 genes
+SEA-AD MTG MERFISH,sections_neurons.pkl (4480 cache),~/Desktop/BMCS4480/niche-project-wt/notebook_data/seaad/data/,478715871,no,derived cache; rebuildable
+SEA-AD MTG MERFISH,trimmed_means.csv (Allen reference),~/Desktop/BMCS4480/sherlock-spatial-data/external/allen_seaad/,23996905,no,sha256 e6355e0ed385...; committed gene sets results/gene_sets_reference.csv
+Zenodo 16703438 Xenium,processed_xenium_slides.h5ad,~/Desktop/BMCS4480/sherlock-spatial-data/external/zenodo_16703438/,2190647732,YES (2.19 GB; already local; re-download only if lost),md5 8f96dcd7211d073e60998a4170c36a8e
+Zenodo 16703438 Xenium,prepared_neurons.npz,same dir,451717331,no,derived
+Zenodo 16703438 Xenium,slide_1-4_celltypes.csv + Xenium_Metadata.xlsx,same dir,27.4 MB + 77 KB,no,local
+Zenodo 16703438 Xenium,gene sets,sherlock-spatial results/gene_sets_confirmatory_zenodo16703438.csv,small,no,committed on paper
+Zenodo 16703438 Xenium,raw slide bundles (slide_1-4 tar.gz),NOT local,"15.9e9;20.7e9;21.0e9;21.1e9",YES x4,NOT needed
+CosMx NSCLC He 2022,raw flat files / Giotto / compact arrays,NOT local anywhere on laptop (find found no counts.npz or giotto; only results tables in niche-project results/ and Final Project/external),0,n/a,must be (re)downloaded
+CosMx NSCLC He 2022,Lung5_Rep1 SMI Flat data.tar.gz,s3 nanostring-public-share/SMI-Compressed/Lung5_Rep1/,1574e6,no,
+CosMx NSCLC He 2022,Lung5_Rep2 SMI Flat data.tar.gz,.../Lung5_Rep2/,1632e6,no,
+CosMx NSCLC He 2022,Lung5_Rep3 SMI Flat data.tar.gz,.../Lung5_Rep3/,1411e6,no,
+CosMx NSCLC He 2022,Lung6 SMI Flat data.tar.gz,.../Lung6/,1524e6,no,
+CosMx NSCLC He 2022,Lung9_Rep1 SMI Flat data.tar.gz,.../Lung9_Rep1/,1079e6,no,
+CosMx NSCLC He 2022,Lung9_Rep2 SMI Flat data.tar.gz,.../Lung9_Rep2/,1770e6,no,
+CosMx NSCLC He 2022,Lung12 SMI Flat data.tar.gz,.../Lung12/,1180e6,no,
+CosMx NSCLC He 2022,Lung13 SMI Flat data.tar.gz,.../Lung13/,1144e6,no,
+CosMx NSCLC He 2022,All SMI Giotto object.tar.gz (cell labels),.../SMI-Compressed/,930014612,no,needs R + data.table for prepare_external.py lung_labels
+CosMx NSCLC He 2022,TOTAL needed (8 flat + Giotto),,"12.24e9 (11.31e9 flat + 0.93e9 Giotto)",total >2 GB: OWNER APPROVAL NEEDED,no single file >2 GB (max 1.77 GB)
+CosMx NSCLC He 2022,All SMI Flat data.tar.gz (combined),not needed,11312182549,YES (11.3 GB),skip: use per-slide files
+CosMx NSCLC He 2022,All SMI RawMorphologyImages.tar.gz / All SMI data.tar.gz,not needed,"361379426099;373621623053",YES x2,never
+CosMx NSCLC He 2022,per-slide RawMorphologyImages.tar.gz (8),not needed,"25e9 to 104e9 each",YES x8,never
