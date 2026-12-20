@@ -1,0 +1,3 @@
+Bruker Spatial Biology CosMx-Cell-Profiles (https://github.com/Nanostring-Biostats/CosMx-Cell-Profiles), unmodified copies of LungCancer_6k.{profiles,cellcounts}.csv and SkinCancer_6k.{profiles,cellcounts}.csv (Human/ folders, fetched 2026-12-20), plus the repository LICENSE.
+These files are NOT covered by this repository's MIT license: they stay under the Bruker "Data License Agreement for Non-Commercial Use" (LICENSE_Bruker_CosMx-Cell-Profiles.txt, a copy of which accompanies them as that license requires). Link to Bruker: www.nanostring.com
+nsclc_candidate_map.json is ours (candidate focal group -> reference types; docs/GENE_SETS.md section "Breadth suite: CosMx references").
