@@ -1,0 +1,8 @@
+{
+ "focal": "GBM myeloid set of the 4480 project: authors' `major` label in {myeloid, microglia} (niche-project config.yaml data.myeloid_major; scripts/prepare_gbm.py is_myeloid). GBM was analysed before the breadth preregistration (not independent).",
+ "major_labels": ["myeloid", "microglia"],
+ "B_focal_labels": ["myeloid", "microglia"],
+ "B_cells": "fine focal set = the 4480 myeloid set (all genes primary; gene-set subsets reported)",
+ "neighbour_types": ["OPC", "astrocyte", "endothelial", "fibroblast", "lymphoid", "microglia", "myeloid", "neoplastic", "neurons", "oligodendrocyte", "pericytes"],
+ "gene_sets": {"authors": "results/myeloid_state_63_genes.csv (focal, 63) and results/spillover_285_genes.csv (other, 285; 284 on the 347-gene list) = primary GBM split (docs/GENE_SETS.md)", "rule_a": "results/gene_sets_reference.csv tissue gbm rule_a_threshold_set (xenium_window_exploratory)", "rule_b": "results/gene_sets_reference.csv tissue gbm rule_b_rank_set (xenium_window_exploratory)"}
+}
