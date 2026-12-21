@@ -31,11 +31,11 @@
 % Fig 4: additive fraction of ceiling (existing figure, to extend to all datasets), figures/additive_fraction_ceiling.png
 % Fig 5: gain after squares, within and LOSO (existing figures, to extend with both nulls), figures/f_gain_within.png and figures/f_gain_lopo.png
 % Table 6: direction B numbers (additive, +squares, +pairs, gain, nulls, net, units), results/breadth/*/B_summary.csv
-% Fig 6: interaction genes and enrichment, figures/interaction_genes.png and results/breadth/{seaad,zenodo}/interaction_enrichment.csv
+% Fig 6: interaction genes and enrichment, figures/interaction_genes.png and results/breadth/{seaad,zenodo,gbm}/interaction_enrichment.csv
 
 \section{GBM with matched scRNA and the sparse survey}
-% Table 7: GBM per patient, within, LOPO, LOPO + oracle context, niche-project:results/gbm_per_patient.csv
-% Fig 7: sparse survey, LOSO fraction at 10, 3 and 1 percent labelled, all tissues, niche-project:results/context_sparse_labels_table.csv and results/breadth/*/A_summary.csv
+% Table 7: GBM per patient (rebuilt inputs, unified code), within, LOSO, oracle context, and the G0d part C reproduction, results/breadth/gbm/A_per_unit.csv and results/breadth/gbm/g0d_partC.csv
+% Fig 7: sparse survey, LOSO fraction at 10, 3 and 1 percent labelled, all tissues including GBM, results/breadth/*/A_summary.csv
 % Table 8: labelled cells per 100 um disc, results/breadth/*/A_survey_disc_counts.csv
 % Table 9: matched scRNA counterpart and population context, niche-project:results/scrna_counterpart.csv and niche-project:results/population_context_scrna_table.csv
 
@@ -45,24 +45,24 @@
 % Table 12: interaction-gene enrichment under each count matrix, results/spillover/followup/interaction_top15_tests.csv and interaction_top15_tests_thin.csv
 
 \section{Limitations}
-% Table 13: deviations, post hoc readings and pending items, results/breadth/DEVIATIONS.md and docs/RESULTS_MEMO.md
+% Table 13: deviations, post hoc readings, GBM input rebuild check and pending items, results/breadth/DEVIATIONS.md, results/breadth/gbm/rebuild_comparison.md and docs/RESULTS_MEMO.md
 
 \section*{Figure and table list}
 \begin{itemize}
-  \item Fig 1: idea cartoon, report/figures/idea_cartoon.pdf
+  \item Fig 1: idea cartoon, report/figures/idea\_cartoon.pdf
   \item Fig 2: ceiling change, results/ceiling\_change.csv
   \item Fig 3: breadth summary figure, results/breadth/summary\_figure.png
   \item Fig 4: additive fraction of ceiling, figures/additive\_fraction\_ceiling.png
   \item Fig 5: gain after squares with nulls, figures/f\_gain\_within.png, figures/f\_gain\_lopo.png
   \item Fig 6: interaction genes, figures/interaction\_genes.png
-  \item Fig 7: sparse survey, niche-project:results/context\_sparse\_labels\_table.csv, results/breadth/*/A\_summary.csv
+  \item Fig 7: sparse survey, results/breadth/*/A\_summary.csv
   \item Table 1: datasets and focal types, results/breadth/summary\_table.csv
   \item Table 2: focal-type rule and gene sets, results/breadth/nsclc\_focal\_rule.csv, results/gene\_sets\_reference.csv
   \item Table 3: controls, results/permuted\_control.csv, results/gain\_with\_shuffled\_control.csv
   \item Table 4: breadth table, results/breadth/summary\_table.csv, results/breadth/second\_readings.csv
   \item Table 5: direction A numbers, results/breadth/*/A\_summary.csv
   \item Table 6: direction B numbers, results/breadth/*/B\_summary.csv
-  \item Table 7: GBM per patient, niche-project:results/gbm\_per\_patient.csv
+  \item Table 7: GBM per patient and G0d part C, results/breadth/gbm/A\_per\_unit.csv, results/breadth/gbm/g0d\_partC.csv
   \item Table 8: labelled cells per disc, results/breadth/*/A\_survey\_disc\_counts.csv
   \item Table 9: matched scRNA, niche-project:results/scrna\_counterpart.csv
   \item Table 10: nucleus-only and depth-matched, results/f\_nuclear.csv
