@@ -1,0 +1,359 @@
+patient,file,key,status,max_abs_diff,orig,new,shape_orig,shape_new,dtype_orig,dtype_new,n_elements_differ,n_rows_differ
+SNU18,ceiling.json,/composition/block/mean,identical,0.0,0.4253207992974072,0.4253207992974072,,,,,,
+SNU18,ceiling.json,/composition/block/n_repeats,identical,0.0,5,5,,,,,,
+SNU18,ceiling.json,/composition/block/sd,identical,0.0,0.049270188129232444,0.049270188129232444,,,,,,
+SNU18,ceiling.json,/composition/random/mean,identical,0.0,0.41482576306742186,0.41482576306742186,,,,,,
+SNU18,ceiling.json,/composition/random/n_repeats,identical,0.0,5,5,,,,,,
+SNU18,ceiling.json,/composition/random/sd,identical,0.0,0.01012010560880722,0.01012010560880722,,,,,,
+SNU18,ceiling.json,/definition,identical,,"split-half Spearman-Brown, mean and s.d. over repeats","split-half Spearman-Brown, mean and s.d. over repeats",,,,,,
+SNU18,ceiling.json,/section,identical,,S6,S6,,,,,,
+SNU18,ceiling.json,(bytes),byte-identical,,,,,,,,,
+SNU18,genes.txt,,identical,,,,,,,,,
+SNU18,genes.txt,(bytes),byte-identical,,,,,,,,,
+SNU18,scale_counts.npz,delaunay50_counts,identical,0.0,,,"(23454, 11)","(23454, 11)",int16,int16,0.0,0.0
+SNU18,scale_counts.npz,delaunay50_degree,identical,0.0,,,"(23454,)","(23454,)",int16,int16,0.0,0.0
+SNU18,scale_counts.npz,delaunay50_unlabeled,identical,0.0,,,"(23454,)","(23454,)",int16,int16,0.0,0.0
+SNU18,scale_counts.npz,khop2_counts,identical,0.0,,,"(23454, 11)","(23454, 11)",int16,int16,0.0,0.0
+SNU18,scale_counts.npz,khop2_degree,identical,0.0,,,"(23454,)","(23454,)",int16,int16,0.0,0.0
+SNU18,scale_counts.npz,khop2_unlabeled,identical,0.0,,,"(23454,)","(23454,)",int16,int16,0.0,0.0
+SNU18,scale_counts.npz,knn30_counts,identical,0.0,,,"(23454, 11)","(23454, 11)",int16,int16,0.0,0.0
+SNU18,scale_counts.npz,knn30_degree,identical,0.0,,,"(23454,)","(23454,)",int16,int16,0.0,0.0
+SNU18,scale_counts.npz,knn30_unlabeled,identical,0.0,,,"(23454,)","(23454,)",int16,int16,0.0,0.0
+SNU18,scale_counts.npz,(bytes),byte-identical,,,,,,,,,
+SNU18,scrna_expr.npy,,identical,0.0,,,"(4657, 347)","(4657, 347)",float32,float32,0.0,0.0
+SNU18,scrna_expr.npy,(bytes),byte-identical,,,,,,,,,
+SNU18,scrna_meta.csv,columns,identical,,,,"(4657, 4)","(4657, 4)",,,,
+SNU18,scrna_meta.csv,cell_id,identical,,,,,,,,0.0,
+SNU18,scrna_meta.csv,subtype,identical,,,,,,,,0.0,
+SNU18,scrna_meta.csv,major_celltype,identical,,,,,,,,0.0,
+SNU18,scrna_meta.csv,sample,identical,,,,,,,,0.0,
+SNU18,scrna_meta.csv,(bytes),byte-identical,,,,,,,,,
+SNU18,step10/all_counts.npz,dense,identical,0.0,,,"(71779, 347)","(71779, 347)",int16,int16,0.0,0.0
+SNU18,step10/all_counts.npz,format,identical,,,,,,int16,int16,,
+SNU18,step10/all_counts.npz,(bytes),byte-identical,,,,,,,,,
+SNU18,step10/all_edges.npy,,identical,0.0,,,"(211294, 2)","(211294, 2)",int32,int32,0.0,0.0
+SNU18,step10/all_edges.npy,(bytes),byte-identical,,,,,,,,,
+SNU18,step10/all_obs.csv,columns,identical,,,,"(71779, 7)","(71779, 7)",,,,
+SNU18,step10/all_obs.csv,cell_id,identical,,,,,,,,0.0,
+SNU18,step10/all_obs.csv,x,identical,0.0,,,"(71779,)","(71779,)",float64,float64,0.0,0.0
+SNU18,step10/all_obs.csv,y,identical,0.0,,,"(71779,)","(71779,)",float64,float64,0.0,0.0
+SNU18,step10/all_obs.csv,major,identical,,,,,,,,0.0,
+SNU18,step10/all_obs.csv,tile,identical,0.0,,,"(71779,)","(71779,)",int64,int64,0.0,0.0
+SNU18,step10/all_obs.csv,is_myeloid,identical,0.0,,,"(71779,)","(71779,)",int64,int64,0.0,0.0
+SNU18,step10/all_obs.csv,myeloid_row,identical,0.0,,,"(71779,)","(71779,)",int64,int64,0.0,0.0
+SNU18,step10/all_obs.csv,(bytes),byte-identical,,,,,,,,,
+SNU18,step10/all_total.npy,,identical,0.0,,,"(71779,)","(71779,)",float32,float32,0.0,0.0
+SNU18,step10/all_total.npy,(bytes),byte-identical,,,,,,,,,
+SNU18,step10/held_tiles.json,/0[0],identical,0.0,2,2,,,,,,
+SNU18,step10/held_tiles.json,/0[1],identical,0.0,6,6,,,,,,
+SNU18,step10/held_tiles.json,/0[2],identical,0.0,10,10,,,,,,
+SNU18,step10/held_tiles.json,/0[3],identical,0.0,11,11,,,,,,
+SNU18,step10/held_tiles.json,/0[4],identical,0.0,16,16,,,,,,
+SNU18,step10/held_tiles.json,/0[5],identical,0.0,19,19,,,,,,
+SNU18,step10/held_tiles.json,/0[6],identical,0.0,23,23,,,,,,
+SNU18,step10/held_tiles.json,/0[7],identical,0.0,24,24,,,,,,
+SNU18,step10/held_tiles.json,/1[0],identical,0.0,1,1,,,,,,
+SNU18,step10/held_tiles.json,/1[1],identical,0.0,7,7,,,,,,
+SNU18,step10/held_tiles.json,/1[2],identical,0.0,15,15,,,,,,
+SNU18,step10/held_tiles.json,/1[3],identical,0.0,17,17,,,,,,
+SNU18,step10/held_tiles.json,/1[4],identical,0.0,20,20,,,,,,
+SNU18,step10/held_tiles.json,/1[5],identical,0.0,21,21,,,,,,
+SNU18,step10/held_tiles.json,/2[0],identical,0.0,7,7,,,,,,
+SNU18,step10/held_tiles.json,/2[1],identical,0.0,14,14,,,,,,
+SNU18,step10/held_tiles.json,/2[2],identical,0.0,16,16,,,,,,
+SNU18,step10/held_tiles.json,/2[3],identical,0.0,20,20,,,,,,
+SNU18,step10/held_tiles.json,/2[4],identical,0.0,21,21,,,,,,
+SNU18,step10/held_tiles.json,/3[0],identical,0.0,12,12,,,,,,
+SNU18,step10/held_tiles.json,/3[1],identical,0.0,13,13,,,,,,
+SNU18,step10/held_tiles.json,/3[2],identical,0.0,15,15,,,,,,
+SNU18,step10/held_tiles.json,/3[3],identical,0.0,23,23,,,,,,
+SNU18,step10/held_tiles.json,/4[0],identical,0.0,8,8,,,,,,
+SNU18,step10/held_tiles.json,/4[1],identical,0.0,9,9,,,,,,
+SNU18,step10/held_tiles.json,/4[2],identical,0.0,17,17,,,,,,
+SNU18,step10/held_tiles.json,(bytes),byte-identical,,,,,,,,,
+SNU18,step10/regional100_counts.npy,,identical,0.0,,,"(23454, 11)","(23454, 11)",int16,int16,0.0,0.0
+SNU18,step10/regional100_counts.npy,(bytes),byte-identical,,,,,,,,,
+SNU18,xenium_composition.npy,,identical,0.0,,,"(23454, 11)","(23454, 11)",float32,float32,0.0,0.0
+SNU18,xenium_composition.npy,(bytes),byte-identical,,,,,,,,,
+SNU18,xenium_expr.npy,,identical,0.0,,,"(23454, 347)","(23454, 347)",float32,float32,0.0,0.0
+SNU18,xenium_expr.npy,(bytes),byte-identical,,,,,,,,,
+SNU18,xenium_meta.csv,columns,identical,,,,"(23454, 10)","(23454, 10)",,,,
+SNU18,xenium_meta.csv,cell_id,identical,,,,,,,,0.0,
+SNU18,xenium_meta.csv,x,identical,0.0,,,"(23454,)","(23454,)",float64,float64,0.0,0.0
+SNU18,xenium_meta.csv,y,identical,0.0,,,"(23454,)","(23454,)",float64,float64,0.0,0.0
+SNU18,xenium_meta.csv,subtype,identical,,,,,,,,0.0,
+SNU18,xenium_meta.csv,block_id,identical,0.0,,,"(23454,)","(23454,)",int64,int64,0.0,0.0
+SNU18,xenium_meta.csv,block_holdout_rep0,identical,0.0,,,"(23454,)","(23454,)",int64,int64,0.0,0.0
+SNU18,xenium_meta.csv,block_holdout_rep1,identical,0.0,,,"(23454,)","(23454,)",int64,int64,0.0,0.0
+SNU18,xenium_meta.csv,block_holdout_rep2,identical,0.0,,,"(23454,)","(23454,)",int64,int64,0.0,0.0
+SNU18,xenium_meta.csv,block_holdout_rep3,identical,0.0,,,"(23454,)","(23454,)",int64,int64,0.0,0.0
+SNU18,xenium_meta.csv,block_holdout_rep4,identical,0.0,,,"(23454,)","(23454,)",int64,int64,0.0,0.0
+SNU18,xenium_meta.csv,(bytes),byte-identical,,,,,,,,,
+SNU18,xenium_neighbor_counts.npy,,identical,0.0,,,"(23454, 11)","(23454, 11)",int16,int16,0.0,0.0
+SNU18,xenium_neighbor_counts.npy,(bytes),byte-identical,,,,,,,,,
+SNU18,xenium_unlabeled_counts.npy,,identical,0.0,,,"(23454,)","(23454,)",int16,int16,0.0,0.0
+SNU18,xenium_unlabeled_counts.npy,(bytes),byte-identical,,,,,,,,,
+SNU21,ceiling.json,/composition/block/mean,identical,0.0,0.4106430585495371,0.4106430585495371,,,,,,
+SNU21,ceiling.json,/composition/block/n_repeats,identical,0.0,5,5,,,,,,
+SNU21,ceiling.json,/composition/block/sd,identical,0.0,0.09514944493556843,0.09514944493556843,,,,,,
+SNU21,ceiling.json,/composition/random/mean,identical,0.0,0.43185802027222486,0.43185802027222486,,,,,,
+SNU21,ceiling.json,/composition/random/n_repeats,identical,0.0,5,5,,,,,,
+SNU21,ceiling.json,/composition/random/sd,identical,0.0,0.005412821143195547,0.005412821143195547,,,,,,
+SNU21,ceiling.json,/definition,identical,,"split-half Spearman-Brown, mean and s.d. over repeats","split-half Spearman-Brown, mean and s.d. over repeats",,,,,,
+SNU21,ceiling.json,/section,identical,,SNU21,SNU21,,,,,,
+SNU21,ceiling.json,(bytes),byte-identical,,,,,,,,,
+SNU21,genes.txt,,identical,,,,,,,,,
+SNU21,genes.txt,(bytes),byte-identical,,,,,,,,,
+SNU21,scrna_expr.npy,,identical,0.0,,,"(1287, 347)","(1287, 347)",float32,float32,0.0,0.0
+SNU21,scrna_expr.npy,(bytes),byte-identical,,,,,,,,,
+SNU21,scrna_meta.csv,columns,identical,,,,"(1287, 4)","(1287, 4)",,,,
+SNU21,scrna_meta.csv,cell_id,identical,,,,,,,,0.0,
+SNU21,scrna_meta.csv,subtype,identical,,,,,,,,0.0,
+SNU21,scrna_meta.csv,major_celltype,identical,,,,,,,,0.0,
+SNU21,scrna_meta.csv,sample,identical,,,,,,,,0.0,
+SNU21,scrna_meta.csv,(bytes),byte-identical,,,,,,,,,
+SNU21,step10/all_counts.npz,dense,identical,0.0,,,"(95210, 347)","(95210, 347)",int16,int16,0.0,0.0
+SNU21,step10/all_counts.npz,format,identical,,,,,,int16,int16,,
+SNU21,step10/all_counts.npz,(bytes),byte-identical,,,,,,,,,
+SNU21,step10/all_edges.npy,,identical,0.0,,,"(274851, 2)","(274851, 2)",int32,int32,0.0,0.0
+SNU21,step10/all_edges.npy,(bytes),byte-identical,,,,,,,,,
+SNU21,step10/all_obs.csv,columns,identical,,,,"(95210, 7)","(95210, 7)",,,,
+SNU21,step10/all_obs.csv,cell_id,identical,,,,,,,,0.0,
+SNU21,step10/all_obs.csv,x,identical,0.0,,,"(95210,)","(95210,)",float64,float64,0.0,0.0
+SNU21,step10/all_obs.csv,y,identical,0.0,,,"(95210,)","(95210,)",float64,float64,0.0,0.0
+SNU21,step10/all_obs.csv,major,identical,,,,,,,,0.0,
+SNU21,step10/all_obs.csv,tile,identical,0.0,,,"(95210,)","(95210,)",int64,int64,0.0,0.0
+SNU21,step10/all_obs.csv,is_myeloid,identical,0.0,,,"(95210,)","(95210,)",int64,int64,0.0,0.0
+SNU21,step10/all_obs.csv,myeloid_row,identical,0.0,,,"(95210,)","(95210,)",int64,int64,0.0,0.0
+SNU21,step10/all_obs.csv,(bytes),byte-identical,,,,,,,,,
+SNU21,step10/all_total.npy,,identical,0.0,,,"(95210,)","(95210,)",float32,float32,0.0,0.0
+SNU21,step10/all_total.npy,(bytes),byte-identical,,,,,,,,,
+SNU21,step10/held_tiles.json,/0[0],identical,0.0,2,2,,,,,,
+SNU21,step10/held_tiles.json,/0[1],identical,0.0,4,4,,,,,,
+SNU21,step10/held_tiles.json,/0[2],identical,0.0,10,10,,,,,,
+SNU21,step10/held_tiles.json,/0[3],identical,0.0,11,11,,,,,,
+SNU21,step10/held_tiles.json,/0[4],identical,0.0,19,19,,,,,,
+SNU21,step10/held_tiles.json,/0[5],identical,0.0,23,23,,,,,,
+SNU21,step10/held_tiles.json,/0[6],identical,0.0,24,24,,,,,,
+SNU21,step10/held_tiles.json,/1[0],identical,0.0,1,1,,,,,,
+SNU21,step10/held_tiles.json,/1[1],identical,0.0,7,7,,,,,,
+SNU21,step10/held_tiles.json,/1[2],identical,0.0,15,15,,,,,,
+SNU21,step10/held_tiles.json,/1[3],identical,0.0,16,16,,,,,,
+SNU21,step10/held_tiles.json,/1[4],identical,0.0,17,17,,,,,,
+SNU21,step10/held_tiles.json,/1[5],identical,0.0,20,20,,,,,,
+SNU21,step10/held_tiles.json,/1[6],identical,0.0,21,21,,,,,,
+SNU21,step10/held_tiles.json,/1[7],identical,0.0,23,23,,,,,,
+SNU21,step10/held_tiles.json,/2[0],identical,0.0,7,7,,,,,,
+SNU21,step10/held_tiles.json,/2[1],identical,0.0,14,14,,,,,,
+SNU21,step10/held_tiles.json,/2[2],identical,0.0,16,16,,,,,,
+SNU21,step10/held_tiles.json,/2[3],identical,0.0,18,18,,,,,,
+SNU21,step10/held_tiles.json,/2[4],identical,0.0,20,20,,,,,,
+SNU21,step10/held_tiles.json,/2[5],identical,0.0,21,21,,,,,,
+SNU21,step10/held_tiles.json,/3[0],identical,0.0,12,12,,,,,,
+SNU21,step10/held_tiles.json,/3[1],identical,0.0,13,13,,,,,,
+SNU21,step10/held_tiles.json,/3[2],identical,0.0,15,15,,,,,,
+SNU21,step10/held_tiles.json,/4[0],identical,0.0,0,0,,,,,,
+SNU21,step10/held_tiles.json,/4[1],identical,0.0,8,8,,,,,,
+SNU21,step10/held_tiles.json,/4[2],identical,0.0,9,9,,,,,,
+SNU21,step10/held_tiles.json,/4[3],identical,0.0,17,17,,,,,,
+SNU21,step10/held_tiles.json,(bytes),byte-identical,,,,,,,,,
+SNU21,step10/regional100_counts.npy,,identical,0.0,,,"(34321, 11)","(34321, 11)",int16,int16,0.0,0.0
+SNU21,step10/regional100_counts.npy,(bytes),byte-identical,,,,,,,,,
+SNU21,xenium_composition.npy,,identical,0.0,,,"(34321, 11)","(34321, 11)",float32,float32,0.0,0.0
+SNU21,xenium_composition.npy,(bytes),byte-identical,,,,,,,,,
+SNU21,xenium_expr.npy,,identical,0.0,,,"(34321, 347)","(34321, 347)",float32,float32,0.0,0.0
+SNU21,xenium_expr.npy,(bytes),byte-identical,,,,,,,,,
+SNU21,xenium_meta.csv,columns,identical,,,,"(34321, 10)","(34321, 10)",,,,
+SNU21,xenium_meta.csv,cell_id,identical,,,,,,,,0.0,
+SNU21,xenium_meta.csv,x,identical,0.0,,,"(34321,)","(34321,)",float64,float64,0.0,0.0
+SNU21,xenium_meta.csv,y,identical,0.0,,,"(34321,)","(34321,)",float64,float64,0.0,0.0
+SNU21,xenium_meta.csv,subtype,identical,,,,,,,,0.0,
+SNU21,xenium_meta.csv,block_id,identical,0.0,,,"(34321,)","(34321,)",int64,int64,0.0,0.0
+SNU21,xenium_meta.csv,block_holdout_rep0,identical,0.0,,,"(34321,)","(34321,)",int64,int64,0.0,0.0
+SNU21,xenium_meta.csv,block_holdout_rep1,identical,0.0,,,"(34321,)","(34321,)",int64,int64,0.0,0.0
+SNU21,xenium_meta.csv,block_holdout_rep2,identical,0.0,,,"(34321,)","(34321,)",int64,int64,0.0,0.0
+SNU21,xenium_meta.csv,block_holdout_rep3,identical,0.0,,,"(34321,)","(34321,)",int64,int64,0.0,0.0
+SNU21,xenium_meta.csv,block_holdout_rep4,identical,0.0,,,"(34321,)","(34321,)",int64,int64,0.0,0.0
+SNU21,xenium_meta.csv,(bytes),byte-identical,,,,,,,,,
+SNU21,xenium_neighbor_counts.npy,,identical,0.0,,,"(34321, 11)","(34321, 11)",int16,int16,0.0,0.0
+SNU21,xenium_neighbor_counts.npy,(bytes),byte-identical,,,,,,,,,
+SNU21,xenium_unlabeled_counts.npy,,identical,0.0,,,"(34321,)","(34321,)",int16,int16,0.0,0.0
+SNU21,xenium_unlabeled_counts.npy,(bytes),byte-identical,,,,,,,,,
+SNU25,ceiling.json,/composition/block/mean,identical,0.0,0.29181686960285474,0.29181686960285474,,,,,,
+SNU25,ceiling.json,/composition/block/n_repeats,identical,0.0,5,5,,,,,,
+SNU25,ceiling.json,/composition/block/sd,identical,0.0,0.024991546017339904,0.024991546017339904,,,,,,
+SNU25,ceiling.json,/composition/random/mean,identical,0.0,0.3129734424542737,0.3129734424542737,,,,,,
+SNU25,ceiling.json,/composition/random/n_repeats,identical,0.0,5,5,,,,,,
+SNU25,ceiling.json,/composition/random/sd,identical,0.0,0.00429465744676773,0.00429465744676773,,,,,,
+SNU25,ceiling.json,/definition,identical,,"split-half Spearman-Brown, mean and s.d. over repeats","split-half Spearman-Brown, mean and s.d. over repeats",,,,,,
+SNU25,ceiling.json,/section,identical,,S34,S34,,,,,,
+SNU25,ceiling.json,(bytes),byte-identical,,,,,,,,,
+SNU25,genes.txt,,identical,,,,,,,,,
+SNU25,genes.txt,(bytes),byte-identical,,,,,,,,,
+SNU25,scale_counts.npz,delaunay50_counts,identical,0.0,,,"(44502, 11)","(44502, 11)",int16,int16,0.0,0.0
+SNU25,scale_counts.npz,delaunay50_degree,identical,0.0,,,"(44502,)","(44502,)",int16,int16,0.0,0.0
+SNU25,scale_counts.npz,delaunay50_unlabeled,identical,0.0,,,"(44502,)","(44502,)",int16,int16,0.0,0.0
+SNU25,scale_counts.npz,khop2_counts,identical,0.0,,,"(44502, 11)","(44502, 11)",int16,int16,0.0,0.0
+SNU25,scale_counts.npz,khop2_degree,identical,0.0,,,"(44502,)","(44502,)",int16,int16,0.0,0.0
+SNU25,scale_counts.npz,khop2_unlabeled,identical,0.0,,,"(44502,)","(44502,)",int16,int16,0.0,0.0
+SNU25,scale_counts.npz,knn30_counts,identical,0.0,,,"(44502, 11)","(44502, 11)",int16,int16,0.0,0.0
+SNU25,scale_counts.npz,knn30_degree,identical,0.0,,,"(44502,)","(44502,)",int16,int16,0.0,0.0
+SNU25,scale_counts.npz,knn30_unlabeled,identical,0.0,,,"(44502,)","(44502,)",int16,int16,0.0,0.0
+SNU25,scale_counts.npz,(bytes),byte-identical,,,,,,,,,
+SNU25,scrna_expr.npy,,identical,0.0,,,"(2900, 347)","(2900, 347)",float32,float32,0.0,0.0
+SNU25,scrna_expr.npy,(bytes),byte-identical,,,,,,,,,
+SNU25,scrna_meta.csv,columns,identical,,,,"(2900, 4)","(2900, 4)",,,,
+SNU25,scrna_meta.csv,cell_id,identical,,,,,,,,0.0,
+SNU25,scrna_meta.csv,subtype,identical,,,,,,,,0.0,
+SNU25,scrna_meta.csv,major_celltype,identical,,,,,,,,0.0,
+SNU25,scrna_meta.csv,sample,identical,,,,,,,,0.0,
+SNU25,scrna_meta.csv,(bytes),byte-identical,,,,,,,,,
+SNU25,step10/all_counts.npz,dense,identical,0.0,,,"(105182, 347)","(105182, 347)",int16,int16,0.0,0.0
+SNU25,step10/all_counts.npz,format,identical,,,,,,int16,int16,,
+SNU25,step10/all_counts.npz,(bytes),byte-identical,,,,,,,,,
+SNU25,step10/all_edges.npy,,identical,0.0,,,"(304829, 2)","(304829, 2)",int32,int32,0.0,0.0
+SNU25,step10/all_edges.npy,(bytes),byte-identical,,,,,,,,,
+SNU25,step10/all_obs.csv,columns,identical,,,,"(105182, 7)","(105182, 7)",,,,
+SNU25,step10/all_obs.csv,cell_id,identical,,,,,,,,0.0,
+SNU25,step10/all_obs.csv,x,identical,0.0,,,"(105182,)","(105182,)",float64,float64,0.0,0.0
+SNU25,step10/all_obs.csv,y,identical,0.0,,,"(105182,)","(105182,)",float64,float64,0.0,0.0
+SNU25,step10/all_obs.csv,major,identical,,,,,,,,0.0,
+SNU25,step10/all_obs.csv,tile,identical,0.0,,,"(105182,)","(105182,)",int64,int64,0.0,0.0
+SNU25,step10/all_obs.csv,is_myeloid,identical,0.0,,,"(105182,)","(105182,)",int64,int64,0.0,0.0
+SNU25,step10/all_obs.csv,myeloid_row,identical,0.0,,,"(105182,)","(105182,)",int64,int64,0.0,0.0
+SNU25,step10/all_obs.csv,(bytes),byte-identical,,,,,,,,,
+SNU25,step10/all_total.npy,,identical,0.0,,,"(105182,)","(105182,)",float32,float32,0.0,0.0
+SNU25,step10/all_total.npy,(bytes),byte-identical,,,,,,,,,
+SNU25,step10/held_tiles.json,/0[0],identical,0.0,4,4,,,,,,
+SNU25,step10/held_tiles.json,/0[1],identical,0.0,10,10,,,,,,
+SNU25,step10/held_tiles.json,/0[2],identical,0.0,11,11,,,,,,
+SNU25,step10/held_tiles.json,/0[3],identical,0.0,19,19,,,,,,
+SNU25,step10/held_tiles.json,/0[4],identical,0.0,23,23,,,,,,
+SNU25,step10/held_tiles.json,/0[5],identical,0.0,24,24,,,,,,
+SNU25,step10/held_tiles.json,/1[0],identical,0.0,15,15,,,,,,
+SNU25,step10/held_tiles.json,/1[1],identical,0.0,17,17,,,,,,
+SNU25,step10/held_tiles.json,/1[2],identical,0.0,20,20,,,,,,
+SNU25,step10/held_tiles.json,/1[3],identical,0.0,21,21,,,,,,
+SNU25,step10/held_tiles.json,/2[0],identical,0.0,14,14,,,,,,
+SNU25,step10/held_tiles.json,/2[1],identical,0.0,16,16,,,,,,
+SNU25,step10/held_tiles.json,/2[2],identical,0.0,20,20,,,,,,
+SNU25,step10/held_tiles.json,/2[3],identical,0.0,21,21,,,,,,
+SNU25,step10/held_tiles.json,/3[0],identical,0.0,12,12,,,,,,
+SNU25,step10/held_tiles.json,/3[1],identical,0.0,13,13,,,,,,
+SNU25,step10/held_tiles.json,/3[2],identical,0.0,15,15,,,,,,
+SNU25,step10/held_tiles.json,/4[0],identical,0.0,9,9,,,,,,
+SNU25,step10/held_tiles.json,/4[1],identical,0.0,17,17,,,,,,
+SNU25,step10/held_tiles.json,(bytes),byte-identical,,,,,,,,,
+SNU25,step10/regional100_counts.npy,,identical,0.0,,,"(44502, 11)","(44502, 11)",int16,int16,0.0,0.0
+SNU25,step10/regional100_counts.npy,(bytes),byte-identical,,,,,,,,,
+SNU25,xenium_composition.npy,,identical,0.0,,,"(44502, 11)","(44502, 11)",float32,float32,0.0,0.0
+SNU25,xenium_composition.npy,(bytes),byte-identical,,,,,,,,,
+SNU25,xenium_expr.npy,,identical,0.0,,,"(44502, 347)","(44502, 347)",float32,float32,0.0,0.0
+SNU25,xenium_expr.npy,(bytes),byte-identical,,,,,,,,,
+SNU25,xenium_meta.csv,columns,identical,,,,"(44502, 10)","(44502, 10)",,,,
+SNU25,xenium_meta.csv,cell_id,identical,,,,,,,,0.0,
+SNU25,xenium_meta.csv,x,identical,0.0,,,"(44502,)","(44502,)",float64,float64,0.0,0.0
+SNU25,xenium_meta.csv,y,identical,0.0,,,"(44502,)","(44502,)",float64,float64,0.0,0.0
+SNU25,xenium_meta.csv,subtype,identical,,,,,,,,0.0,
+SNU25,xenium_meta.csv,block_id,identical,0.0,,,"(44502,)","(44502,)",int64,int64,0.0,0.0
+SNU25,xenium_meta.csv,block_holdout_rep0,identical,0.0,,,"(44502,)","(44502,)",int64,int64,0.0,0.0
+SNU25,xenium_meta.csv,block_holdout_rep1,identical,0.0,,,"(44502,)","(44502,)",int64,int64,0.0,0.0
+SNU25,xenium_meta.csv,block_holdout_rep2,identical,0.0,,,"(44502,)","(44502,)",int64,int64,0.0,0.0
+SNU25,xenium_meta.csv,block_holdout_rep3,identical,0.0,,,"(44502,)","(44502,)",int64,int64,0.0,0.0
+SNU25,xenium_meta.csv,block_holdout_rep4,identical,0.0,,,"(44502,)","(44502,)",int64,int64,0.0,0.0
+SNU25,xenium_meta.csv,(bytes),byte-identical,,,,,,,,,
+SNU25,xenium_neighbor_counts.npy,,identical,0.0,,,"(44502, 11)","(44502, 11)",int16,int16,0.0,0.0
+SNU25,xenium_neighbor_counts.npy,(bytes),byte-identical,,,,,,,,,
+SNU25,xenium_unlabeled_counts.npy,,identical,0.0,,,"(44502,)","(44502,)",int16,int16,0.0,0.0
+SNU25,xenium_unlabeled_counts.npy,(bytes),byte-identical,,,,,,,,,
+SNU33,ceiling.json,/composition/block/mean,identical,0.0,0.6014405667833043,0.6014405667833043,,,,,,
+SNU33,ceiling.json,/composition/block/n_repeats,identical,0.0,5,5,,,,,,
+SNU33,ceiling.json,/composition/block/sd,identical,0.0,0.022947788354089657,0.022947788354089657,,,,,,
+SNU33,ceiling.json,/composition/random/mean,identical,0.0,0.6363348257430463,0.6363348257430463,,,,,,
+SNU33,ceiling.json,/composition/random/n_repeats,identical,0.0,5,5,,,,,,
+SNU33,ceiling.json,/composition/random/sd,identical,0.0,0.0020657716403766524,0.0020657716403766524,,,,,,
+SNU33,ceiling.json,/definition,identical,,"split-half Spearman-Brown, mean and s.d. over repeats","split-half Spearman-Brown, mean and s.d. over repeats",,,,,,
+SNU33,ceiling.json,/section,identical,,SNU33,SNU33,,,,,,
+SNU33,ceiling.json,(bytes),byte-identical,,,,,,,,,
+SNU33,genes.txt,,identical,,,,,,,,,
+SNU33,genes.txt,(bytes),byte-identical,,,,,,,,,
+SNU33,scale_counts.npz,delaunay50_counts,identical,0.0,,,"(20407, 11)","(20407, 11)",int16,int16,0.0,0.0
+SNU33,scale_counts.npz,delaunay50_degree,identical,0.0,,,"(20407,)","(20407,)",int16,int16,0.0,0.0
+SNU33,scale_counts.npz,delaunay50_unlabeled,identical,0.0,,,"(20407,)","(20407,)",int16,int16,0.0,0.0
+SNU33,scale_counts.npz,khop2_counts,identical,0.0,,,"(20407, 11)","(20407, 11)",int16,int16,0.0,0.0
+SNU33,scale_counts.npz,khop2_degree,identical,0.0,,,"(20407,)","(20407,)",int16,int16,0.0,0.0
+SNU33,scale_counts.npz,khop2_unlabeled,identical,0.0,,,"(20407,)","(20407,)",int16,int16,0.0,0.0
+SNU33,scale_counts.npz,knn30_counts,identical,0.0,,,"(20407, 11)","(20407, 11)",int16,int16,0.0,0.0
+SNU33,scale_counts.npz,knn30_degree,identical,0.0,,,"(20407,)","(20407,)",int16,int16,0.0,0.0
+SNU33,scale_counts.npz,knn30_unlabeled,identical,0.0,,,"(20407,)","(20407,)",int16,int16,0.0,0.0
+SNU33,scale_counts.npz,(bytes),byte-identical,,,,,,,,,
+SNU33,scrna_expr.npy,,identical,0.0,,,"(10795, 347)","(10795, 347)",float32,float32,0.0,0.0
+SNU33,scrna_expr.npy,(bytes),byte-identical,,,,,,,,,
+SNU33,scrna_meta.csv,columns,identical,,,,"(10795, 4)","(10795, 4)",,,,
+SNU33,scrna_meta.csv,cell_id,identical,,,,,,,,0.0,
+SNU33,scrna_meta.csv,subtype,identical,,,,,,,,0.0,
+SNU33,scrna_meta.csv,major_celltype,identical,,,,,,,,0.0,
+SNU33,scrna_meta.csv,sample,identical,,,,,,,,0.0,
+SNU33,scrna_meta.csv,(bytes),byte-identical,,,,,,,,,
+SNU33,step10/all_counts.npz,dense,identical,0.0,,,"(265316, 347)","(265316, 347)",int16,int16,0.0,0.0
+SNU33,step10/all_counts.npz,format,identical,,,,,,int16,int16,,
+SNU33,step10/all_counts.npz,(bytes),byte-identical,,,,,,,,,
+SNU33,step10/all_edges.npy,,identical,0.0,,,"(792168, 2)","(792168, 2)",int32,int32,0.0,0.0
+SNU33,step10/all_edges.npy,(bytes),byte-identical,,,,,,,,,
+SNU33,step10/all_obs.csv,columns,identical,,,,"(265316, 7)","(265316, 7)",,,,
+SNU33,step10/all_obs.csv,cell_id,identical,,,,,,,,0.0,
+SNU33,step10/all_obs.csv,x,identical,0.0,,,"(265316,)","(265316,)",float64,float64,0.0,0.0
+SNU33,step10/all_obs.csv,y,identical,0.0,,,"(265316,)","(265316,)",float64,float64,0.0,0.0
+SNU33,step10/all_obs.csv,major,identical,,,,,,,,0.0,
+SNU33,step10/all_obs.csv,tile,identical,0.0,,,"(265316,)","(265316,)",int64,int64,0.0,0.0
+SNU33,step10/all_obs.csv,is_myeloid,identical,0.0,,,"(265316,)","(265316,)",int64,int64,0.0,0.0
+SNU33,step10/all_obs.csv,myeloid_row,identical,0.0,,,"(265316,)","(265316,)",int64,int64,0.0,0.0
+SNU33,step10/all_obs.csv,(bytes),byte-identical,,,,,,,,,
+SNU33,step10/all_total.npy,,identical,0.0,,,"(265316,)","(265316,)",float32,float32,0.0,0.0
+SNU33,step10/all_total.npy,(bytes),byte-identical,,,,,,,,,
+SNU33,step10/held_tiles.json,/0[0],identical,0.0,2,2,,,,,,
+SNU33,step10/held_tiles.json,/0[1],identical,0.0,4,4,,,,,,
+SNU33,step10/held_tiles.json,/0[2],identical,0.0,6,6,,,,,,
+SNU33,step10/held_tiles.json,/0[3],identical,0.0,16,16,,,,,,
+SNU33,step10/held_tiles.json,/0[4],identical,0.0,19,19,,,,,,
+SNU33,step10/held_tiles.json,/0[5],identical,0.0,23,23,,,,,,
+SNU33,step10/held_tiles.json,/0[6],identical,0.0,24,24,,,,,,
+SNU33,step10/held_tiles.json,/1[0],identical,0.0,1,1,,,,,,
+SNU33,step10/held_tiles.json,/1[1],identical,0.0,20,20,,,,,,
+SNU33,step10/held_tiles.json,/2[0],identical,0.0,20,20,,,,,,
+SNU33,step10/held_tiles.json,/2[1],identical,0.0,21,21,,,,,,
+SNU33,step10/held_tiles.json,/3[0],identical,0.0,3,3,,,,,,
+SNU33,step10/held_tiles.json,/3[1],identical,0.0,15,15,,,,,,
+SNU33,step10/held_tiles.json,/3[2],identical,0.0,17,17,,,,,,
+SNU33,step10/held_tiles.json,/3[3],identical,0.0,22,22,,,,,,
+SNU33,step10/held_tiles.json,/3[4],identical,0.0,23,23,,,,,,
+SNU33,step10/held_tiles.json,/4[0],identical,0.0,7,7,,,,,,
+SNU33,step10/held_tiles.json,/4[1],identical,0.0,8,8,,,,,,
+SNU33,step10/held_tiles.json,/4[2],identical,0.0,9,9,,,,,,
+SNU33,step10/held_tiles.json,/4[3],identical,0.0,15,15,,,,,,
+SNU33,step10/held_tiles.json,/4[4],identical,0.0,17,17,,,,,,
+SNU33,step10/held_tiles.json,/4[5],identical,0.0,22,22,,,,,,
+SNU33,step10/held_tiles.json,/4[6],identical,0.0,23,23,,,,,,
+SNU33,step10/held_tiles.json,(bytes),byte-identical,,,,,,,,,
+SNU33,step10/regional100_counts.npy,,identical,0.0,,,"(20407, 11)","(20407, 11)",int16,int16,0.0,0.0
+SNU33,step10/regional100_counts.npy,(bytes),byte-identical,,,,,,,,,
+SNU33,xenium_composition.npy,,identical,0.0,,,"(20407, 11)","(20407, 11)",float32,float32,0.0,0.0
+SNU33,xenium_composition.npy,(bytes),byte-identical,,,,,,,,,
+SNU33,xenium_expr.npy,,identical,0.0,,,"(20407, 347)","(20407, 347)",float32,float32,0.0,0.0
+SNU33,xenium_expr.npy,(bytes),byte-identical,,,,,,,,,
+SNU33,xenium_meta.csv,columns,identical,,,,"(20407, 10)","(20407, 10)",,,,
+SNU33,xenium_meta.csv,cell_id,identical,,,,,,,,0.0,
+SNU33,xenium_meta.csv,x,identical,0.0,,,"(20407,)","(20407,)",float64,float64,0.0,0.0
+SNU33,xenium_meta.csv,y,identical,0.0,,,"(20407,)","(20407,)",float64,float64,0.0,0.0
+SNU33,xenium_meta.csv,subtype,identical,,,,,,,,0.0,
+SNU33,xenium_meta.csv,block_id,identical,0.0,,,"(20407,)","(20407,)",int64,int64,0.0,0.0
+SNU33,xenium_meta.csv,block_holdout_rep0,identical,0.0,,,"(20407,)","(20407,)",int64,int64,0.0,0.0
+SNU33,xenium_meta.csv,block_holdout_rep1,identical,0.0,,,"(20407,)","(20407,)",int64,int64,0.0,0.0
+SNU33,xenium_meta.csv,block_holdout_rep2,identical,0.0,,,"(20407,)","(20407,)",int64,int64,0.0,0.0
+SNU33,xenium_meta.csv,block_holdout_rep3,identical,0.0,,,"(20407,)","(20407,)",int64,int64,0.0,0.0
+SNU33,xenium_meta.csv,block_holdout_rep4,identical,0.0,,,"(20407,)","(20407,)",int64,int64,0.0,0.0
+SNU33,xenium_meta.csv,(bytes),byte-identical,,,,,,,,,
+SNU33,xenium_neighbor_counts.npy,,identical,0.0,,,"(20407, 11)","(20407, 11)",int16,int16,0.0,0.0
+SNU33,xenium_neighbor_counts.npy,(bytes),byte-identical,,,,,,,,,
+SNU33,xenium_unlabeled_counts.npy,,identical,0.0,,,"(20407,)","(20407,)",int16,int16,0.0,0.0
+SNU33,xenium_unlabeled_counts.npy,(bytes),byte-identical,,,,,,,,,

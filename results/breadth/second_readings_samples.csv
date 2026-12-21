@@ -69,3 +69,7 @@ cosmx_nsclc/myeloid,Lung13,1,23021,0.53626,True,True,True
 cosmx_nsclc/myeloid,Lung5,3,88532,0.48200,True,True,True
 cosmx_nsclc/myeloid,Lung6,1,9290,0.59342,True,True,True
 cosmx_nsclc/myeloid,Lung9,2,29321,0.50348,True,True,True
+gbm,SNU18,1,23539,0.41340,True,True,True
+gbm,SNU21,1,34420,0.41985,True,True,True
+gbm,SNU25,1,44635,0.29921,True,True,True
+gbm,SNU33,1,20419,0.60469,True,True,True

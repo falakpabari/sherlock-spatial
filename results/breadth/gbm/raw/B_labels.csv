@@ -1,0 +1,5 @@
+donor,NTC,astrocyte+neoplastic,astrocyte+oligodendrocyte,drop,endothelial,endothelial+fibroblast,endothelial+lymphoid,endothelial+neoplastic,endothelial+oligodendrocyte,endothelial+pericytes,fibroblast,fibroblast+lymphoid,fibroblast+neoplastic,fibroblast+pericytes,lymphoid,lymphoid+neoplastic,neoplastic,neoplastic+oligodendrocyte,neoplastic+pericytes,oligodendrocyte,pericytes,focal_cells_with_labelled_neighbor,scored_unit
+SNU18,2813,428,243,1926,47,227,138,1175,232,296,61,315,996,342,181,2224,4007,4034,2517,504,806,23512,True
+SNU21,4115,474,461,5589,172,1666,602,782,632,656,1783,3603,2799,828,973,1317,1362,3788,281,2283,235,34401,True
+SNU25,5536,1545,1174,10762,244,344,822,1602,1394,381,178,724,365,88,708,2370,2178,8140,309,5611,131,44606,True
+SNU33,2333,1517,997,3253,390,799,248,649,361,348,1291,2025,441,447,806,454,1344,1073,566,690,385,20417,True
